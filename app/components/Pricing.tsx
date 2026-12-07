@@ -1,5 +1,5 @@
 import { useContext, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PRICING_TIERS, SETUP_PRICE, TRIAL_DAYS, buildPricingSignupUrl, type TradeSimulatorProfile } from "../data/site";
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { ConversionLink } from "./ConversionLink";
@@ -17,22 +17,22 @@ type PricingProps = {
 };
 
 const DEFAULT_SETUP_OFFER = {
-  headline: "Votre entreprise est prête, sans soirée sacrifiée.",
+  headline: "Un démarrage guidé, adapté à votre entreprise.",
   subline: "Configuration métier, reprise du catalogue, prise en main guidée et accès prioritaire au support pendant 14 jours. Puis accès sans abonnement mensuel.",
 };
 
 const SETUP_PROCESS = [
   {
     title: "On configure votre catalogue et vos prix",
-    copy: "Prestations types, tarifs, TVA applicable : votre instance Atelier reflète votre métier avant même votre premier échange avec Samuel.",
+    copy: "Après réception de vos références, nous configurons les prestations, les prix et les taux de TVA. Vous vérifiez le catalogue avant de l'utiliser.",
   },
   {
     title: "On reprend ce que vous avez déjà",
-    copy: "Devis en cours, clients, historique : vos données existantes sont importées. Rien à ressaisir, rien à perdre.",
+    copy: "Nous identifions les fichiers à reprendre. Le périmètre et les informations à vérifier sont convenus avant l'import.",
   },
   {
     title: "Vous prenez la main, en direct",
-    copy: "Un appel avec Samuel, votre catalogue sous les yeux. Vous validez, vous ajustez, vous repartez en sachant vous en servir. Pas une formation de 30 jours : une heure utile.",
+    copy: "Un appel avec Samuel, votre catalogue sous les yeux. Vous préparez un premier devis et vérifiez les repères utiles pour votre quotidien.",
   },
   {
     title: "14 jours de support prioritaire",
@@ -56,7 +56,6 @@ function StepDigit({ n }: { n: 1 | 2 | 3 | 4 }) {
 }
 
 export function Pricing({ sourceSuffix, note, setupOffer = DEFAULT_SETUP_OFFER, simulatorProfile }: PricingProps) {
-  const [selected, setSelected] = useState("pro");
   const [showTrialTiers, setShowTrialTiers] = useState(false);
   const revealRef = useRef<HTMLDivElement>(null);
   const openLeadModal = useContext(OpenLeadModalContext);
@@ -70,24 +69,30 @@ export function Pricing({ sourceSuffix, note, setupOffer = DEFAULT_SETUP_OFFER, 
 
   const revealTiers = () => {
     setShowTrialTiers(true);
-    requestAnimationFrame(() => revealRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => {
+      revealRef.current?.focus({ preventScroll: true });
+      revealRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
   };
 
   const backToSetupOffer = () => {
     setShowTrialTiers(false);
-    requestAnimationFrame(() => document.getElementById("tarifs")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => {
+      const section = document.getElementById("tarifs");
+      section?.focus({ preventScroll: true });
+      section?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
   };
 
   return (
-    <section id="tarifs" className="section section--pricing">
+    <section id="tarifs" className="section section--pricing" tabIndex={-1} aria-labelledby="pricing-heading">
       <div className="section-heading section-heading--center section-heading--light">
-        <p className="eyebrow">Deux chemins, le même résultat</p>
-        <h2>Récupérez vos soirées.<br />Choisissez simplement qui démarre.</h2>
-        <p>Vous voulez que l'on prépare tout avec vous, ou commencer aujourd'hui sans frais de départ ?</p>
+        <h2 id="pricing-heading">Choisissez votre façon<br />de commencer avec Atelier.</h2>
+        <p>Configuration guidée ou inscription autonome : comparez les deux chemins.</p>
       </div>
       {showTrialTiers ? (
-        <div className="pricing-reveal" ref={revealRef}>
-          <div className="pricing-reveal__heading"><p className="eyebrow">Commencez sans risque</p><h3>Pro offert pendant {TRIAL_DAYS} jours.</h3><p>Sans carte bancaire. Sans prélèvement automatique à la fin. Testez Pro gratuitement ou choisissez Expert : le checkout Stripe sera généré après votre onboarding.</p></div>
+        <div className="pricing-reveal" ref={revealRef} tabIndex={-1}>
+          <div className="pricing-reveal__heading"><h3>Pro offert pendant {TRIAL_DAYS} jours.</h3><p>Pour une entreprise éligible, après vérification de l'e-mail et saisie des informations de l'entreprise. Sans carte bancaire pour l'essai Pro et sans prélèvement automatique à la fin. Expert passe par Stripe après inscription.</p></div>
           <div className="pricing-carousel">
             <div className="pricing-carousel__viewport">
               <div className="pricing-carousel__track">
@@ -108,15 +113,9 @@ export function Pricing({ sourceSuffix, note, setupOffer = DEFAULT_SETUP_OFFER, 
                         <h3>{tier.promise}</h3>
                         <p>{tier.audience}</p>
                       </div>
-                      <ul>{tier.benefits.map((item) => <li key={item}><Check />{item}</li>)}</ul>
-                      <details
-                        open={selected === tier.id}
-                        onClick={(event) => event.stopPropagation()}
-                        onToggle={(event) => event.currentTarget.open && setSelected(tier.id)}
-                      >
-                        <summary>Voir les quotas <ChevronDown /></summary>
-                        <ul>{tier.quotas.map((quota) => <li key={quota}>{quota}</li>)}</ul>
-                      </details>
+                      <ul className="pricing-card__quota-list" aria-label={`Quotas mensuels ${tier.name}`}>
+                        {tier.quotas.map((quota) => <li key={quota}>{quota}</li>)}
+                      </ul>
                       <span className={`button ${tier.featured ? "button--primary" : "button--dark"}`}>{tier.trial ? `Essayer Pro gratuitement ${TRIAL_DAYS} jours` : "Choisir Expert"}<ArrowRight /></span>
                     </ConversionLink>
                   </div>
@@ -150,7 +149,7 @@ export function Pricing({ sourceSuffix, note, setupOffer = DEFAULT_SETUP_OFFER, 
       {!showTrialTiers && (
         <div className="pricing-simulator-link-wrap">
           <a href={simulatorHref} className="pricing-simulator-link">
-            Voir combien vous économisez, sans abonnement
+            Comparer les coûts estimés
           </a>
         </div>
       )}
@@ -171,8 +170,10 @@ export function Pricing({ sourceSuffix, note, setupOffer = DEFAULT_SETUP_OFFER, 
           </ol>
         </div>
       )}
-      {!showTrialTiers && <AiCostSimulator onOpenLeadModal={openLeadModal} source={simulatorSource} profile={simulatorProfile} />}
-      <p className="pricing-note">Facturation électronique incluse : chaque facture est déjà au format réglementaire, et la connexion à une plateforme agréée est comprise dans les deux offres, sans surcoût.</p>
+      <div hidden={showTrialTiers} style={{ display: showTrialTiers ? "none" : "block" }}>
+        <AiCostSimulator onOpenLeadModal={openLeadModal} source={simulatorSource} profile={simulatorProfile} />
+      </div>
+      <p className="pricing-note">Atelier peut générer un PDF et un XML Factur-X à partir des informations disponibles. La génération ne certifie pas la conformité de chaque facture ni sa transmission. Sans connexion à la plateforme agréée intégrée, le dépôt et la réception restent gérés dans la plateforme choisie par votre entreprise. Pour les piloter depuis Atelier, votre entreprise doit autoriser la connexion depuis son instance.</p>
     </section>
   );
 }

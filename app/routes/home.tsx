@@ -5,10 +5,10 @@ import { FAQ_ITEMS, PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_DAYS } from "../
 
 export const meta: MetaFunction = () => [
   { title: "Atelier : Le logiciel de gestion des artisans du BTP" },
-  { name: "description", content: "Devis, factures, relances d'impayés et marge chantier en temps réel. Atelier est le logiciel de gestion des artisans du BTP, avec Sarah, l'assistante IA intégrée." },
+  { name: "description", content: "Devis, factures, relances et suivi de chantier pour les artisans du BTP. Sarah aide à préparer certaines tâches à partir des informations disponibles ; vous vérifiez et gardez la main sur l'envoi." },
   { name: "robots", content: "index, follow" },
   { property: "og:title", content: "Atelier : Une secrétaire métier dans votre poche" },
-  { property: "og:description", content: "Devis, relances, marge et planning. Sarah travaille, vous décidez." },
+  { property: "og:description", content: "Devis, factures et suivi de chantier. Sarah prépare des brouillons ; vous relisez et gardez la main sur l'envoi." },
   { property: "og:type", content: "website" },
   { property: "og:url", content: `${SITE_URL}/` },
   { property: "og:image", content: `${SITE_URL}/og-image-home.jpg` },

@@ -16,26 +16,26 @@ type UsageItem = {
   step: number;
   maxQuantity: number;
   costPerUnit: number;
-  minutesSavedPerUnit: number;
+  manualMinutesPerUnit: number;
 };
 
 type MaterialEquivalent = TradeSimulatorProfile["materialEquivalents"][number];
 
 /**
- * Coûts par appel en euros, dérivés du coût réel OpenRouter (provider_cost, usage_logs) mesuré
- * sur les modèles en production pour chaque fonctionnalité. Temps gagné par usage : cohérent
- * avec les témoignages clients affichés ailleurs (chiffrage sous 3 min, 10h/mois via relances).
+ * Hypothèses illustratives de coût IA et de durée manuelle par tâche.
+ * Elles ne constituent ni un tarif fournisseur ni une mesure de gain de temps.
  */
 const USAGE_ITEMS: UsageItem[] = [
-  { id: "quote_analysis", label: "Devis chiffrés ou analysés par les assistants d'Atelier", unit: "devis / mois", defaultQuantity: 30, step: 5, maxQuantity: 500, costPerUnit: 0.0065, minutesSavedPerUnit: 15 },
-  { id: "sarah_assistant", label: "Échanges avec Sarah, l'assistante d'Atelier", unit: "échanges / mois", defaultQuantity: 80, step: 10, maxQuantity: 2000, costPerUnit: 0.042, minutesSavedPerUnit: 3 },
-  { id: "email_draft", label: "Relances clients rédigées par les assistants d'Atelier", unit: "relances / mois", defaultQuantity: 15, step: 5, maxQuantity: 500, costPerUnit: 0.0001, minutesSavedPerUnit: 5 },
-  { id: "weekly_summary", label: "Comptes rendus de chantier générés", unit: "résumés / mois", defaultQuantity: 4, step: 1, maxQuantity: 100, costPerUnit: 0.00013, minutesSavedPerUnit: 10 },
-  { id: "task_suggestion", label: "Suggestions de tâches des assistants d'Atelier", unit: "suggestions / mois", defaultQuantity: 20, step: 5, maxQuantity: 500, costPerUnit: 0.0002, minutesSavedPerUnit: 2 },
-  { id: "catalog_extract", label: "Imports de catalogue par les assistants d'Atelier", unit: "imports / mois", defaultQuantity: 1, step: 1, maxQuantity: 50, costPerUnit: 0.0037, minutesSavedPerUnit: 20 },
+  { id: "quote_analysis", label: "Devis chiffrés ou analysés par les assistants d'Atelier", unit: "devis / mois", defaultQuantity: 30, step: 5, maxQuantity: 500, costPerUnit: 0.0065, manualMinutesPerUnit: 15 },
+  { id: "sarah_assistant", label: "Échanges avec Sarah, l'assistante d'Atelier", unit: "échanges / mois", defaultQuantity: 80, step: 10, maxQuantity: 2000, costPerUnit: 0.042, manualMinutesPerUnit: 3 },
+  { id: "email_draft", label: "Relances clients rédigées par les assistants d'Atelier", unit: "relances / mois", defaultQuantity: 15, step: 5, maxQuantity: 500, costPerUnit: 0.0001, manualMinutesPerUnit: 5 },
+  { id: "weekly_summary", label: "Comptes rendus de chantier générés", unit: "résumés / mois", defaultQuantity: 4, step: 1, maxQuantity: 100, costPerUnit: 0.00013, manualMinutesPerUnit: 10 },
+  { id: "task_suggestion", label: "Suggestions de tâches des assistants d'Atelier", unit: "suggestions / mois", defaultQuantity: 20, step: 5, maxQuantity: 500, costPerUnit: 0.0002, manualMinutesPerUnit: 2 },
+  { id: "catalog_extract", label: "Imports de catalogue par les assistants d'Atelier", unit: "imports / mois", defaultQuantity: 1, step: 1, maxQuantity: 50, costPerUnit: 0.0037, manualMinutesPerUnit: 20 },
 ];
 
 const EUR_FORMAT = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const UNIT_COST_FORMAT = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 5 });
 const MONTHLY_REFERENCE = PRICING_TIERS[1].price;
 const YEAR_OPTIONS = [2, 3, 5] as const;
 
@@ -76,6 +76,10 @@ function useCountUp(target: number, active: boolean, duration = 700) {
   useEffect(() => {
     if (!active) {
       setValue(0);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
       return;
     }
     const start = performance.now();
@@ -126,7 +130,7 @@ export function AiCostSimulator({ onOpenLeadModal, source, profile }: AiCostSimu
         const quantity = quantities[item.id] ?? 0;
         return {
           monthlyCost: acc.monthlyCost + quantity * item.costPerUnit,
-          minutesPerMonth: acc.minutesPerMonth + quantity * item.minutesSavedPerUnit,
+          minutesPerMonth: acc.minutesPerMonth + quantity * item.manualMinutesPerUnit,
         };
       },
       { monthlyCost: 0, minutesPerMonth: 0 }
@@ -140,30 +144,40 @@ export function AiCostSimulator({ onOpenLeadModal, source, profile }: AiCostSimu
   const months = years * 12;
   const subscriptionCost = MONTHLY_REFERENCE * months;
   const ownCost = SETUP_PRICE + monthlyCost * months;
-  const savings = Math.max(0, subscriptionCost - ownCost);
+  const costDifference = subscriptionCost - ownCost;
   const materialOptions = profile?.materialEquivalents ?? MATERIAL_EQUIVALENTS;
 
   const animatedCost = useCountUp(monthlyCost, mounted);
   const animatedWeek = useCountUp(hoursPerWeek, mounted, 800);
   const animatedMonth = useCountUp(hoursPerMonth, mounted, 900);
   const animatedYear = useCountUp(hoursPerYear, mounted, 1000);
-  const animatedSavings = useCountUp(savings, mounted, 1100);
-  const materialEquivalents = useMemo(() => getMaterialEquivalents(savings, materialOptions), [materialOptions, savings]);
+  const animatedCostDifference = useCountUp(costDifference, mounted, 1100);
+  const materialEquivalents = useMemo(() => getMaterialEquivalents(Math.max(0, costDifference), materialOptions), [materialOptions, costDifference]);
 
   return (
-    <div id="simulateur-ia" className="ai-simulator" role="region" aria-label="Simulateur d'économies">
-      <p className="ai-simulator__eyebrow">Vos économies, en détail</p>
-      <h3>{profile?.title ?? "Le coût d'un mois d'IA, comparé à votre matériel."}</h3>
-      <p className="ai-simulator__lead">
-        {profile?.lead ?? "Réglez votre volume pour voir ce que ça coûte vraiment, et le temps que ça vous rend."}
-      </p>
+    <div id="simulateur-ia" className="ai-simulator" role="region" aria-label="Comparateur indicatif de coûts">
+      <h3>Estimez vos coûts et le temps associé.</h3>
+      <p className="ai-simulator__lead">Indiquez un volume mensuel. Les coûts et temps affichés sont des estimations, pas des résultats garantis.</p>
+      <p className="ai-simulator__disclaimer">Scénario de calcul, pas tarif facturé ni gain de temps mesuré. Comparaison entre Expert à {MONTHLY_REFERENCE} € HT/mois et la mise en place à {SETUP_PRICE.toLocaleString("fr-FR")} € HT, plus l'IA estimée. Les autres coûts éventuels, notamment hébergement, domaine, maintenance, voix en direct et plateforme agréée, ne sont pas inclus.</p>
+      <details className="ai-simulator__assumptions">
+        <summary>Voir les hypothèses du calcul</summary>
+        <p>Les durées représentent un travail manuel supposé, avant automatisation. Elles ne prédisent pas le temps gagné avec Atelier.</p>
+        <ul>
+          {USAGE_ITEMS.map((item) => (
+            <li key={item.id}>
+              <b>{item.label}</b>
+              <span>{UNIT_COST_FORMAT.format(item.costPerUnit)} € d'IA et {item.manualMinutesPerUnit} min de travail manuel supposés par tâche.</span>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <ul className="ai-simulator__usage">
         {USAGE_ITEMS.map((item) => (
           <li key={item.id} className="ai-simulator__usage-row">
             <span className="ai-simulator__usage-label">{item.label}</span>
             <div className="ai-simulator__stepper">
-              <button type="button" aria-label={`Diminuer ${item.label}`} onClick={() => adjustQuantity(item.id, -1)}>–</button>
+              <button type="button" aria-label={`Diminuer ${item.label}`} onClick={() => adjustQuantity(item.id, -1)}>-</button>
               <input
                 type="text"
                 inputMode="numeric"
@@ -180,12 +194,12 @@ export function AiCostSimulator({ onOpenLeadModal, source, profile }: AiCostSimu
       </ul>
 
       <div className="ai-simulator__cost">
-        <span className="ai-simulator__cost-label">Vous payez seulement</span>
+        <span className="ai-simulator__cost-label">Coût IA estimé à ce volume</span>
         <strong className="ai-simulator__cost-value">{EUR_FORMAT.format(animatedCost)} €<span> / mois</span></strong>
       </div>
 
       <div className="ai-simulator__time">
-        <span className="ai-simulator__figure-label">Temps rendu, à ce volume</span>
+        <span className="ai-simulator__figure-label">Travail manuel théorique pour ce volume</span>
         <div className="ai-simulator__time-grid">
           <div className="ai-simulator__time-cell">
             <div className="ai-simulator__clock" aria-hidden="true"><ClockIcon mounted={mounted} /></div>
@@ -211,37 +225,39 @@ export function AiCostSimulator({ onOpenLeadModal, source, profile }: AiCostSimu
             <button
               key={option}
               type="button"
+              aria-pressed={years === option}
               className={years === option ? "is-active" : ""}
               onClick={() => setYears(option)}
             >
-              {option} ans
+              {option} an{option > 1 ? "s" : ""}
             </button>
           ))}
         </div>
         <div className="ai-simulator__savings-grid">
           <div className="ai-simulator__savings-col">
-            <span className="ai-simulator__figure-label">Voici mes économies</span>
-            <strong className="ai-simulator__savings-value">{Math.round(animatedSavings).toLocaleString("fr-FR")} €</strong>
-            <span className="ai-simulator__figure-note">sur {years} ans, une fois le setup de {SETUP_PRICE.toLocaleString("fr-FR")} € payé</span>
+            <span className="ai-simulator__figure-label">Écart estimé avec Expert</span>
+            <strong className={`ai-simulator__savings-value ${costDifference < 0 ? "ai-simulator__savings-value--loss" : ""}`}>{Math.round(animatedCostDifference).toLocaleString("fr-FR")} €</strong>
+            <span className="ai-simulator__figure-note">sur {years} ans, selon le volume saisi</span>
           </div>
           <div className="ai-simulator__savings-col">
-            <span className="ai-simulator__figure-label">{profile?.equivalentLabel ?? "Ce que j'aurais perdu"}</span>
-            <strong className="ai-simulator__savings-value ai-simulator__savings-value--loss">{Math.round(animatedSavings).toLocaleString("fr-FR")} €</strong>
-            <span className="ai-simulator__figure-note">en restant sur un abonnement, sur {years} ans</span>
-            <ul className="ai-simulator__equivalents">
-              {materialEquivalents.map((entry) => (
-                <li key={entry.id}>
-                  <span className="ai-simulator__equivalent-icon" aria-hidden="true"><MaterialIcon id={entry.id} /></span>
-                  {entry.label}
-                </li>
-              ))}
-            </ul>
+            <span className="ai-simulator__figure-label">{costDifference >= 0 ? "Repères de matériel au même montant" : "Le setup coûte plus dans ce scénario"}</span>
+            <span className="ai-simulator__figure-note">écart de calcul, pas économie garantie</span>
+            {materialEquivalents.length > 0 && (
+              <ul className="ai-simulator__equivalents">
+                {materialEquivalents.map((entry) => (
+                  <li key={entry.id}>
+                    <span className="ai-simulator__equivalent-icon" aria-hidden="true"><MaterialIcon id={entry.id} /></span>
+                    {entry.label}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>
 
       <button type="button" className="button button--primary ai-simulator__cta" onClick={() => onOpenLeadModal(source)}>
-        Récupérer ces {Math.round(animatedSavings).toLocaleString("fr-FR")} € <ArrowRight />
+        Parler de ces estimations <ArrowRight />
       </button>
     </div>
   );

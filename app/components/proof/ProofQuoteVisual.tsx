@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CheckCheck, CircleCheck, RotateCcw, Send } from "lucide-react";
 
 const lines = [
@@ -9,39 +9,30 @@ const lines = [
 
 type Stage = "draft" | "sent" | "signed";
 
-/** Page A4 fidèle au PDF de devis Atelier + email client. Le visiteur envoie le devis, puis le signe comme le ferait le client. */
+/** Devis illustratif : les actions changent seulement la maquette et ne transmettent ni document ni signature. */
 export function ProofQuoteVisual({ active }: { active: boolean }) {
   const [stage, setStage] = useState<Stage>("draft");
-  const [touched, setTouched] = useState(false);
-
-  useEffect(() => {
-    if (!active || touched) return;
-    const timer = window.setTimeout(() => setStage("sent"), 900);
-    return () => window.clearTimeout(timer);
-  }, [active, touched]);
-
-  const go = (next: Stage) => { setTouched(true); setStage(next); };
 
   return (
-    <div className="pf-quote" data-stage={stage} role="group" aria-label="Aperçu interactif d'un devis à envoyer puis à signer">
-      <button type="button" className="pf-replay pf-quote__replay" onClick={() => go("draft")} aria-label="Rejouer l'animation"><RotateCcw /></button>
+    <div className="pf-quote" data-stage={stage} data-active={active} role="group" aria-label="Maquette interactive de devis, sans envoi ni signature réelle">
+      <button type="button" className="pf-replay pf-quote__replay" onClick={() => setStage("draft")} aria-label="Réinitialiser la maquette"><RotateCcw /></button>
       <div className="pf-paper-frame">
         <div className="pf-paper">
           <div className="pf-paper__head">
             <img className="pf-paper__logo" src="/logo-atelier-noir.svg" alt="" width="706" height="80" />
-            <span className="pf-paper__company"><b>WEBER TÔLERIE</b>12 rue de l'Industrie · 69007 Lyon<br />SIRET : 123 456 789 00012</span>
+            <span className="pf-paper__company"><b>Entreprise de démonstration</b>Coordonnées non renseignées</span>
           </div>
-          <h4>DEVIS N° DEV-2026-006</h4>
-          <p className="pf-paper__dates">Date : 04/09/2026<span>Valable jusqu'au : 04/10/2026</span></p>
+          <h4>DEVIS N° DEV-DÉMO-001</h4>
+          <p className="pf-paper__dates">Date : exemple<span>Montants illustratifs, à confirmer</span></p>
           <i className="pf-paper__accent" />
           <div className="pf-paper__parties">
-            <span><small>ÉMETTEUR</small><b>Weber Tôlerie</b></span>
-            <span><small>CLIENT</small><b>Atelier Bonnefoy Métaux</b></span>
+            <span><small>ÉMETTEUR</small><b>Entreprise de démonstration</b></span>
+            <span><small>CLIENT</small><b>Client de démonstration</b></span>
           </div>
           <table>
             <thead><tr><th>DÉSIGNATION</th><th>QTÉ</th><th>UNITÉ</th><th>PU HT</th><th>TOTAL HT</th></tr></thead>
             <tbody>
-              <tr className="is-lot"><td colSpan={5}>EXTENSION BARDAGE, ATELIER C NORD</td></tr>
+              <tr className="is-lot"><td colSpan={5}>CHANTIER · EXEMPLE</td></tr>
               {lines.map((line) => (
                 <tr key={line.label}><td>{line.label}</td><td>{line.qty}</td><td>{line.unit}</td><td>{line.pu}</td><td>{line.total}</td></tr>
               ))}
@@ -49,50 +40,48 @@ export function ProofQuoteVisual({ active }: { active: boolean }) {
           </table>
           <div className="pf-paper__totals">
             <span>Total HT<b>22 400,00 €</b></span>
-            <span>TVA 20 %<b>4 480,00 €</b></span>
+            <span>TVA 20 % · à vérifier<b>4 480,00 €</b></span>
             <span className="is-ttc">TOTAL TTC<b>26 880,00 €</b></span>
           </div>
           {stage === "signed" ? (
             <div className="pf-paper__sign is-signed">
-              <b>BON POUR ACCORD</b>
-              Nom : Pierre Bonnefoy<br />Qualité : Gérant · Date : 07/09/2026
-              <svg viewBox="0 0 80 22" aria-hidden="true"><path pathLength="1" d="M2 15 C9 1 13 21 21 9 S33 3 37 13 46 19 54 7 66 11 78 5" /></svg>
+              <b>Signature simulée</b>
+              Aucune signature réelle n'est recueillie.
             </div>
           ) : (
-            <div className="pf-paper__sign">Bon pour accord, date et signature</div>
+            <div className="pf-paper__sign">Emplacement de signature · exemple</div>
           )}
-          {stage !== "draft" && <span key={stage} className={`pf-stamp pf-stamp--${stage}`}>{stage === "sent" ? "Envoyé" : "Accepté"}</span>}
         </div>
       </div>
 
       {stage === "draft" && (
         <div className="pf-mail pf-mail--draft" key="draft">
-          <p className="pf-mail__kicker">Devis prêt à partir</p>
-          <p className="pf-mail__subject">DEV-2026-006 · Atelier Bonnefoy Métaux</p>
-          <p className="pf-mail__amount"><small>Montant TTC</small><b>26 880,00 €</b></p>
-          <button type="button" className="pf-mail__cta" onClick={() => go("sent")}><Send />Envoyer</button>
-          <p className="pf-mail__status is-muted">Le client reçoit le PDF et un lien pour signer en ligne.</p>
+          <p className="pf-mail__kicker">Maquette interactive · aucun envoi</p>
+          <p className="pf-mail__subject">DEVIS-DÉMO-001 · Client de démonstration</p>
+          <p className="pf-mail__amount"><small>Montant TTC · exemple</small><b>26 880,00 €</b></p>
+          <button type="button" className="pf-mail__cta" onClick={() => setStage("sent")}><Send />Simuler l'envoi</button>
+          <p className="pf-mail__status is-muted">Aucun email ni document ne sera envoyé.</p>
         </div>
       )}
       {stage === "sent" && (
         <div className="pf-mail" key="sent">
           <div className="pf-mail__head">
-            <img className="pf-mail__logo" src="/icon_meta-48.png" alt="" width="26" height="26" />
-            <span><b>Weber Tôlerie</b><small>à Atelier Bonnefoy Métaux</small></span>
-            <time>18:42</time>
+            <img className="pf-mail__logo" src="/logo-atelier-noir.svg" alt="" width="26" height="26" />
+            <span><b>Entreprise de démonstration</b><small>à Client de démonstration</small></span>
+            <time>Démo</time>
           </div>
-          <p className="pf-mail__subject">Votre devis N° DEV-2026-006 de Weber Tôlerie</p>
-          <p className="pf-mail__amount"><small>Montant TTC</small><b>26 880,00 €</b></p>
-          <button type="button" className="pf-mail__cta" onClick={() => go("signed")}>Consulter &amp; signer le devis →</button>
-          <p className="pf-mail__status"><CheckCheck />Envoyé depuis le chantier</p>
+          <p className="pf-mail__subject">Votre devis DEV-DÉMO-001</p>
+          <p className="pf-mail__amount"><small>Montant TTC · exemple</small><b>26 880,00 €</b></p>
+          <button type="button" className="pf-mail__cta" onClick={() => setStage("signed")}>Simuler la signature →</button>
+          <p className="pf-mail__status"><CheckCheck />Étape locale à titre illustratif</p>
         </div>
       )}
       {stage === "signed" && (
         <div className="pf-mail pf-mail--signed" key="signed">
-          <p className="pf-mail__done"><CircleCheck />Devis accepté !</p>
-          <p className="pf-mail__amount"><small>Montant TTC accepté</small><b>26 880,00 €</b></p>
-          <p className="pf-mail__status"><CheckCheck />Signé par Pierre Bonnefoy · à l'instant</p>
-          <p className="pf-mail__status is-muted">Weber Tôlerie est prévenu par email.</p>
+          <p className="pf-mail__done"><CircleCheck />Étape simulée</p>
+          <p className="pf-mail__amount"><small>Montant illustratif</small><b>26 880,00 €</b></p>
+          <p className="pf-mail__status"><CheckCheck />Aucune signature réelle n'a été recueillie.</p>
+          <p className="pf-mail__status is-muted">Aucun email n'a été envoyé.</p>
         </div>
       )}
     </div>

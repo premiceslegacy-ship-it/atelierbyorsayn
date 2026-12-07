@@ -7,9 +7,10 @@ import {
   useLocation,
   type LinksFunction,
 } from "react-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import stylesheet from "./styles.css?url";
-import { META_PIXEL_ID } from "./data/site";
+import { MarketingConsentBanner } from "./components/MarketingConsentBanner";
+import { getMarketingConsent, getServerMarketingConsent, subscribeMarketingConsent, type MarketingConsent } from "./lib/marketingConsent";
 import { trackMetaEvent } from "./lib/metaPixel";
 
 export const links: LinksFunction = () => [
@@ -31,15 +32,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-            alt=""
-          />
-        </noscript>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -47,38 +39,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-function usePixelPageView() {
+function usePixelPageView(consent: MarketingConsent) {
   const location = useLocation();
-  const isFirstRender = useRef(true);
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      let activated = false;
-      const activate = () => {
-        if (activated) return;
-        activated = true;
-        trackMetaEvent("PageView");
-        cleanup();
-      };
-      const cleanup = () => {
-        window.clearTimeout(fallbackTimer);
-        window.removeEventListener("pointerdown", activate);
-        window.removeEventListener("keydown", activate);
-        window.removeEventListener("scroll", activate);
-      };
-      const fallbackTimer = window.setTimeout(activate, 15_000);
-      window.addEventListener("pointerdown", activate, { once: true, passive: true });
-      window.addEventListener("keydown", activate, { once: true });
-      window.addEventListener("scroll", activate, { once: true, passive: true });
-      return cleanup;
-    }
-    trackMetaEvent("PageView");
-  }, [location.pathname]);
+    if (consent === "granted") trackMetaEvent("PageView");
+    else window.fbq?.("consent", "revoke");
+  }, [location.pathname, consent]);
 }
 
 export default function App() {
-  usePixelPageView();
-  return <Outlet />;
+  const consent = useSyncExternalStore(subscribeMarketingConsent, getMarketingConsent, getServerMarketingConsent);
+  usePixelPageView(consent);
+  return <><MarketingConsentBanner consent={consent} /><Outlet /></>;
 }
 
 export function ErrorBoundary() {

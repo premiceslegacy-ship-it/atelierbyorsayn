@@ -136,19 +136,6 @@ export function IconApprend({ className }: { className?: string }) {
   );
 }
 
-/** Horloge : l'aiguille balaie la moitié du cadran pour illustrer les heures rendues. */
-export function ProofClock({ className, active }: { className?: string; active?: boolean }) {
-  return (
-    <svg className={`${className ?? ""} proof-illu ${active ? "is-active" : ""}`} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <circle cx="32" cy="34" r="21" stroke={STROKE} strokeWidth="1.7" />
-      <path d="M32 34 V17.5" className="proof-illu__hand-hour" stroke={ACCENT} strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M32 34 L44 34" className="proof-illu__hand-min" stroke={STROKE} strokeWidth="2" strokeLinecap="round" />
-      <circle cx="32" cy="34" r="2.2" fill={STROKE} />
-      <path d="M25 8.5 h14" stroke={STROKE} strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M50.5 15.5 l2.8 -2.8" stroke={STROKE} strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export function IconEquipe({ className }: { className?: string }) {
   return (

@@ -1,4 +1,5 @@
 import { META_PIXEL_ID } from "../data/site";
+import { getMarketingConsent } from "./marketingConsent";
 
 declare global {
   interface Window {
@@ -7,9 +8,10 @@ declare global {
   }
 }
 
-/** Installe la file Meta puis charge le SDK asynchrone au premier besoin réel. */
-export function loadMetaPixel() {
-  if (typeof window === "undefined" || window.fbq) return;
+/** Ne charge le SDK qu'après un accord publicitaire encore valide. */
+function loadMetaPixel(): boolean {
+  if (typeof window === "undefined" || getMarketingConsent() !== "granted") return false;
+  if (window.fbq) return true;
 
   /* eslint-disable */
   (function (f: Window, b: Document, e: string, v: string, n: any, t: any, s: any) {
@@ -30,11 +32,13 @@ export function loadMetaPixel() {
   })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js", undefined, undefined, undefined);
   /* eslint-enable */
 
+  window.fbq!("consent", "revoke");
   window.fbq!("init", META_PIXEL_ID);
+  window.fbq!("consent", "grant");
+  return true;
 }
 
-/** Garantit que les conversions sont mises en file même avant le chargement du SDK. */
+/** Les événements refusés ne sont ni envoyés ni rejoués après un accord ultérieur. */
 export function trackMetaEvent(eventName: "PageView" | "Contact" | "Lead") {
-  loadMetaPixel();
-  window.fbq?.("track", eventName);
+  if (loadMetaPixel()) window.fbq?.("track", eventName);
 }

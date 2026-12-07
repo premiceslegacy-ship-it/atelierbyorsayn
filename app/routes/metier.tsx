@@ -122,7 +122,7 @@ export default function MetierRoute() {
             </div>
             <div className="problem-grid">{metier.problems.items.map((item, index) => <article key={item}><span className="problem-num">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div>
             <div className="section-cta">
-              <p><strong>Ce quotidien n'est pas une fatalité.</strong> Dans un mois, vos soirées peuvent ressembler à autre chose : des devis qui partent le jour même, des relances qui tournent sans vous.</p>
+              <p><strong>Gardez vos informations au même endroit.</strong> Préparez vos devis depuis votre catalogue, retrouvez les échéances et vérifiez chaque envoi.</p>
               <div>
                 <a className="button button--primary" href={pricingHref}>Arrêter les recalculs <ArrowRight aria-hidden="true" /></a>
                 {whatsAppCta(`metier-problems-${metier.slug}`, "button button--dark", <><MessageCircle aria-hidden="true" /> Changer ce quotidien</>)}
@@ -131,7 +131,7 @@ export default function MetierRoute() {
           </section>
 
           <section className="section trade-features">
-            <div className="section-heading section-heading--split"><div><p className="eyebrow">Dans Atelier</p><h2>{metier.features.title}</h2></div><p>Trois automatismes concrets, adaptés à votre métier dès votre démarrage.<br />Pas une liste de fonctionnalités.</p></div>
+            <div className="section-heading section-heading--split"><div><p className="eyebrow">Dans Atelier</p><h2>{metier.features.title}</h2></div><p>Devis, suivi et facturation : des fonctions à configurer selon votre activité.</p></div>
             <div className="feature-list">{metier.features.items.map((item, index) => {
               const Icon = featureIcons[index] ?? IconPropose;
               return <article key={item.titre}><div><Icon /></div><h3>{item.titre}</h3><p>{item.description}</p></article>;
@@ -139,7 +139,7 @@ export default function MetierRoute() {
             <div className="section-cta">
               <p><strong>C'est exactement ce que fait Atelier pour {metier.metier.toLowerCase()}.</strong><br />Votre catalogue et vos prix restent au cœur de chaque proposition.</p>
               <div>
-                <a className="button button--dark" href={pricingHref}>Retrouver mes soirées <ArrowRight aria-hidden="true" /></a>
+                <a className="button button--dark" href={pricingHref}>Voir les formules <ArrowRight aria-hidden="true" /></a>
               </div>
             </div>
           </section>
@@ -157,11 +157,11 @@ export default function MetierRoute() {
             </div>
             <div className="trade-sarah__copy">
               <p className="eyebrow">Sarah, votre assistante métier</p>
-              <h2>Elle connaît vos clients, vos chantiers, vos prix.</h2>
-              <p>Vous lui parlez comme à une secrétaire qui connaît la maison : elle prépare le devis, la relance ou le point chantier. Rien ne part sans votre validation.</p>
+              <h2>Elle s’appuie sur les informations disponibles dans Atelier.</h2>
+              <p>Décrivez votre besoin : Sarah peut préparer un brouillon de devis, de relance ou de point chantier. Vous vérifiez les données et confirmez les actions sensibles.</p>
               <ul>
                 <li><IconPropose />Propose l'action et explique pourquoi.</li>
-                <li><IconApprend />Apprend du contexte validé dans Atelier.</li>
+                <li><IconApprend />Utilise le contexte accessible selon vos droits.</li>
                 <li><IconConformite />Attend votre accord avant les actions sensibles.</li>
               </ul>
               <Link className="text-link" to="/#demo">Voir Sarah préparer un devis <ArrowRight /></Link>
@@ -177,7 +177,7 @@ export default function MetierRoute() {
             <p className="eyebrow eyebrow--light">{metier.metier}</p>
             <h2>{metier.cta.headline}</h2>
             <p>{metier.cta.subline}</p>
-            {whatsAppCta(`metier-closing-${metier.slug}`, "button button--primary", <>Récupérer mes soirées <ArrowRight /></>)}
+            {whatsAppCta(`metier-closing-${metier.slug}`, "button button--primary", <>Poser une question <ArrowRight /></>)}
             <small>Réponse directe de Samuel, sans engagement.</small>
           </section>
         </main>

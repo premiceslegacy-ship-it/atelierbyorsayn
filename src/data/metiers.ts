@@ -3,13 +3,13 @@ export interface MetierData {
   metier: string;
   /** Libellé métier en français naturel, utilisé dans le message WhatsApp ("je suis …"). */
   whatsapp: string;
-  /** Message WhatsApp pré-rempli aligné sur l'angle pub de ce métier. Si absent, message générique via `whatsapp`. */
+  /** Message prérempli; l’utilisateur relit et confirme lui-même tout envoi WhatsApp. */
   whatsappHook?: string;
   hero: {
     headline: string;
     headlineAccent: string;
     subheadline: string;
-    /** Libellé du CTA primaire de la hero (bouton blanc), 4 mots max, orienté bénéfice concret pour ce métier. */
+    /** Libellé du CTA primaire de la hero (bouton blanc), 4 mots max, orienté action concrète. */
     ctaPrimary: string;
   };
   heroMockup: {
@@ -73,108 +73,108 @@ export const metiers: MetierData[] = [
     metier: "Électricien",
     whatsapp: "électricien",
     hero: {
-      headline: "Je ne perds plus mes soirées à refaire mes devis électricité.",
-      headlineAccent: "mes soirées",
+      headline: "Vos devis d’électricité, factures et chantiers réunis.",
+      headlineAccent: "devis d’électricité",
       subheadline:
-        "Je chiffre mes prestations et ma TVA depuis le chantier, je relance mes impayés automatiquement et je vois ma marge avant qu'une heure ou qu'un achat ne la fasse disparaître.",
-      ctaPrimary: "Devis envoyé en 5 min",
+        "Rassemblez prestations, quantités et documents par chantier. Vérifiez le taux applicable et les informations avant d’émettre un document.",
+      ctaPrimary: "Préparer un devis",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge chantier élec",
-        status: "En cours",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "31%",
-        target: "Budget cible : 27%",
+        target: "Budget provisoire saisi : 27%",
         progress: "31%",
-        detail: "Tableau + prises : CA facturé vs heures et matériel",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Ce matin",
-        label: "Relance automatique",
-        reference: "FAC-2026-041 · Mme Bernard",
-        detail: "1 940€ encaissés sur rénovation électrique",
+        badge: "Exemple fictif",
+        label: "Facture à vérifier",
+        reference: "Exemple · rénovation électrique",
+        detail: "Montant illustratif : 1 940 € · contrôle avant émission",
       },
       latest: {
-        label: "Dernier devis",
-        time: "Il y a 5 min",
-        reference: "DEV-2026-112",
-        detail: "Tableau + 12 prises envoyé depuis le chantier",
-        amount: "3 780€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Tableau + prises",
+        detail: "Exemple · document à vérifier avant envoi",
+        amount: "3 780 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Votre devis part 48h après la visite. Le client a déjà signé ailleurs.",
-        "Vous avez des factures en retard que vous n'avez pas relancées depuis des semaines.",
-        "Vous recalculez vos tarifs à la main à chaque fois que vos prix catalogue changent.",
-        "Vous terminez un chantier sans savoir exactement ce qu'il vous a rapporté, heures et matériel déduits.",
+        "Un devis d’électricité rassemble prestations, quantités, tarifs et taxes à vérifier.",
+        "Les devis sans réponse et factures à échéance demandent un suivi.",
+        "Les tarifs du catalogue évoluent avec les coûts d’achat.",
+        "Heures et achats de chantier contribuent à une estimation des coûts.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis électricité en 5 minutes depuis le terrain",
+          titre: "Devis depuis votre catalogue",
           description:
-            "Votre catalogue est configuré avec vos tarifs et la TVA correcte (10% rénovation, 20% neuf). Vous sélectionnez vos prestations, ajustez les quantités, envoyez. Avant de quitter le client.",
+            "Sélectionnez prestations, quantités et tarifs configurés. Le taux de TVA dépend du chantier et doit être vérifié avant émission.",
         },
         {
-          titre: "Relances automatiques sur vos impayés",
+          titre: "Relances à vérifier avant envoi",
           description:
-            "Chaque matin, Atelier identifie vos devis sans réponse et vos factures en retard. Les relances partent par email. Vous encaissez sans jamais passer un appel gênant.",
+            "Suivez devis sans réponse et factures à échéance. Vérifiez le destinataire et le message; aucun envoi sans votre accord.",
         },
         {
-          titre: "Marge chantier visible pendant les travaux",
+          titre: "Estimation des coûts de chantier",
           description:
-            "Heures pointées, matériel acheté, déplacements : Atelier calcule votre marge réelle sur chaque chantier. Vous savez si vous gagnez de l'argent avant la facture de solde.",
+            "Renseignez heures et achats pour obtenir une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier gère les taux de TVA en électricité (10% rénovation, 20% neuf) ?",
+        question: "Atelier applique-t-il automatiquement le bon taux de TVA ?",
         answer:
-          "Oui. Vous configurez le taux par prestation dans votre catalogue : 10% pour les travaux de rénovation, 5,5% pour les travaux d'amélioration énergétique, 20% pour le neuf. Le devis applique automatiquement le bon taux sans que vous ayez à y penser.",
+          "Vous renseignez le taux dans le catalogue, puis vérifiez qu’il correspond au logement, aux travaux et aux conditions applicables. Atelier ne détermine pas automatiquement le taux légal.",
       },
       {
-        question: "Mes ouvriers peuvent pointer leurs heures depuis le chantier ?",
+        question: "L’équipe peut-elle renseigner ses heures par chantier ?",
         answer:
-          "Oui. Chaque membre de votre équipe reçoit un lien personnel. Il clique, il voit ses chantiers du jour, il pointe ses heures. Sans télécharger d'application, sans compte à créer.",
+          "Les membres de l’équipe peuvent saisir leurs heures selon les accès configurés. Vous vérifiez ces données avant de les utiliser pour le suivi des coûts.",
       },
       {
-        question: "Comment fonctionne le formulaire public de demande de devis ?",
+        question: "Le formulaire public garantit-il de recevoir chaque demande ?",
         answer:
-          "Vous obtenez une page partageable : sur vos réseaux, votre carte de visite, votre site. Le client décrit son besoin d'installation ou de rénovation électrique, vous recevez une notification. Zéro appel manqué.",
+          "La page partageable peut recueillir une demande à partir des informations fournies par le client. Elle ne garantit ni demande ni réponse; vérifiez les demandes reçues.",
       },
       {
-        question: "Je peux voir ma rentabilité chantier avant la fin du chantier ?",
+        question: "Puis-je connaître la marge d’un chantier avant sa fin ?",
         answer:
-          "Oui. C'est la fonctionnalité que Tolteck et Obat n'ont pas. Atelier croise vos heures réelles, le coût des matériaux et vos dépenses terrain pour vous donner votre marge en temps réel. Pendant le chantier, pas à la fin.",
+          "Atelier peut estimer la marge à partir des heures, achats et dépenses saisis. Les coûts manquants et le reste à faire ne sont pas calculés; contrôlez l’estimation avant décision.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité aujourd'hui sans rien changer à votre façon de travailler.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre environnement est installé avec votre catalogue électricité et vos tarifs. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Prestations et tarifs à renseigner.",
+      subline: "Le paramétrage dépend de vos données, de vos droits et des réglages retenus. Vérifiez le taux applicable avant d’émettre un devis.",
     },
     seo: {
-      title: "Logiciel devis électricien | Gestion chantier et rentabilité - Atelier",
+      title: "Logiciel devis électricien | Devis et suivi de chantier - Atelier",
       description:
-        "Créez vos devis d'électricité depuis le terrain en 5 minutes, TVA rénovation automatique, relances impayés et marge chantier en temps réel. Opérationnel en 48h.",
+        "Préparez vos devis d’électricité à partir de prestations et tarifs configurés. Le taux de TVA et les relances restent à vérifier; la marge estimée utilise les coûts saisis.",
     },
     setupOffer: {
-      headline: "On configure votre catalogue élec. Vous, vous chiffrez.",
-      subline: "Tarifs, TVA rénovation/neuf, prestations types : tout est prêt avant votre premier appel. Support prioritaire pendant 14 jours inclus.",
+      headline: "Prestations et tarifs dans votre catalogue.",
+      subline: "Renseignez les lignes et conditions selon votre activité. Vérifiez taux et documents avant usage; le paramétrage dépend des droits de la formule.",
     },
   },
   {
@@ -182,108 +182,108 @@ export const metiers: MetierData[] = [
     metier: "Plombier / CVC",
     whatsapp: "plombier-chauffagiste",
     hero: {
-      headline: "Je ne laisse plus un contrat d'entretien sans facture.",
-      headlineAccent: "un contrat d'entretien",
+      headline: "Suivez vos interventions et contrats d’entretien.",
+      headlineAccent: "interventions et contrats",
       subheadline:
-        "Je chiffre un dépannage depuis mon camion, je facture mes contrats PAC automatiquement et je vois ma marge avant de repartir sur le chantier suivant.",
-      ctaPrimary: "Ne plus oublier un contrat",
+        "Préparez les devis de dépannage, suivez les contrats et rattachez les coûts saisis aux chantiers. Les factures récurrentes dépendent de vos droits et réglages et restent à valider.",
+      ctaPrimary: "Suivre mes contrats",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge chantier CVC",
-        status: "Pose PAC",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "26%",
-        target: "Budget cible : 24%",
+        target: "Budget provisoire saisi : 24%",
         progress: "26%",
-        detail: "PAC air/eau : heures techniciens + fourniture + déplacement",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Aujourd'hui",
-        label: "Facture maintenance",
-        reference: "CTR-PAC-018 · Copropriété Valmont",
-        detail: "840€ facturés automatiquement sur contrat annuel",
+        badge: "Exemple fictif",
+        label: "Facture récurrente",
+        reference: "Exemple · entretien PAC",
+        detail: "Montant indicatif : 840 € · validation avant envoi",
       },
       latest: {
-        label: "Devis dépannage",
-        time: "Il y a 7 min",
-        reference: "DEV-2026-074",
-        detail: "Remplacement ballon envoyé depuis le camion",
-        amount: "1 280€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Remplacement ballon",
+        detail: "Exemple · document à vérifier avant envoi",
+        amount: "1 280 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Vous finissez une intervention et le devis PAC part le lendemain : le client a déjà demandé un autre devis.",
-        "Vous avez oublié de facturer un contrat de maintenance chaudière ce mois-ci.",
-        "Vous ne savez jamais exactement ce qu'un chantier CVC vous a rapporté une fois le matériel déduit.",
-        "Vos techniciens vous envoient leurs heures par SMS : vous consolidez ça le soir.",
+        "Le chiffrage d’un dépannage réunit déplacement, main-d’œuvre et pièces.",
+        "Les contrats d’entretien comportent des échéances et des interventions à suivre.",
+        "Les coûts de pièces, heures et déplacements peuvent être rattachés au chantier.",
+        "Les heures d’équipe peuvent être renseignées par intervention.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis dépannage et installation sur place",
+          titre: "Devis de dépannage et d’installation",
           description:
-            "Votre catalogue plomberie et CVC est configuré avec vos forfaits de déplacement, vos tarifs PAC et vos prestations types. Vous créez et envoyez depuis votre téléphone, dans le camion. Le client reçoit un PDF professionnel en quelques minutes.",
+            "Préparez le devis avec vos prestations et tarifs saisis. Vérifiez quantités, prix et taux applicables avant de l’émettre.",
         },
         {
-          titre: "Contrats d'entretien facturés automatiquement",
+          titre: "Factures récurrentes à valider",
           description:
-            "Vos contrats de maintenance PAC, chaudière, climatisation sont configurés une fois. Les factures récurrentes partent automatiquement à vos clients à la date définie. Vous n'y pensez plus.",
+            "Leur préparation dépend des droits de votre formule et des réglages du contrat. Vérifiez dates, montants et destinataires; validez chaque émission et envoi.",
         },
         {
-          titre: "Marge chantier CVC visible pendant les travaux",
+          titre: "Estimation des coûts de chantier",
           description:
-            "Vos techniciens pointent leurs heures via un simple lien. Atelier croise les heures réelles, le coût des matériaux et vos dépenses terrain : vous voyez votre marge en direct. Pas à la fin.",
+            "Renseignez heures, pièces et déplacements pour une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier gère les devis de dépannage rapide en moins de 2 minutes ?",
+        question: "Puis-je préparer un devis de dépannage depuis mon catalogue ?",
         answer:
-          "Oui. Votre catalogue contient vos forfaits de déplacement, vos tarifs horaires et vos prestations types dépannage. Vous créez un devis en moins de 2 minutes, vous l'envoyez par email depuis votre téléphone.",
+          "Oui. Renseignez vos forfaits, prestations et tarifs dans le catalogue, puis vérifiez quantités, prix et taux applicables avant d’émettre le devis.",
       },
       {
-        question: "Je peux suivre mes contrats de maintenance PAC et climatisation ?",
+        question: "Comment fonctionnent les factures récurrentes d’entretien ?",
         answer:
-          "Oui. Atelier génère automatiquement les factures récurrentes pour vos contrats d'entretien PAC, chaudière, climatisation. Elles partent à la date que vous avez définie, sans aucune intervention de votre part. Le décret 2020-912 impose un entretien annuel : ne ratez plus une échéance.",
+          "Leur préparation dépend des droits de votre formule et des réglages du contrat. Vérifiez chaque échéance, montant et destinataire; aucun document n’est émis ou envoyé sans votre validation.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures au format Factur-X requis par la réforme obligatoire de septembre 2026. Particulièrement utile si vous travaillez avec des bailleurs sociaux ou des gestionnaires de copropriété.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Je peux voir ma marge sur un chantier CVC avant qu'il soit terminé ?",
+        question: "Puis-je suivre les coûts d’un chantier CVC ?",
         answer:
-          "Oui. C'est la différence principale avec Obat ou Batappli. Atelier croise vos heures réelles, le coût des matériaux et vos dépenses terrain pour vous donner votre marge pendant le chantier. Pas à la fin.",
+          "Vous pouvez estimer les coûts à partir des heures, pièces et déplacements saisis. Les coûts manquants et le reste à faire ne sont pas calculés; vérifiez l’estimation.",
       },
       {
-        question: "Mes techniciens peuvent pointer leurs heures sur plusieurs interventions dans la journée ?",
+        question: "L’équipe peut-elle renseigner ses heures par intervention ?",
         answer:
-          "Oui. Depuis leur lien personnel, ils sélectionnent le chantier, ils pointent leurs heures d'arrivée et de départ. Vous voyez tout en temps réel depuis votre tableau de bord sans passer d'appel.",
+          "Les membres de l’équipe peuvent saisir leurs heures selon les accès configurés. Vous vérifiez ces données avant de les utiliser pour le suivi des coûts.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre environnement est installé avec votre catalogue plomberie/CVC et vos tarifs. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Interventions et contrats à renseigner.",
+      subline: "Les factures récurrentes dépendent des droits et réglages de votre formule. Vérifiez chaque document avant émission ou envoi.",
     },
     seo: {
-      title: "Logiciel devis plombier chauffagiste | Gestion chantier CVC - Atelier",
+      title: "Logiciel devis plombier chauffagiste | Devis et contrats - Atelier",
       description:
-        "Devis dépannage en 2 minutes, contrats de maintenance PAC automatiques, marge chantier en temps réel. Conçu pour les plombiers et chauffagistes. Opérationnel en 48h.",
+        "Préparez des devis de plomberie et CVC, suivez contrats d’entretien et dépenses saisies. Les factures récurrentes dépendent des droits et réglages; validez chaque émission et envoi.",
     },
     setupOffer: {
-      headline: "On configure vos contrats d'entretien. Ils se facturent seuls.",
-      subline: "Forfaits dépannage, tarifs PAC, contrats de maintenance : tout est prêt avant votre premier chantier. Support prioritaire pendant 14 jours inclus.",
+      headline: "Interventions et contrats à renseigner.",
+      subline: "Les factures récurrentes dépendent des réglages et droits de votre formule; relisez et validez chaque document avant émission ou envoi.",
     },
   },
   {
@@ -291,108 +291,108 @@ export const metiers: MetierData[] = [
     metier: "Menuisier",
     whatsapp: "menuisier",
     hero: {
-      headline: "Je ne perds plus un chantier à cause d'un devis trop lent.",
-      headlineAccent: "un chantier",
+      headline: "Préparez vos devis avec des variantes de matériaux.",
+      headlineAccent: "variantes de matériaux",
       subheadline:
-        "Je chiffre mes fenêtres, portes et escaliers avec mes variantes, j'affiche mes aides et je sais ce que me rapporte chaque ouvrage avant la dernière pose.",
-      ctaPrimary: "Ouvrage chiffré en 2 min",
+        "Rassemblez dimensions, essences et finitions dans le devis. Vérifiez les tarifs et les taux de TVA applicables avant de le transmettre.",
+      ctaPrimary: "Préparer un devis",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge ouvrage",
-        status: "Pose en cours",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "34%",
-        target: "Budget cible : 30%",
+        target: "Budget provisoire saisi : 30%",
         progress: "34%",
-        detail: "Fenêtres PVC : pose + quincaillerie + finitions",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Validé",
-        label: "Aide affichée",
-        reference: "MaPrimeRénov · Dossier MARTIN",
-        detail: "1 200€ déduits du reste à charge client",
+        badge: "Exemple fictif",
+        label: "Montant à vérifier",
+        reference: "Exemple · aide à la rénovation",
+        detail: "Montant saisi à titre illustratif : 1 200 €",
       },
       latest: {
-        label: "Dernier devis",
-        time: "Il y a 3 min",
-        reference: "DEV-2026-098",
-        detail: "Variante chêne / MDF laqué prête à signer",
-        amount: "6 740€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Variante chêne / MDF",
+        detail: "Exemple · prix et conditions à vérifier",
+        amount: "6 740 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Un devis avec variantes chêne / MDF laqué vous prend 2h : vous le refaites souvent de zéro.",
-        "Vous perdez des chantiers parce que votre devis pose de fenêtres PVC part 3 jours après la visite.",
-        "Vous ne savez plus où en sont vos compagnons sur les différents chantiers de pose.",
-        "Vous ne savez pas si un ouvrage sur-mesure est rentable avant d'avoir tout payé.",
+        "Un ouvrage peut comporter plusieurs essences, dimensions et finitions.",
+        "Les tarifs et options de pose se retrouvent dans le devis.",
+        "Les étapes de pose et les heures d’équipe se suivent par chantier.",
+        "L’estimation de marge dépend des heures et achats renseignés.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis au m² avec variantes matière en 2 minutes",
+          titre: "Devis avec variantes de matériaux",
           description:
-            "Votre catalogue intègre vos essences de bois, vos finitions et vos quincailleries. Une ligne dans le devis, plusieurs options matière : le client choisit, le prix se met à jour. TVA 10% pose rénovation appliquée automatiquement.",
+            "Présentez dimensions, essences, finitions et prix renseignés. Vérifiez taux de TVA et montants d’aides éventuels avant de les inclure.",
         },
         {
-          titre: "Jalons de pose avec planning équipe",
+          titre: "Étapes de pose par chantier",
           description:
-            "Atelier suggère les jalons selon le type de chantier : dépose, saignées, pose, finitions, livraison. Vous les assignez à vos compagnons et suivez l'avancement en temps réel depuis votre téléphone.",
+            "Rassemblez les tâches et personnes associées à chaque chantier. L’avancement dépend des informations saisies par l’équipe.",
         },
         {
-          titre: "Rapport chantier PDF avec photos à la livraison",
+          titre: "Temps et coûts par ouvrage",
           description:
-            "Atelier compile vos photos de chantier dans un rapport PDF professionnel. Vous l'envoyez au client en un clic à la livraison. Un document propre qui reflète la qualité de votre travail.",
+            "Renseignez heures et achats pour une estimation. Les dépenses non saisies et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Le catalogue gère la tarification au m², au ml et à la pièce ?",
+        question: "Le catalogue peut-il reprendre plusieurs unités et matériaux ?",
         answer:
-          "Oui. Atelier intègre nativement la tarification dimensionnelle : m², ml, m³, à la pièce. Vous entrez les dimensions dans le devis, le calcul se fait automatiquement selon vos tarifs catalogue. Plus de calculette.",
+          "Renseignez unités, dimensions, essences et finitions dans le catalogue. Les calculs reprennent ces données; vérifiez quantités, prix et taux avant émission.",
       },
       {
-        question: "MaPrimeRénov s'affiche sur mes devis de pose de fenêtres ?",
+        question: "Atelier détermine-t-il l’éligibilité aux aides de rénovation ?",
         answer:
-          "Oui. Pour les chantiers éligibles aux aides à la rénovation, Atelier affiche automatiquement le montant de l'aide MaPrimeRénov et le reste à charge client sur le PDF du devis. Ça lève les objections prix.",
+          "Non. L’éligibilité et le montant doivent être vérifiés auprès des organismes compétents. Si vous mentionnez une aide, saisissez uniquement un montant contrôlé; Atelier ne calcule pas l’aide et ne garantit pas son obtention.",
       },
       {
-        question: "Je peux gérer plusieurs chantiers de pose en même temps ?",
+        question: "Puis-je suivre plusieurs chantiers de pose ?",
         answer:
-          "Oui. Chaque chantier a sa propre vue avec ses tâches, ses jalons et son équipe assignée. Vous voyez l'avancement de chaque chantier depuis votre tableau de bord.",
+          "Vous pouvez rassembler tâches et personnes par chantier. L’avancement présenté dépend des informations saisies et tenues à jour par l’équipe.",
       },
       {
-        question: "Je peux voir la marge réelle d'un chantier menuiserie avant qu'il soit livré ?",
+        question: "Puis-je connaître la marge d’un ouvrage avant sa livraison ?",
         answer:
-          "Oui. C'est la fonctionnalité que Boby et Obat n'ont pas. Atelier croise vos heures pointées, vos achats de matériaux et vos dépenses terrain pour vous donner votre marge réelle pendant le chantier.",
+          "Atelier peut estimer la marge à partir des heures, achats et dépenses saisis. Les coûts manquants et le reste à faire ne sont pas calculés; contrôlez l’estimation avant décision.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Vos factures sont générées nativement au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité sans rien changer.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre environnement est installé avec votre catalogue menuiserie et vos tarifs. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Essences et finitions à renseigner.",
+      subline: "Renseignez les variantes et prix matière. Vérifiez les taux et éventuels montants d’aides avant de les inclure.",
     },
     seo: {
-      title: "Logiciel devis menuisier | Devis m², pose et gestion chantier - Atelier",
+      title: "Logiciel devis menuisier | Devis et variantes de matériaux - Atelier",
       description:
-        "Devis menuiserie avec variantes matière en 2 minutes, MaPrimeRénov automatique, suivi de pose et marge chantier en temps réel. Conçu pour les menuisiers. Opérationnel en 48h.",
+        "Préparez des devis de menuiserie avec variantes de matériaux et suivez les coûts saisis. Les taux de TVA et montants d’aides restent à vérifier; Atelier ne détermine pas l’éligibilité.",
     },
     setupOffer: {
-      headline: "On configure votre catalogue essences et finitions. Vous, vous posez.",
-      subline: "Bois, quincaillerie, jalons de pose type : tout est prêt avant votre premier devis. Support prioritaire pendant 14 jours inclus.",
+      headline: "Essences et finitions à renseigner.",
+      subline: "Renseignez les variantes et prix. Vérifiez taux de TVA et éventuels montants d’aides avant de les inclure dans un devis.",
     },
   },
   {
@@ -400,224 +400,223 @@ export const metiers: MetierData[] = [
     metier: "Peintre / Plâtrier",
     whatsapp: "peintre en bâtiment",
     hero: {
-      headline: "Je n'envoie plus mes devis après le concurrent.",
-      headlineAccent: "après le concurrent",
+      headline: "Préparez vos devis de peinture à partir des surfaces.",
+      headlineAccent: "à partir des surfaces",
       subheadline:
-        "Je calcule mes surfaces chez le client, j'applique la bonne TVA et je relance mes devis sans y penser, pour savoir ce que me rapporte chaque chantier avant d'acheter la peinture.",
-      ctaPrimary: "Devis avant le concurrent",
+        "Renseignez mesures, prestations et matériaux. Vérifiez les taux et montants d’aide avant de les indiquer; Atelier ne détermine pas l’éligibilité.",
+      ctaPrimary: "Parler de mes devis",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge surfaces",
-        status: "Appartement T3",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "29%",
-        target: "Budget cible : 26%",
+        target: "Budget provisoire saisi : 26%",
         progress: "29%",
-        detail: "Peinture murs/plafonds : m² calculés + matières",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Ce matin",
-        label: "Relance automatique",
-        reference: "FAC-2026-027 · M. Lefèvre",
-        detail: "1 680€ encaissés sur solde de chantier",
+        badge: "Exemple fictif",
+        label: "Solde à vérifier",
+        reference: "Exemple · facture de chantier",
+        detail: "Montant illustratif : 1 680 € · contrôle avant émission",
       },
       latest: {
-        label: "Devis au m²",
-        time: "Il y a 6 min",
-        reference: "DEV-2026-121",
-        detail: "72 m² murs + plafonds, TVA rénovation appliquée",
-        amount: "2 960€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Peinture murs et plafonds",
+        detail: "Exemple · surface et taux à vérifier",
+        amount: "2 960 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Vous faites la visite, vous calculez les surfaces chez vous le soir : le devis part le lendemain, parfois plus tard.",
-        "Vous avez perdu des chantiers parce qu'un concurrent a envoyé son devis avant vous.",
-        "La TVA 10% rénovation, vous l'appliquez à l'œil. Et vous n'êtes pas toujours sûr d'avoir le bon taux.",
-        "Vous avez des factures en retard que vous n'avez pas relancées depuis des semaines.",
+        "La surface et la préparation déterminent les quantités à chiffrer.",
+        "Le taux applicable dépend de la nature des travaux et du logement.",
+        "Devis sans réponse et factures à échéance demandent un suivi.",
+        "L’estimation des coûts dépend des heures et achats enregistrés.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis au m² depuis votre téléphone",
+          titre: "Devis de peinture à partir des surfaces",
           description:
-            "Votre catalogue peinture et plâtrerie est configuré avec vos tarifs au m². Vous entrez les surfaces sur place, le devis se calcule automatiquement. TVA 10% rénovation ou 5,5% pour les travaux éligibles, appliquée sans y penser.",
+            "Saisissez les dimensions et prestations du catalogue. Vérifiez taux de TVA, quantités et prix avant l’émission du devis.",
         },
         {
-          titre: "MaPrimeRénov et CEE sur vos devis",
+          titre: "Aides à vérifier avant de les indiquer",
           description:
-            "Pour les chantiers ITE ou isolation éligibles, Atelier affiche automatiquement le montant de l'aide et le reste à charge client sur le PDF. Vos clients voient ce qu'ils paient vraiment. Ça lève les objections prix.",
+            "L’éligibilité et le montant restent à vérifier auprès des organismes concernés. Si vous indiquez une aide, saisissez un montant contrôlé; Atelier ne calcule pas l’éligibilité.",
         },
         {
-          titre: "Relances automatiques chaque matin",
+          titre: "Relances à vérifier avant envoi",
           description:
-            "Atelier identifie vos devis sans réponse et vos factures en retard. Les relances partent automatiquement par email. Vous récupérez des paiements sans passer un seul appel.",
+            "Suivez devis sans réponse et factures à échéance. Vérifiez le destinataire et le message; aucun envoi sans votre accord.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier applique automatiquement la TVA 10% pour les travaux de peinture en rénovation ?",
+        question: "Atelier applique-t-il automatiquement le taux de TVA adapté ?",
         answer:
-          "Oui. Vous configurez le taux par prestation dans votre catalogue : 10% pour les travaux de rénovation, 5,5% pour les travaux d'amélioration énergétique (isolation), 20% pour le neuf. Le devis applique le bon taux sans que vous ayez à vérifier.",
+          "Vous renseignez le taux dans le catalogue, puis vérifiez qu’il correspond au logement, aux travaux et aux conditions applicables. Atelier ne détermine pas automatiquement le taux légal.",
       },
       {
-        question: "Je peux créer des modèles de devis réutilisables pour la peinture et la plâtrerie ?",
+        question: "Puis-je réutiliser mes prestations types de peinture ?",
         answer:
-          "Oui. Vous créez des prestations types : réfection peinture appartement, enduit plâtre murs, isolation ITE. Avec vos lignes pré-remplies. Vous dupliquez et ajustez pour chaque client. Plus besoin de repartir de zéro.",
+          "Vous pouvez préparer des prestations types avec vos lignes et tarifs, puis les reprendre dans un devis. Vérifiez quantités, conditions et montants avant émission.",
       },
       {
-        question: "Atelier calcule automatiquement les surfaces ?",
+        question: "Atelier calcule-t-il les surfaces ?",
         answer:
-          "Vous entrez les dimensions : longueur, largeur, hauteur si besoin. Atelier calcule le m² de peinture ou d'enduit selon la prestation. Plus de calculette, plus d'erreurs de calcul.",
+          "Vous saisissez les dimensions nécessaires; les calculs reprennent ces mesures. Vérifiez les dimensions, unités et quantités avant d’émettre le devis.",
       },
       {
-        question: "Je vois ma marge réelle sur chaque chantier ?",
+        question: "Comment la marge de chantier est-elle estimée ?",
         answer:
-          "Oui. Atelier croise vos heures pointées et vos dépenses matières pour vous donner votre marge pendant le chantier. Si vous dépassez votre budget cible, vous êtes alerté immédiatement.",
+          "Elle peut être estimée à partir des heures, achats et dépenses saisis. Les coûts manquants et le reste à faire ne sont pas calculés; contrôlez l’estimation avant décision.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité aujourd'hui sans rien changer.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Mes clients peuvent signer le devis en ligne ?",
+        question: "La signature électronique est-elle disponible ?",
         answer:
-          "Oui. Chaque devis contient un lien de signature électronique. Votre client reçoit le PDF par email, il signe depuis son téléphone. Vous êtes notifié en temps réel.",
+          "Si cette option est activée pour votre compte, le client peut suivre le lien prévu et signer. La signature n’est acquise qu’après sa confirmation; vérifiez le statut reçu.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Surfaces et prestations à renseigner.",
+      subline: "Saisissez mesures et prix; taux et aides restent à vérifier auprès des organismes concernés avant d’émettre un devis.",
     },
     seo: {
-      title: "Logiciel devis peintre bâtiment | Devis m², TVA auto et relances - Atelier",
+      title: "Logiciel devis peintre | Chiffrage au m² et suivi de chantier - Atelier",
       description:
-        "Créez vos devis peinture au m² depuis le terrain, TVA 10% rénovation automatique, MaPrimeRénov et relances impayés. Conçu pour les peintres et plâtriers. Opérationnel en 48h.",
+        "Préparez des devis peinture au m² à partir des mesures et tarifs saisis. Vérifiez taux, aides et relances; Atelier ne calcule pas l’éligibilité et la marge reste estimative.",
     },
     setupOffer: {
-      headline: "On configure vos prestations types. Le devis part le soir même.",
-      subline: "Tarifs au m², TVA rénovation, prestations peinture et plâtrerie pré-remplies : tout est prêt avant votre première visite. Support prioritaire pendant 14 jours inclus.",
+      headline: "Surfaces et prestations à renseigner.",
+      subline: "Saisissez les mesures et tarifs du catalogue. Vérifiez le taux applicable et tout montant d’aide auprès des organismes concernés.",
     },
   },
   {
     slug: "tolier",
     metier: "Tôlier / Métallier",
     whatsapp: "métallier",
-    whatsappHook: "Bonjour Samuel, j'ai vu votre pub sur les prix matière. On peut en parler ?",
+    whatsappHook: "Bonjour Samuel, je souhaite échanger au sujet du chiffrage en métallerie. Merci.",
     hero: {
-      headline: "Je ne perds plus de temps ni de marge sur mes devis complexes.",
-      headlineAccent: "devis complexes",
+      headline: "Structurez vos devis métal par dimensions et finitions.",
+      headlineAccent: "dimensions et finitions",
       subheadline:
-        "Je chiffre mes garde-corps en quelques minutes, je garde mes variantes et je relance mes devis sans y penser.\nJe vois ce qu'il me reste après mes heures d'atelier, mes matières et mes achats, même quand l'alu ou l'acier bouge.",
-      ctaPrimary: "Chiffrer au m² en 2 min",
+        "Rassemblez lignes au mètre ou à la pièce avec les prix saisis dans votre catalogue. Vérifiez les tarifs matière avant de transmettre le devis.",
+      ctaPrimary: "Parler de mon chiffrage",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge garde-corps",
-        status: "Atelier",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "23%",
-        target: "Budget cible : 22%",
+        target: "Budget provisoire saisi : 22%",
         progress: "23%",
-        detail: "Acier + thermolaquage + heures atelier et pose",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Alu +4,2%",
-        label: "Prix matière suivi",
-        reference: "Aluminium · cours du jour",
-        detail: "Catalogue au ml recalculé avant l'envoi du devis",
+        badge: "Exemple fictif",
+        label: "Prix matière saisi",
+        reference: "Exemple · aluminium",
+        detail: "Tarif illustratif : à confirmer auprès du fournisseur",
       },
       latest: {
-        label: "Devis B2B",
-        time: "Il y a 9 min",
-        reference: "DEV-2026-056",
-        detail: "Garde-corps 18 ml avec option inox brossé",
-        amount: "8 920€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Garde-corps avec option inox",
+        detail: "Exemple · dimensions et tarifs à vérifier",
+        amount: "8 920 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Un devis garde-corps avec variantes de finition vous prend 2h, parfois plus.",
-        "Le prix de l'alu, du cuivre, du zinc ou de l'inox bouge et vous recalculez tout à la main à chaque devis.",
-        "Vous ne savez pas toujours si un ouvrage sur-mesure est rentable avant d'avoir tout payé.",
-        "Vos clients B2B vous demandent des devis précis rapidement : vous n'avez pas toujours le temps.",
+        "Un ouvrage sur mesure combine dimensions, matières et finitions.",
+        "Les prix matière saisis dans le catalogue sont à mettre à jour et vérifier.",
+        "Les heures d’atelier, de pose et les achats contribuent au coût estimé.",
+        "Les devis B2B peuvent regrouper plusieurs lignes et options.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Catalogue dimensionnel au ml et au m²",
+          titre: "Catalogue dimensionnel",
           description:
-            "Votre catalogue intègre vos tarifs au mètre linéaire et au mètre carré. Vous entrez les dimensions dans le devis, le calcul se fait seul. Vous changez le prix matière une fois dans le catalogue : tous vos prochains devis en tiennent compte.",
+            "Renseignez vos unités, dimensions et prix au ml ou au m². Les calculs reprennent les données du catalogue; vérifiez les tarifs avant émission.",
         },
         {
-          titre: "Devis multi-lignes avec variantes de finition",
+          titre: "Devis avec variantes de finition",
           description:
-            "Garde-corps, portails, pergolas : vous créez des devis complexes avec plusieurs options de finition, de matière et de dimensions. Le client compare les versions que vous lui préparez, et choisit.",
+            "Présentez plusieurs options de matière, finition et dimension dans le devis. Vérifiez prix et conditions avant de le transmettre au client.",
         },
         {
-          titre: "Marge réelle par ouvrage",
+          titre: "Estimation des coûts par ouvrage",
           description:
-            "Atelier calcule votre marge sur chaque chantier : matières, heures passées en atelier et sur site, sous-traitance. Vous savez ce qu'un garde-corps sur-mesure vous rapporte vraiment.",
+            "Renseignez heures d’atelier, pose, matières et sous-traitance pour une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
         {
-          titre: "Cours LME aluminium, cuivre et zinc dans vos devis",
+          titre: "Prix matière saisis dans le catalogue",
           description:
-            "Vous avez perdu une marge sur le dernier chantier parce que le cuivre avait pris 6% entre le devis et la commande. Atelier calcule automatiquement le prix de vos lignes matière avec les cours du jour, mis à jour toutes les 10 min, en appliquant votre coefficient fournisseur configuré une fois en paramètres. À la validation, le cours est figé sur le devis : traçabilité complète si un client conteste.",
+            "Les tarifs suivent les informations fournisseur que vous renseignez. Actualisez-les et vérifiez le prix applicable avant de transmettre le devis.",
         },
       ],
     },
     faq: [
       {
-        question: "Le catalogue gère les prix à la tonne, au kg, au ml et au m² ?",
+        question: "Le catalogue peut-il reprendre mes unités et dimensions ?",
         answer:
-          "Vous configurez vos unités librement : au kg, à la tonne, au ml, au m² ou à la pièce. Atelier s'adapte à votre façon de chiffrer, pas l'inverse.",
+          "Renseignez unités, dimensions et prix dans le catalogue. Les calculs reprennent ces données; vérifiez unités, quantités et tarifs avant d’émettre le devis.",
       },
       {
-        question: "Je peux gérer des clients B2B avec des conditions tarifaires spécifiques ?",
+        question: "Puis-je enregistrer des conditions tarifaires par client ?",
         answer:
-          "Oui. Vous créez des profils clients avec leurs conditions tarifaires. Quand vous créez un devis pour ce client, Atelier applique automatiquement ses tarifs spécifiques.",
+          "Les conditions peuvent être renseignées dans le dossier client lorsqu’elles sont disponibles dans votre formule. Vérifiez les prix et règles repris sur chaque devis avant émission.",
       },
       {
-        question: "Les situations de travaux sur chantiers longs sont gérées ?",
+        question: "Comment préparer une situation de travaux ?",
         answer:
-          "Oui. Pour les chantiers longs, Atelier gère la facturation à l'avancement : vous entrez le pourcentage réalisé, le net à facturer se calcule automatiquement en déduisant les acomptes déjà encaissés.",
+          "Renseignez l’avancement, les acomptes et retenues configurées. Vérifiez le montant obtenu; aucune émission ni aucun envoi ne se fait sans votre confirmation.",
       },
       {
-        question: "Je vois ma marge réelle avant que le chantier soit terminé ?",
+        question: "Puis-je estimer la marge avant la fin d’un chantier ?",
         answer:
-          "Oui. C'est la fonctionnalité qui distingue Atelier d'un simple logiciel de devis. Heures pointées en atelier et sur site, matières achetées, sous-traitance : tout est croisé pour vous donner votre marge pendant le chantier.",
+          "L’estimation utilise les heures, matières et dépenses saisies. Les coûts manquants et le reste à faire ne sont pas calculés; contrôlez les données avant décision.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Particulièrement utile si vous travaillez avec des industriels ou des marchés publics. Atelier génère nativement le format Factur-X requis. Vous êtes en conformité sans rien changer.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre environnement est installé avec votre catalogue dimensionnel et vos conditions tarifaires. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Dimensions et tarifs matière à renseigner.",
+      subline: "Mettez à jour le catalogue avec des tarifs fournisseur vérifiés. Le périmètre et les réglages dépendent de vos droits.",
     },
     seo: {
-      title: "Logiciel devis métallier serrurier | Catalogue au ml/m² et rentabilité - Atelier",
+      title: "Logiciel devis métallier | Catalogue dimensionnel et suivi - Atelier",
       description:
-        "Devis métallerie au ml et au m² calculés automatiquement, mise à jour prix acier en un clic, marge réelle par ouvrage. Conçu pour les tôliers et serruriers-métalliers. Opérationnel en 48h.",
+        "Préparez des devis de métallerie au ml ou au m² avec les tarifs renseignés. Les prix matière sont à mettre à jour et vérifier; la marge utilise les coûts saisis.",
     },
-    pricingNote: "Suivi des prix matière (alu, cuivre, zinc) inclus à partir de la formule Pro.",
     setupOffer: {
-      headline: "On configure votre catalogue au ml et au m². Vous, vous chiffrez.",
-      subline: "Tarifs matière, coefficient fournisseur, variantes de finition : tout est prêt avant votre premier devis. Support prioritaire pendant 14 jours inclus.",
+      headline: "Dimensions et tarifs matière à renseigner.",
+      subline: "Ajoutez les prix vérifiés dans votre catalogue. Vérifiez dimensions, tarifs et conditions avant d’émettre un devis.",
     },
   },
   {
@@ -625,108 +624,108 @@ export const metiers: MetierData[] = [
     metier: "Paysagiste",
     whatsapp: "paysagiste",
     hero: {
-      headline: "Je ne rate plus une facture d'entretien quand je suis sur le terrain.",
-      headlineAccent: "une facture d'entretien",
+      headline: "Suivez devis, contrats d’entretien et chantiers.",
+      headlineAccent: "contrats d’entretien",
       subheadline:
-        "Je facture mes contrats automatiquement, je chiffre mes créations au m² depuis le terrain et je garde mes équipes synchronisées, sans retrouver ma paperasse le soir.",
-      ctaPrimary: "Facturer sans y penser",
+        "Préparez les prestations par site et saisissez les coûts utiles au suivi. Les factures récurrentes dépendent de vos droits et réglages et restent à valider.",
+      ctaPrimary: "Suivre mes contrats",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge création",
-        status: "Jardin privé",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "32%",
-        target: "Budget cible : 28%",
+        target: "Budget provisoire saisi : 28%",
         progress: "32%",
-        detail: "Gazon + clôture : végétaux, matériaux et main d'oeuvre",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Mensuel",
-        label: "Contrat facturé",
-        reference: "ENT-2026-014 · Résidence Érables",
-        detail: "1 150€ envoyés automatiquement pour l'entretien",
+        badge: "Exemple fictif",
+        label: "Contrat d’entretien",
+        reference: "Exemple · résidence",
+        detail: "Montant indicatif : 1 150 € · validation avant envoi",
       },
       latest: {
-        label: "Devis création",
-        time: "Il y a 8 min",
-        reference: "DEV-2026-083",
-        detail: "48 m² gazon + 22 ml clôture depuis le terrain",
-        amount: "5 430€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Gazon + clôture",
+        detail: "Exemple · quantités et tarifs à vérifier",
+        amount: "5 430 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Le lundi matin, organiser les équipes sur 4 ou 5 adresses c'est le chaos : WhatsApp dans tous les sens.",
-        "Vous avez oublié de facturer un contrat d'entretien ce mois-ci parce qu'il était noyé dans le planning.",
-        "Vos devis de création prennent du temps : m² de gazon, ml de clôture, m³ de terre végétale, tout calculé à la main.",
-        "Vous ne savez pas si un chantier de création est rentable une fois la main d'oeuvre et les végétaux déduits.",
+        "Les tournées regroupent plusieurs sites et tâches.",
+        "Les contrats d’entretien comportent des échéances à suivre.",
+        "Un devis de création peut mêler surfaces, longueurs et volumes.",
+        "La marge estimée dépend des heures, végétaux et matériaux enregistrés.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Factures récurrentes automatiques",
+          titre: "Factures récurrentes à valider",
           description:
-            "Vos contrats d'entretien sont configurés une fois. Les factures partent automatiquement chaque mois à vos clients, à la date que vous avez définie. TVA 10% entretien jardins privés appliquée correctement.",
+            "Leur préparation dépend des droits de votre formule et des réglages du contrat. Vérifiez dates, montants et destinataires; validez chaque émission et envoi.",
         },
         {
-          titre: "Planning de tournées multi-sites",
+          titre: "Planning de chantiers multi-sites",
           description:
-            "Chaque membre de votre équipe voit ses adresses du jour depuis son téléphone via un simple lien, sans télécharger d'application. Vous voyez en temps réel qui est où et l'avancement de chaque site.",
+            "Rassemblez sites, tâches et équipes dans le planning. Les disponibilités et l’avancement dépendent des informations tenues à jour par l’équipe.",
         },
         {
           titre: "Devis de création au m² et au ml",
           description:
-            "Votre catalogue paysage intègre vos tarifs au m², au ml et au m³. Gazon, clôture, dallage, terre végétale : vous entrez les dimensions, le devis se calcule seul. Envoyé avant de quitter le client.",
+            "Saisissez dimensions, quantités et prix du catalogue pour préparer le devis. Vérifiez taux de TVA et montants avant émission.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier gère la TVA 10% pour l'entretien de jardins de particuliers ?",
+        question: "Atelier applique-t-il automatiquement le bon taux de TVA ?",
         answer:
-          "Oui. La TVA à taux réduit s'applique aux prestations d'entretien de jardins de particuliers. Vous configurez le taux dans votre catalogue une fois, il s'applique automatiquement sur tous les devis et factures correspondants.",
+          "Vous renseignez le taux dans le catalogue, puis vérifiez qu’il correspond au logement, aux travaux et aux conditions applicables. Atelier ne détermine pas automatiquement le taux légal.",
       },
       {
-        question: "Mes agents peuvent pointer leurs heures sur plusieurs sites dans la journée ?",
+        question: "L’équipe peut-elle renseigner ses heures par site ?",
         answer:
-          "Oui. Depuis leur lien personnel, ils sélectionnent le site, ils pointent leurs heures d'arrivée et de départ. Vous voyez tout en temps réel sans passer d'appel.",
+          "Les membres de l’équipe peuvent saisir leurs heures selon les accès configurés. Vous vérifiez ces données avant de les utiliser pour le suivi des coûts.",
       },
       {
-        question: "Atelier gère les devis saisonniers (tonte printemps, taille haies automne) ?",
+        question: "Puis-je réutiliser des prestations saisonnières ?",
         answer:
-          "Oui. Vous créez des prestations types par saison. Vous les dupliquez d'une année sur l'autre en ajustant juste les tarifs. Plus besoin de repartir de zéro à chaque saison.",
+          "Vous pouvez préparer des prestations types, puis les reprendre et modifier les tarifs pour un nouveau devis. Vérifiez les quantités et conditions avant émission.",
       },
       {
-        question: "Je peux suivre les dépenses de végétaux et matériaux par chantier ?",
+        question: "Comment les coûts de végétaux et matériaux sont-ils suivis ?",
         answer:
-          "Oui. Vous enregistrez chaque achat sur le chantier correspondant : plants, graviers, mobilier urbain. Atelier calcule votre marge réelle en déduisant ces dépenses du chiffre d'affaires.",
+          "Rattachez les achats enregistrés au chantier concerné. La marge affichée reste une estimation basée sur les coûts saisis, sans prévoir le reste à faire.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Vos factures récurrentes d'entretien et vos factures de chantier sont générées au format Factur-X requis par la réforme obligatoire de septembre 2026.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre environnement est installé avec votre catalogue paysage et vos contrats d'entretien. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Contrats et tournées à cadrer.",
+      subline: "Les factures récurrentes dépendent des droits et réglages de votre formule; relisez et validez chaque document avant émission ou envoi.",
     },
     seo: {
-      title: "Logiciel devis paysagiste | Contrats entretien et gestion tournées - Atelier",
+      title: "Logiciel devis paysagiste | Contrats et suivi de chantier - Atelier",
       description:
-        "Factures récurrentes automatiques pour vos contrats d'entretien, planning tournées multi-sites et devis de création au m². Conçu pour les paysagistes. Opérationnel en 48h.",
+        "Préparez des devis de paysage et suivez contrats, sites et coûts saisis. Les factures récurrentes dépendent des droits et réglages et restent à valider avant envoi.",
     },
     setupOffer: {
-      headline: "On configure vos contrats d'entretien. Ils se facturent seuls.",
-      subline: "Tarifs au m²/ml, contrats récurrents, TVA entretien jardins : tout est prêt avant votre première tournée. Support prioritaire pendant 14 jours inclus.",
+      headline: "Prestations et contrats à renseigner.",
+      subline: "Les factures récurrentes dépendent des droits et réglages; relisez les échéances et validez chaque document avant émission ou envoi.",
     },
   },
   {
@@ -734,108 +733,108 @@ export const metiers: MetierData[] = [
     metier: "Maçon / Rénovation",
     whatsapp: "maçon",
     hero: {
-      headline: "Je ne découvre plus ma perte à la dernière facture.",
-      headlineAccent: "ma perte",
+      headline: "Suivez les situations et les coûts saisis par chantier.",
+      headlineAccent: "situations et les coûts",
       subheadline:
-        "Je vois ma marge pendant les travaux, je rattache mes dépenses terrain au bon chantier et j'envoie mes situations avant de manquer de trésorerie.",
-      ctaPrimary: "Savoir si je gagne",
+        "Rassemblez l’avancement déclaré, les acomptes et les dépenses enregistrées. La marge est estimée sur les coûts saisis et ne prévoit pas le reste à faire.",
+      ctaPrimary: "Suivre mes chantiers",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge rénovation",
-        status: "Phase 2/4",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "21%",
-        target: "Budget cible : 20%",
+        target: "Budget provisoire saisi : 20%",
         progress: "21%",
-        detail: "Heures + matériaux + sous-traitants consolidés",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "À facturer",
-        label: "Situation travaux",
-        reference: "SIT-2026-006 · Maison Moreau",
-        detail: "12 400€ générés à 45% d'avancement",
+        badge: "Exemple fictif",
+        label: "Situation de travaux",
+        reference: "Exemple · rénovation",
+        detail: "Montant illustratif : 12 400 € · avancement à valider",
       },
       latest: {
-        label: "Dépense terrain",
-        time: "Il y a 4 min",
-        reference: "ACH-2026-219",
-        detail: "Location mini-pelle rattachée au bon chantier",
-        amount: "690€",
+        label: "Dépense · exemple",
+        time: "Exemple fictif",
+        reference: "Location de mini-pelle",
+        detail: "Exemple · rattachement chantier à vérifier",
+        amount: "690 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Vous êtes à court en cours de chantier parce qu'une facture de situation n'est pas partie à temps.",
-        "Vous avez du mal à calculer ce qu'un chantier de 3 mois vous a vraiment coûté : matériaux, sous-traitants, heures.",
-        "Vos dépenses terrain s'accumulent : location de matériel, livraisons, carburant. Et vous les ressaisissez le soir.",
-        "Vous ne savez pas si un chantier est rentable avant d'avoir reçu toutes les factures fournisseurs.",
+        "Les situations d’avancement récapitulent les montants déjà facturés et les acomptes.",
+        "Un chantier de rénovation peut associer matériaux, sous-traitance et main-d’œuvre.",
+        "Les dépenses terrain se rattachent au chantier concerné.",
+        "Une estimation n’inclut pas les heures et factures qui n’ont pas été enregistrées.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Situations de travaux à l'avancement",
+          titre: "Situations de travaux à l’avancement",
           description:
-            "Vous entrez le pourcentage d'avancement réalisé. Atelier calcule automatiquement le net à facturer en déduisant les acomptes et la retenue de garantie configurée. La facture de situation se génère et part au client.",
+            "Saisissez l’avancement, les acomptes et la retenue configurée. Vérifiez le montant; le document n’est pas émis ni envoyé sans votre confirmation.",
         },
         {
-          titre: "Dépenses chantier depuis le terrain",
+          titre: "Dépenses rattachées au chantier",
           description:
-            "Vous photographiez vos tickets de caisse depuis votre téléphone. Atelier extrait automatiquement le montant, le fournisseur et la catégorie. Chaque dépense est rattachée au bon chantier en temps réel.",
+            "Renseignez chaque dépense et associez-la au chantier concerné. Vérifiez montant, fournisseur et catégorie avant de l’enregistrer.",
         },
         {
-          titre: "Rentabilité chantier avant la fin",
+          titre: "Estimation des coûts du chantier",
           description:
-            "Atelier consolide heures pointées, matériaux, sous-traitants et dépenses diverses. Vous voyez votre marge réelle pendant le chantier. Si les coûts dépassent votre budget cible, vous êtes alerté.",
+            "Suivez heures, matériaux et dépenses saisis. L’estimation n’inclut pas les coûts manquants et ne prévoit pas le reste à faire.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier gère les 3 taux de TVA pour la maçonnerie (5,5%, 10%, 20%) ?",
+        question: "Atelier applique-t-il automatiquement le taux de TVA adapté ?",
         answer:
-          "Oui. Vous configurez le taux par prestation : 5,5% pour les travaux d'amélioration énergétique, 10% pour la rénovation de logements de plus de 2 ans, 20% pour la construction neuve. Atelier applique le bon taux automatiquement sur chaque ligne de devis.",
+          "Vous renseignez le taux dans le catalogue, puis vérifiez qu’il correspond au logement, aux travaux et aux conditions applicables. Atelier ne détermine pas automatiquement le taux légal.",
       },
       {
-        question: "Atelier gère la retenue de garantie ?",
+        question: "Comment renseigner une retenue de garantie ?",
         answer:
-          "Oui. Vous configurez le pourcentage de retenue de garantie par chantier. Atelier la déduit automatiquement de chaque situation de travaux et la libère en fin de chantier selon vos conditions.",
+          "Vous pouvez enregistrer la retenue et ses conditions pour le chantier concerné. Vérifiez les montants et modalités; la libération reste à suivre selon votre contrat.",
       },
       {
-        question: "Je peux suivre mes sous-traitants et leurs factures ?",
+        question: "Puis-je suivre les coûts de mes sous-traitants ?",
         answer:
-          "Oui. Chaque sous-traitant est enregistré comme fournisseur. Ses factures sont rattachées au chantier correspondant et intégrées dans le calcul de rentabilité.",
+          "Rattachez au chantier les factures et dépenses que vous enregistrez. L’estimation de marge ne comprend pas les coûts absents du suivi.",
       },
       {
-        question: "Je peux voir ma marge chantier avant d'avoir toutes les factures fournisseurs ?",
+        question: "Puis-je connaître la marge avant d’avoir toutes les factures ?",
         answer:
-          "Oui. Atelier consolide en temps réel vos heures pointées, les dépenses saisies depuis le terrain et les factures fournisseurs enregistrées. Vous avez une estimation fiable de votre marge à tout moment, sans attendre la clôture.",
+          "Atelier peut estimer la marge à partir des heures, dépenses et factures saisies. Les coûts manquants et le reste à faire ne sont pas calculés; vérifiez l’estimation.",
       },
       {
-        question: "MaPrimeRénov s'affiche sur mes devis de rénovation ?",
+        question: "Atelier calcule-t-il l’éligibilité aux aides de rénovation ?",
         answer:
-          "Oui. Pour les chantiers éligibles (rénovation énergétique, isolation, fenêtres), Atelier affiche le montant de l'aide MaPrimeRénov ou CEE et le reste à charge client sur le PDF du devis.",
+          "Non. L’éligibilité et le montant doivent être vérifiés auprès des organismes compétents. Si vous mentionnez une aide, saisissez uniquement un montant contrôlé; Atelier ne calcule pas l’aide et ne garantit pas son obtention.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures et situations de travaux au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité sans rien changer.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Situations et coûts à renseigner.",
+      subline: "Les calculs reprennent l’avancement, les acomptes et coûts saisis; ils ne prévoient pas le reste à faire.",
     },
     seo: {
-      title: "Logiciel pour maçon et entreprise de rénovation | Atelier",
+      title: "Logiciel pour maçon | Situations de travaux et dépenses - Atelier",
       description:
-        "Logiciel de gestion pour maçon et entreprise de rénovation : situations de travaux, TVA 5,5%/10%/20%, dépenses terrain et marge chantier.",
+        "Suivez situations, dépenses et heures renseignées par chantier. La marge reste une estimation basée sur les coûts saisis et ne prévoit pas le reste à faire; les aides sont à vérifier.",
     },
     setupOffer: {
-      headline: "On configure vos situations de travaux. Vous, vous savez si vous gagnez.",
-      subline: "Retenue de garantie, 3 taux de TVA, prestations types : tout est prêt avant votre premier chantier. Support prioritaire pendant 14 jours inclus.",
+      headline: "Situations et conditions à renseigner.",
+      subline: "Renseignez avancement, acomptes et retenues. Vérifiez les montants avant émission; la marge estimée ne prévoit pas les coûts futurs.",
     },
   },
   {
@@ -843,108 +842,108 @@ export const metiers: MetierData[] = [
     metier: "Couvreur / Zingueur",
     whatsapp: "couvreur-zingueur",
     hero: {
-      headline: "Je ne finance plus mes chantiers à la place de mes clients.",
-      headlineAccent: "mes chantiers",
+      headline: "Préparez vos devis de toiture et suivez les acomptes.",
+      headlineAccent: "devis de toiture",
       subheadline:
-        "Je chiffre ma toiture au m², j'envoie mon acompte à la signature et je relance sans y penser, même depuis le toit. Je vois enfin ce qu'il me reste après les tuiles, le zinc et l'échafaudage.",
-      ctaPrimary: "Encaisser dès la signature",
+        "Structurez couverture, zinguerie et fournitures dans un devis. Vérifiez les taux, acomptes et relances avant chaque émission ou envoi.",
+      ctaPrimary: "Préparer un devis",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge réfection toiture",
-        status: "En cours",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "26%",
-        target: "Budget cible : 24%",
+        target: "Budget provisoire saisi : 24%",
         progress: "26%",
-        detail: "Tuiles + zinguerie : CA facturé vs heures, échafaudage et fournitures",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Ce matin",
-        label: "Acompte encaissé",
-        reference: "FAC-2026-063 · M. Perrin",
-        detail: "5 590€ encaissés sur réfection 90 m²",
+        badge: "Exemple fictif",
+        label: "Acompte à vérifier",
+        reference: "Exemple · réfection toiture",
+        detail: "Montant illustratif : 5 590 € · contrôle avant émission",
       },
       latest: {
-        label: "Dernier devis",
-        time: "Il y a 12 min",
-        reference: "DEV-2026-138",
-        detail: "Réfection 90 m² + gouttières envoyé depuis le toit",
-        amount: "18 640€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Réfection + gouttières",
+        detail: "Exemple · document à vérifier avant envoi",
+        amount: "18 640 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Le client attend son devis toiture depuis une semaine parce qu'il faut tout remesurer, tout recalculer, tout remettre en page.",
-        "Une fuite en urgence chamboule le planning, et l'intervention dépannage n'est jamais facturée au bon prix.",
-        "Vous avancez l'échafaudage, les tuiles et le zinc, mais l'acompte n'est pas encaissé.",
-        "Entre location d'échafaudage, heures de pose et fournitures, impossible de dire combien la toiture vous a vraiment rapporté.",
+        "Un devis toiture peut combiner couverture, zinguerie, isolation et accessoires.",
+        "Les interventions d’urgence et les acomptes ont des conditions à préciser.",
+        "Les achats et locations de chantier contribuent à l’estimation des coûts.",
+        "La marge estimée dépend des heures et achats enregistrés.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis toiture au m² depuis le terrain",
+          titre: "Devis toiture au m²",
           description:
-            "Couverture, zinguerie, isolation : vos ouvrages sont dans votre catalogue avec vos prix au m² et la bonne TVA. Vous saisissez la surface, ajustez, envoyez. Le client a son devis avant que vous soyez redescendu.",
+            "Préparez couverture, zinguerie et fournitures à partir de votre catalogue. Vérifiez quantités, tarifs et taux de TVA avant émission.",
         },
         {
-          titre: "Acomptes et relances qui partent sans vous",
+          titre: "Acomptes et relances à valider",
           description:
-            "Facture d'acompte générée à la signature, relances automatiques sur les impayés et les devis sans réponse. Vous ne financez plus l'échafaudage et les tuiles sur votre trésorerie.",
+            "Préparez ces documents selon les conditions que vous renseignez. Vérifiez montants, échéances et destinataires; chaque envoi reste à confirmer par vous.",
         },
         {
-          titre: "Marge réelle, échafaudage compris",
+          titre: "Estimation des coûts par toiture",
           description:
-            "Heures pointées, fournitures, location de matériel, dépannages intercalés : Atelier croise tout et vous donne la marge réelle de chaque toiture, pendant le chantier. Pas six mois après.",
+            "Renseignez heures, fournitures et locations pour une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier gère les devis au m² avec mes propres prix ?",
+        question: "Le catalogue reprend-il mes ouvrages et tarifs ?",
         answer:
-          "Oui. Votre catalogue est configuré avec vos ouvrages (couverture tuile, ardoise, bac acier, zinguerie, isolation) et vos prix au m² ou au mètre linéaire. Vous saisissez les quantités, le calcul et la mise en page sont faits.",
+          "Renseignez vos ouvrages et prix dans le catalogue. Les calculs reprennent ces données; vérifiez quantités, tarifs et taux de TVA avant l’émission du devis.",
       },
       {
-        question: "Comment sont facturées les interventions d'urgence ?",
+        question: "Comment préparer une facture de dépannage ?",
         answer:
-          "Vous créez la facture de dépannage en quelques minutes depuis le chantier, avec vos forfaits urgence pré-enregistrés. L'intervention est facturée le jour même, plus jamais oubliée dans un coin de carnet.",
+          "Renseignez les prestations et conditions de votre intervention, puis relisez le document. Vérifiez montant, client et échéance avant émission ou envoi.",
       },
       {
-        question: "Je peux facturer un acompte à la signature du devis ?",
+        question: "Puis-je facturer un acompte à l’acceptation du devis ?",
         answer:
-          "Oui. Le devis accepté génère la facture d'acompte au pourcentage que vous avez défini, avec le solde qui suit l'avancement. Vous n'avancez plus les fournitures sur votre trésorerie.",
+          "Préparez l’acompte selon les conditions que vous avez fixées. Vérifiez le montant et validez vous-même l’émission et l’envoi; le solde reste à suivre selon le chantier.",
       },
       {
-        question: "Mes gars peuvent pointer leurs heures depuis le toit ?",
+        question: "L’équipe peut-elle renseigner ses heures par chantier ?",
         answer:
-          "Oui. Chaque compagnon reçoit un lien personnel : il voit ses chantiers du jour et pointe ses heures depuis son téléphone. Sans application à installer, sans compte à créer.",
+          "Les membres de l’équipe peuvent saisir leurs heures selon les accès configurés. Vous vérifiez ces données avant de les utiliser pour le suivi des coûts.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité sans rien changer à votre façon de travailler.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre catalogue couverture et vos tarifs sont installés. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Ouvrages et acomptes à renseigner.",
+      subline: "Vérifiez quantités, tarifs, taux et conditions d’acompte avant chaque émission ou envoi.",
     },
     seo: {
-      title: "Logiciel devis couvreur | Chiffrage toiture au m² et rentabilité - Atelier",
+      title: "Logiciel devis couvreur | Devis de couverture et suivi - Atelier",
       description:
-        "Créez vos devis de couverture au m² depuis le terrain, encaissez vos acomptes, relancez les impayés automatiquement et suivez la marge réelle de chaque toiture. Opérationnel en 48h.",
+        "Préparez vos devis de couverture au m², suivez acomptes et relances après vérification. La marge estimée repose sur les coûts enregistrés; le reste à faire n’est pas calculé.",
     },
     setupOffer: {
-      headline: "On configure votre catalogue toiture. Le devis part avant de redescendre.",
-      subline: "Tarifs au m², ouvrages couverture et zinguerie, acomptes à la signature : tout est prêt avant votre premier devis. Support prioritaire pendant 14 jours inclus.",
+      headline: "Ouvrages et acomptes à renseigner.",
+      subline: "Vérifiez tarifs, quantités et conditions de paiement avant émission. Les relances et envois restent à contrôler et valider.",
     },
   },
   {
@@ -952,108 +951,108 @@ export const metiers: MetierData[] = [
     metier: "Charpentier bois",
     whatsapp: "charpentier",
     hero: {
-      headline: "Je ne repasse plus mes soirées au bureau pour chiffrer une charpente.",
-      headlineAccent: "mes soirées",
+      headline: "Chiffrez fabrication et pose dans un même suivi.",
+      headlineAccent: "fabrication et pose",
       subheadline:
-        "Je transforme mes débits, mon bois et mes heures d'atelier en devis, je suis mes situations et je connais ma marge avant le levage.",
-      ctaPrimary: "Rester à l'établi",
+        "Rassemblez sections, essences, heures et avancement. La marge est estimée sur les coûts renseignés et n’anticipe pas le reste à faire.",
+      ctaPrimary: "Parler de mes chantiers",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge charpente + pose",
-        status: "Atelier",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "24%",
-        target: "Budget cible : 22%",
+        target: "Budget provisoire saisi : 22%",
         progress: "24%",
-        detail: "Fermettes + levage : CA facturé vs bois, heures atelier et pose",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Cette semaine",
-        label: "Situation validée",
-        reference: "SIT-2026-018 · Maison Roche",
-        detail: "12 400€ facturés à l'avancement sur extension bois",
+        badge: "Exemple fictif",
+        label: "Situation de travaux",
+        reference: "Exemple · extension bois",
+        detail: "Montant illustratif : 12 400 € · avancement à valider",
       },
       latest: {
-        label: "Dernier devis",
-        time: "Il y a 20 min",
-        reference: "DEV-2026-141",
-        detail: "Charpente traditionnelle 110 m² envoyé depuis l'atelier",
-        amount: "27 900€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Charpente traditionnelle",
+        detail: "Exemple · document à vérifier avant envoi",
+        amount: "27 900 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Le chiffrage d'une charpente prend une soirée entière : débits, coefficients, heures d'atelier, pose. Le client, lui, attend.",
-        "Vous achetez le bois des semaines avant la pose, et la trésorerie encaisse le décalage.",
-        "Sur un chantier long, les situations de travaux partent en retard ou pas du tout.",
-        "Entre les heures d'atelier et les heures de pose, vous ne savez jamais ce qu'un ouvrage vous a vraiment rapporté.",
+        "Un chiffrage de charpente peut distinguer fabrication, pose et levage.",
+        "Les achats de bois et leurs factures sont à suivre par chantier.",
+        "Les situations d’avancement récapitulent les montants déjà facturés.",
+        "La marge estimée dépend des heures et coûts enregistrés.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Chiffrage charpente avec vos coefficients",
+          titre: "Chiffrage avec vos coefficients",
           description:
-            "Vos essences, vos sections, vos coefficients matière et vos temps d'atelier sont dans votre catalogue. Vous composez l'ouvrage, Atelier calcule, le devis part le soir même. Plus de soirées tableur.",
+            "Renseignez essences, sections, coefficients et temps dans le catalogue. Vérifiez prix, quantités et taux avant d’émettre le devis.",
         },
         {
-          titre: "Acomptes et situations à l'avancement",
+          titre: "Acomptes et situations à valider",
           description:
-            "Acompte à la commande pour couvrir le bois, situations intermédiaires sur les chantiers longs, relances automatiques sur les retards. Le décalage fournisseur ne pèse plus sur votre trésorerie.",
+            "Préparez les documents selon les conditions de votre chantier. Vérifiez montants et avancement; chaque émission et envoi nécessite votre accord.",
         },
         {
-          titre: "Marge atelier et pose, séparées et en temps réel",
+          titre: "Estimation des coûts de fabrication et pose",
           description:
-            "Heures d'atelier, heures de pose, bois, quincaillerie, levage : Atelier croise tout par ouvrage. Vous voyez où vous gagnez de l'argent, fabrication comprise, pendant le chantier.",
+            "Renseignez heures, bois, quincaillerie et levage pour une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier peut chiffrer la fabrication et la pose séparément ?",
+        question: "Puis-je séparer fabrication et pose sur mes devis ?",
         answer:
-          "Oui. Vous structurez vos devis comme vous travaillez : lots fabrication, lots pose, levage, fournitures. Chaque ligne porte vos temps et vos coûts, et la marge se calcule sur l'ensemble comme sur chaque lot.",
+          "Vous pouvez structurer le devis par lots selon vos lignes et coûts renseignés. Vérifiez les quantités, tarifs et conditions avant de l’émettre.",
       },
       {
-        question: "Je peux facturer à l'avancement sur un chantier de plusieurs mois ?",
+        question: "Comment préparer une situation sur un chantier long ?",
         answer:
-          "Oui. Atelier génère vos situations de travaux au pourcentage d'avancement, avec le récapitulatif de ce qui a déjà été facturé. Les chantiers longs ne creusent plus votre trésorerie.",
+          "Renseignez le pourcentage d’avancement et les montants déjà facturés. Vérifiez le calcul; aucune émission ni aucun envoi ne se fait sans votre confirmation.",
       },
       {
-        question: "Mes achats de bois sont pris en compte dans la marge ?",
+        question: "Les achats de bois sont-ils pris en compte dans la marge ?",
         answer:
-          "Oui. Vous enregistrez vos achats et vos factures fournisseurs sur le chantier concerné. Atelier les déduit de la marge en temps réel, avec les heures d'atelier et de pose.",
+          "Rattachez les achats et factures enregistrés au chantier concerné. L’estimation ne comprend que les coûts saisis et ne prévoit pas le reste à faire.",
       },
       {
-        question: "L'équipe peut pointer atelier et chantier séparément ?",
+        question: "L’équipe peut-elle saisir ses heures d’atelier et de pose ?",
         answer:
-          "Oui. Chaque compagnon pointe ses heures sur l'ouvrage en cours, à l'atelier comme sur le chantier, depuis un simple lien sur son téléphone. Vous savez enfin où passent les heures.",
+          "Les membres de l’équipe peuvent saisir leurs heures selon les accès configurés. Vous vérifiez ces données avant de les utiliser pour le suivi des coûts.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures et situations au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité sans rien changer.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre catalogue charpente et vos coefficients sont installés. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Fabrication et pose à suivre.",
+      subline: "Renseignez les coûts et l’avancement; la marge reste une estimation basée sur les éléments enregistrés.",
     },
     seo: {
-      title: "Logiciel devis charpentier | Chiffrage charpente bois et rentabilité - Atelier",
+      title: "Logiciel devis charpentier | Chiffrage fabrication et pose - Atelier",
       description:
-        "Chiffrez vos charpentes avec vos coefficients, facturez à l'avancement, suivez la marge atelier + pose en temps réel. Conçu pour les charpentiers bois. Opérationnel en 48h.",
+        "Préparez vos devis de charpente avec les coefficients saisis et suivez les situations. La marge est estimative et n’inclut que les coûts enregistrés.",
     },
     setupOffer: {
-      headline: "On configure vos coefficients matière. Vous restez à l'établi.",
-      subline: "Essences, sections, temps d'atelier, situations à l'avancement : tout est prêt avant votre premier chiffrage. Support prioritaire pendant 14 jours inclus.",
+      headline: "Essences, sections et temps à renseigner.",
+      subline: "Renseignez les coûts et l’avancement par chantier. La marge affichée dépend des données saisies et n’inclut pas les coûts manquants.",
     },
   },
   {
@@ -1061,108 +1060,108 @@ export const metiers: MetierData[] = [
     metier: "Carreleur / Mosaïste",
     whatsapp: "carreleur",
     hero: {
-      headline: "Je ne perds plus un chantier parce que mon devis attend le soir.",
-      headlineAccent: "un chantier",
+      headline: "Préparez vos devis de pose à partir des surfaces.",
+      headlineAccent: "à partir des surfaces",
       subheadline:
-        "Je calcule mes surfaces et ma préparation depuis la salle de bain, j'applique ma TVA automatiquement et je vois ce qu'il me reste pendant la pose.",
-      ctaPrimary: "Premier devis envoyé",
+        "Rassemblez préparation, fournitures et pose dans vos devis. Vérifiez les taux et prix; les estimations de marge reposent uniquement sur les coûts saisis.",
+      ctaPrimary: "Préparer un devis",
     },
     heroMockup: {
       primaryMetric: {
-        label: "Marge salle de bain",
-        status: "En cours",
+        label: "Marge estimée · exemple",
+        status: "Exemple fictif",
         value: "29%",
-        target: "Budget cible : 26%",
+        target: "Budget provisoire saisi : 26%",
         progress: "29%",
-        detail: "60x60 + faïence : CA facturé vs heures, colle et carrelage",
+        detail: "Calcul sur les coûts saisis ; reste à faire non inclus",
       },
       highlight: {
-        badge: "Ce matin",
-        label: "Relance automatique",
-        reference: "FAC-2026-052 · Mme Diallo",
-        detail: "2 180€ encaissés sur pose séjour 42 m²",
+        badge: "Exemple fictif",
+        label: "Facture à vérifier",
+        reference: "Exemple · pose de carrelage",
+        detail: "Montant illustratif : 2 180 € · contrôle avant émission",
       },
       latest: {
-        label: "Dernier devis",
-        time: "Il y a 8 min",
-        reference: "DEV-2026-129",
-        detail: "SDB complète : dépose, ragréage, pose 24 m² + plinthes",
-        amount: "4 860€",
+        label: "Devis · exemple",
+        time: "Exemple fictif",
+        reference: "Salle de bain · pose et finitions",
+        detail: "Exemple · document à vérifier avant envoi",
+        amount: "4 860 €",
       },
     },
     problems: {
-      title: "Ce que vous vivez chaque semaine",
+      title: "À suivre dans l’activité",
       items: [
-        "Le devis attend le soir : remesurer les surfaces, compter les découpes, la préparation du support, remettre tout au propre.",
-        "Le client compare trois carreleurs. Le premier devis arrivé gagne, et ce n'est pas toujours le vôtre.",
-        "Les chutes, la colle, le ragréage : des coûts réels que votre prix au m² ne reflète plus depuis longtemps.",
-        "Vous finissez la pose sans savoir si le chantier vous a rapporté ou juste occupé.",
+        "Un devis de pose peut inclure dépose, préparation, découpes, fournitures et pose.",
+        "Les taux de TVA dépendent du contexte des travaux.",
+        "Les achats de matériaux et heures de pose se suivent par chantier.",
+        "L’estimation de marge dépend des achats et heures saisis.",
       ],
     },
     features: {
-      title: "Ce qu'Atelier change pour vous",
+      title: "Fonctions pour votre activité",
       items: [
         {
-          titre: "Devis de pose au m² en quelques minutes",
+          titre: "Devis de pose à partir des surfaces",
           description:
-            "Pose droite, diagonale, grands formats, faïence, préparation des supports : vos ouvrages sont dans votre catalogue avec vos prix et la bonne TVA (10% rénovation, 20% neuf). Vous saisissez les surfaces, le devis part.",
+            "Saisissez dimensions, préparation et prestations du catalogue. Vérifiez quantités, prix et taux de TVA avant émission.",
         },
         {
-          titre: "Relances automatiques, encaissements suivis",
+          titre: "Relances à vérifier avant envoi",
           description:
-            "Devis sans réponse et factures en retard sont relancés automatiquement, avec un ton adapté au client. Vous posez, Atelier encaisse.",
+            "Suivez devis sans réponse et factures à échéance. Vérifiez le destinataire et le message; aucun envoi sans votre accord.",
         },
         {
-          titre: "Marge au chantier, fournitures comprises",
+          titre: "Estimation des coûts par chantier",
           description:
-            "Heures de pose, colle, ragréage, carrelage acheté pour le client : Atelier déduit tout et affiche la marge réelle par chantier. Vous ajustez vos prix au m² sur des chiffres, pas au feeling.",
+            "Renseignez heures de pose et fournitures pour une estimation. Les coûts non saisis et le reste à faire n’y figurent pas.",
         },
       ],
     },
     faq: [
       {
-        question: "Atelier applique la bonne TVA sur la rénovation ?",
+        question: "Atelier applique-t-il automatiquement le taux de TVA adapté ?",
         answer:
-          "Oui. 10% pour la rénovation de plus de deux ans, 20% pour le neuf, ligne par ligne selon votre catalogue. Le devis applique le bon taux sans que vous ayez à y penser.",
+          "Vous renseignez le taux dans le catalogue, puis vérifiez qu’il correspond au logement, aux travaux et aux conditions applicables. Atelier ne détermine pas automatiquement le taux légal.",
       },
       {
-        question: "Je peux inclure la fourniture du carrelage dans mes devis ?",
+        question: "Puis-je distinguer fourniture et pose ?",
         answer:
-          "Oui. Vous distinguez fourniture et pose sur le devis, avec vos coefficients sur la fourniture. Les achats passés pour le client sont rattachés au chantier et déduits de votre marge réelle.",
+          "Présentez les lignes de fourniture et de pose avec les prix que vous avez renseignés. Vérifiez montants, coefficients et coûts avant de transmettre le devis.",
       },
       {
-        question: "Comment je gère les travaux supplémentaires découverts en cours de pose ?",
+        question: "Comment noter les travaux supplémentaires ?",
         answer:
-          "Un support plus abîmé que prévu, un ragréage imprévu : vous créez l'avenant en quelques minutes depuis le chantier, le client valide, la facture suit. Plus de travaux offerts faute de papier.",
+          "Renseignez un avenant et faites-le vérifier et accepter par le client selon votre procédure. Validez le document avant toute émission ou envoi.",
       },
       {
-        question: "Le formulaire public de demande de devis fonctionne comment ?",
+        question: "Le formulaire public qualifie-t-il la demande de devis ?",
         answer:
-          "Vous obtenez une page partageable sur vos réseaux et votre carte de visite. Le client décrit sa pièce et ses surfaces, vous recevez la demande qualifiée. Zéro appel manqué.",
+          "La page partageable peut recueillir une demande à partir des informations du client. Elle ne qualifie pas automatiquement le besoin et ne garantit pas de réponse; vérifiez les demandes reçues.",
       },
       {
-        question: "La facturation électronique Factur-X 2026 est gérée ?",
+        question: "Factur-X suffit-il pour la facturation électronique ?",
         answer:
-          "Oui. Atelier génère nativement vos factures au format Factur-X requis par la réforme obligatoire de septembre 2026. Vous êtes en conformité sans rien changer à votre façon de travailler.",
+          "Non. Le PDF/XML Factur-X généré ne certifie pas chaque facture ni sa transmission. Une plateforme agréée (PA) configurée et autorisée est nécessaire pour transmettre; le calendrier dépend de la taille de l’entreprise et du type de flux. Sans connexion PA activée, le dépôt reste hors Atelier.",
       },
       {
-        question: "Quel est le délai pour être opérationnel ?",
+        question: "Comment se déroule le paramétrage ?",
         answer:
-          "48 heures en moyenne. Un appel de démarrage avec Samuel, votre catalogue de pose et vos tarifs sont installés. Vous prenez la main le lendemain.",
+          "Le périmètre et le calendrier se confirment selon vos données, les accès de votre formule et les réglages nécessaires. Vérifiez les informations saisies avant usage.",
       },
     ],
     cta: {
-      headline: "Opérationnel en 48h. Sans formation.",
-      subline: "Un appel de démarrage, on configure votre instance. Vous prenez la main.",
+      headline: "Surfaces et fournitures à renseigner.",
+      subline: "Vérifiez taux, prix et coûts saisis avant d’utiliser documents et estimations.",
     },
     seo: {
-      title: "Logiciel devis carreleur | Chiffrage pose au m² et rentabilité - Atelier",
+      title: "Logiciel devis carreleur | Devis au m² et suivi de chantier - Atelier",
       description:
-        "Créez vos devis de carrelage au m² depuis le chantier, TVA rénovation automatique, relances impayés et marge réelle fournitures comprises. Opérationnel en 48h.",
+        "Préparez des devis de carrelage au m² à partir des surfaces et tarifs saisis. Vérifiez les taux de TVA et les coûts; la marge affichée reste estimative.",
     },
     setupOffer: {
-      headline: "On configure votre catalogue de pose. Le devis part avant vous.",
-      subline: "Tarifs au m², préparation des supports, TVA rénovation : tout est prêt avant votre premier chantier. Support prioritaire pendant 14 jours inclus.",
+      headline: "Préparation et pose à renseigner.",
+      subline: "Renseignez prix et quantités; vérifiez les taux, coûts et conditions avant émission.",
     },
   },
 ];

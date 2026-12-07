@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { metiers } from "../src/data/metiers";
 
 test("le CTA 7 jours révèle Pro et conserve les UTM", async ({ page }) => {
@@ -35,8 +35,6 @@ test("la card Expert ouvre l'onboarding avec le bon niveau", async ({ page }) =>
   expect(destination.searchParams.get("utm_source")).toBe("google");
   expect(destination.searchParams.get("utm_medium")).toBe("cpc");
   expect(destination.searchParams.get("utm_campaign")).toBe("devis");
-  await expect(expert).toContainText("Checkout Stripe après l'onboarding");
-  await expect(expert).toContainText("Le choix des équipes qui grandissent");
 });
 
 for (const metier of metiers) {
@@ -61,7 +59,7 @@ for (const metier of metiers) {
     await setupDialog.getByRole("button", { name: "Fermer" }).click();
     await expect(setupDialog).not.toBeVisible();
 
-    await page.getByRole("button", { name: /Voir Atelier en action/ }).click();
+    await page.getByRole("region", { name: "Comparateur indicatif de coûts" }).getByRole("button", { name: "Parler de ces estimations", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByLabel("Prénom").fill("Test");

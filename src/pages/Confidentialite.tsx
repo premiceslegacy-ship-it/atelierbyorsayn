@@ -10,7 +10,7 @@ export default function Confidentialite() {
         <h1 className="font-display text-3xl md:text-4xl font-extrabold text-white mb-2 tracking-tight">
           Politique de confidentialité
         </h1>
-        <p className="text-xs text-text-secondary mb-10">Dernière mise à jour : mai 2026</p>
+        <p className="text-xs text-text-secondary mb-10">Dernière mise à jour : 7 décembre 2026</p>
 
         <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
 
@@ -57,7 +57,13 @@ export default function Confidentialite() {
               3. Cookies
             </h2>
             <p>
-              Ce site utilise uniquement des cookies techniques strictement nécessaires au fonctionnement (maintien de session si espace connecté). Aucun cookie publicitaire, aucun tracker tiers, aucune régie publicitaire. Aucun consentement supplémentaire n'est requis pour ces cookies fonctionnels (directive ePrivacy, art. 82 LIL).
+              Les cookies techniques nécessaires au fonctionnement ne servent pas à la publicité. Le pixel Meta reste désactivé tant que vous n’avez pas accepté la mesure publicitaire. Refuser laisse le site, les formulaires et les liens d’inscription utilisables.
+            </p>
+            <p className="mt-3">
+              Après votre accord, Meta peut recevoir des événements de consultation et de contact, les pages et boutons concernés, ainsi que des informations du navigateur et des identifiants publicitaires. La finalité est de mesurer nos publicités ; la base légale est votre consentement. Les événements refusés ne sont pas rejoués après un accord ultérieur.
+            </p>
+            <p className="mt-3">
+              Votre choix est conservé pendant 180 jours dans le stockage local du navigateur. Vous pouvez le modifier à tout moment avec « Cookies publicitaires » dans le pied de page. Le retrait bloque les nouveaux événements du site et supprime les cookies Meta de première partie accessibles au site ; il n’efface pas rétroactivement les données déjà reçues par Meta. Le signal Global Privacy Control du navigateur est respecté.
             </p>
           </section>
 
@@ -70,8 +76,9 @@ export default function Confidentialite() {
               <li><strong className="text-white">Cloudflare, Inc.</strong> (USA) - exécution applicative. Certifié Data Privacy Framework UE-USA.</li>
               <li><strong className="text-white">Supabase, Inc.</strong> (USA, données stockées UE Frankfurt) - base de données. Certifié Data Privacy Framework UE-USA.</li>
               <li><strong className="text-white">Resend, Inc.</strong> (USA) - emails transactionnels. DPA RGPD, clauses contractuelles types.</li>
+              <li><strong className="text-white">Meta Platforms Ireland Limited</strong> : mesure publicitaire seulement après votre accord. Meta peut associer les événements reçus à ses propres données selon ses réglages et sa <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="underline">politique de confidentialité</a>.</li>
             </ul>
-            <p className="mt-3">Aucune vente de données à des tiers. Aucune utilisation à des fins publicitaires.</p>
+            <p className="mt-3">Les coordonnées de contact servent à traiter votre demande. La mesure publicitaire par Meta ne s’active qu’après votre accord et peut être refusée indépendamment.</p>
           </section>
 
           <section>

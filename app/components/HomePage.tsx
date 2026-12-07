@@ -11,18 +11,14 @@ import {
 } from "lucide-react";
 import {
   IconDevis,
-  IconMarge,
-  IconCalendrier,
   IconConformite,
-  IconTresorerie,
   IconEquipe,
   IconPropose,
   IconApprend,
 } from "./AtelierIcons";
-import { getArticles } from "../lib/articles";
+import { getArticles, type Article } from "../lib/articles";
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { buildWhatsAppUrl, FAQ_ITEMS } from "../data/site";
-import { MarketProof } from "./MarketProof";
 import { ProofStrip } from "./ProofStrip";
 import { Pricing } from "./Pricing";
 import { SiteShell } from "./Shell";
@@ -39,71 +35,26 @@ function WhatsAppCta({ className, source, children }: { className: string; sourc
   );
 }
 
-const benefits = [
-  {
-    icon: IconDevis,
-    label: "Devis",
-    title: "Répondez avant que le client appelle ailleurs.",
-    copy: "Dictez le besoin sur place. Sarah retrouve vos prestations, prépare le document et vous laisse vérifier le prix.",
-    metric: "1 min",
-    metricLabel: "pour préparer un devis",
-    className: "bento-card--wide bento-card--orange",
-  },
-  {
-    icon: IconTresorerie,
-    label: "Trésorerie",
-    title: "Les relances partent. Pas votre énergie.",
-    copy: "Les retards sont repérés, la relance est adaptée au client et l'historique reste visible.",
-    metric: "45 → 12 j",
-    metricLabel: "chez Marc D.",
-  },
-  {
-    icon: IconMarge,
-    label: "Marge",
-    title: "Voyez le chantier déraper avant la fin.",
-    copy: "Heures, achats et sous-traitance remontent dans une seule marge réelle.",
-    metric: "+18 %",
-    metricLabel: "de rentabilité nette",
-    className: "bento-card--green",
-  },
-  {
-    icon: IconCalendrier,
-    label: "Planning",
-    title: "Le bon compagnon, sur le bon chantier.",
-    copy: "Planning, absences, urgences et informations terrain restent synchronisés.",
-    metric: "1 vue",
-    metricLabel: "pour toute l'équipe",
-  },
-  {
-    icon: IconConformite,
-    label: "Conformité",
-    title: "Préparez 2026 et 2027 sans subir la réforme.",
-    copy: "Chaque facture part déjà au format réglementaire. La connexion à une plateforme agréée est incluse, sans surcoût.",
-    metric: "Factur-X",
-    metricLabel: "inclus, sans supplément",
-    className: "bento-card--wide bento-card--indigo",
-  },
-];
 
 const demoSteps = [
-  { label: "Vous dictez", note: "Après la visite, en une minute. Pas de formulaire à remplir le soir.", duration: 6800 },
-  { label: "Sarah passe le relais", note: "Elle retrouve la cliente et transmet le brief à Chloé.", duration: 6200 },
-  { label: "Chloé chiffre", note: "Chaque ligne indique d'où vient son prix. Les estimations sont signalées.", duration: 8600 },
-  { label: "Vous vérifiez", note: "Vous relisez, vous corrigez, et c'est vous qui envoyez.", duration: 6800 },
+  { label: "Vous dictez", note: "Vous dictez les éléments utiles après la visite." },
+  { label: "Sarah rassemble", note: "Sarah retrouve le contexte du client et prépare le brief." },
+  { label: "Sarah prépare le devis", note: "Les sources de prix sont visibles. Toute estimation reste à vérifier." },
+  { label: "Vous vérifiez", note: "Vous relisez, vous corrigez, puis décidez si le devis part." },
 ];
 
-const demoDictation = "Chez Mme Lefèvre à Villeurbanne, salle de bain de 6 m². Je dépose la baignoire et l'ancien carrelage, je pose une douche italienne 90 par 120, carrelage 60 par 60 au sol, faïence sur 14 m², un meuble vasque, un sèche-serviettes, la mise aux normes de l'électricité et la peinture du plafond.";
+const demoDictation = "Pour un chantier de rénovation de salle de bain, 6 m². Dépose de la baignoire et de l'ancien carrelage, pose d'une douche italienne 90 par 120, carrelage 60 par 60 au sol, faïence sur 14 m², un meuble vasque, un sèche-serviettes, mise aux normes de l'électricité et peinture du plafond.";
 
 const demoContext = [
-  { label: "Cliente", value: "Mme Lefèvre", detail: "Cliente depuis 2024" },
-  { label: "Chantier", value: "Salle de bain, 6 m²", detail: "Villeurbanne, logement de plus de 2 ans" },
-  { label: "Prix", value: "Catalogue + anciens devis", detail: "Les sources de Chloé" },
-  { label: "TVA", value: "10 % proposée", detail: "Rénovation, à vérifier à l'écran" },
+  { label: "Client", value: "Client de démonstration", detail: "Données illustratives" },
+  { label: "Chantier", value: "Salle de bain, 6 m²", detail: "Cas de rénovation" },
+  { label: "Prix", value: "Catalogue + anciens devis", detail: "Sources à vérifier" },
+  { label: "TVA", value: "10 % proposée", detail: "À vérifier selon le chantier" },
 ];
 
-/** Postes du devis (total HT 6 064 €, TVA 10 % soit 6 670,40 € TTC). Les étiquettes reprennent les sources réelles de Chloé : catalogue, devis précédents, estimation. */
+/** Totaux et lignes du scénario de démonstration. Les prix sont illustratifs, pas une offre ni un devis client. */
 const demoQuote = {
-  reference: "Salle de bain Lefèvre",
+  reference: "Rénovation salle de bain",
   lines: [
     { label: "Dépose baignoire, carrelage, évacuation", amount: "780 €", source: "Devis précédent", tone: "ok" },
     { label: "Douche italienne 90 × 120", amount: "1 450 €", source: "Catalogue", tone: "ok" },
@@ -115,65 +66,50 @@ const demoQuote = {
   totalHt: "6 064 € HT",
   totalTtc: "6 670,40 € TTC",
   warning: "1 prix estimé, signalé pour relecture",
-  followUp: "Vous êtes prévenu dès qu'elle signe, depuis son téléphone.",
 };
 
 function Demo() {
   const [started, setStarted] = useState(false);
   const [active, setActive] = useState(0);
   const [sent, setSent] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    if (!started || !playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timers: number[] = [];
-    if (active < demoSteps.length - 1) {
-      timers.push(window.setTimeout(() => setActive(active + 1), demoSteps[active].duration));
-    } else {
-      timers.push(window.setTimeout(() => setSent(true), 2400));
-      timers.push(window.setTimeout(() => setPlaying(false), demoSteps[active].duration));
-    }
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [active, playing, started]);
 
   const goTo = (index: number) => {
     setStarted(true);
     setActive(index);
     setSent(false);
-    setPlaying(true);
   };
 
   return (
     <section id="demo" className="section section--dark demo-section">
       <div className="section-heading section-heading--center">
-        <p className="eyebrow">Sarah et Chloé, assistantes IA métier</p>
-        <h2>Sarah travaille.<br />Vous décidez.</h2>
-        <p>Le devis détaillé se rédige souvent le soir, après le chantier.<br />Voici comment Sarah et Chloé le préparent à votre place.</p>
+        <h2>La visite devient un devis à relire.</h2>
+        <p>Sarah prépare un brouillon à partir du brief et des prix disponibles. Vous vérifiez les lignes et gardez la décision d'envoyer.</p>
+        <p className="demo-disclaimer">Exemple guidé : ces informations et montants illustrent le parcours. La démonstration n'envoie aucun document ; vérifiez prix, quantités et TVA dans votre cas.</p>
       </div>
       <ul className="demo-sarah-strip">
-        <li><IconPropose aria-hidden="true" />Propose l'action et explique pourquoi.</li>
-        <li><IconApprend aria-hidden="true" />Apprend du contexte validé dans Atelier.</li>
-        <li><IconConformite aria-hidden="true" />Attend votre accord avant les actions sensibles.</li>
+        <li><IconPropose aria-hidden="true" />Sarah propose une action et en explique la raison.</li>
+        <li><IconApprend aria-hidden="true" />Elle utilise le contexte validé dans Atelier.</li>
+        <li><IconConformite aria-hidden="true" />Vous gardez la main sur les actions sensibles.</li>
       </ul>
       <div className="demo-shell">
-        <div className="demo-sidebar" role="tablist" aria-label="Étapes de la démonstration">
+        <nav className="demo-sidebar" aria-label="Étapes de la démonstration">
           {demoSteps.map((step, index) => (
             <button
               key={step.label}
-              role="tab"
-              aria-selected={active === index}
+              type="button"
+              aria-current={active === index ? "step" : undefined}
+              aria-label={`Étape ${index + 1} : ${step.label}`}
               onClick={() => goTo(index)}
-              className={active === index ? "is-active" : index < active ? "is-done" : ""}
+              className={active === index ? "is-active" : ""}
             >
-              <span className="demo-step-index">{index < active ? <Check aria-hidden="true" /> : String(index + 1).padStart(2, "0")}</span>
+              <span className="demo-step-index">{String(index + 1).padStart(2, "0")}</span>
               {step.label}
-              {active === index && playing && <i className="demo-step-progress" style={{ animationDuration: `${step.duration}ms` }} aria-hidden="true" />}
             </button>
           ))}
-        </div>
-        <div className="demo-phone" role="tabpanel">
+        </nav>
+        <div className="demo-phone" role="region" aria-label="Démonstration interactive de préparation d'un devis">
           <div className="demo-phone__top"><img src="/icon_meta-48.png" alt="" width="22" height="22" /> Atelier · Sarah <span className="status-dot" /></div>
-          <div className="demo-conversation demo-conversation--sim" key={started ? active : "idle"}>
+          <div className="demo-conversation demo-conversation--sim">
             {!started && (
               <div className="demo-idle">
                 <div className="demo-idle-scene" aria-hidden="true">
@@ -208,7 +144,7 @@ function Demo() {
                     <source srcSet="/sarah-avatar-144.avif" type="image/avif" />
                     <img src="/sarah-avatar-144.webp" alt="" width="144" height="144" />
                   </picture>
-                </span><p>Mme Lefèvre est dans vos clients. Je transmets le brief à Chloé.</p></div>
+                </span><p>Le client est retrouvé dans Atelier. Sarah prépare le brief à partir des informations disponibles.</p></div>
                 <div className="demo-chips">
                   {demoContext.map((chip, index) => (
                     <div className="demo-chip demo-stagger" style={{ animationDelay: `${0.7 + index * 0.6}s` }} key={chip.label}>
@@ -221,10 +157,13 @@ function Demo() {
             {started && active === 2 && (
               <>
                 <div className="demo-sarah-line demo-stagger"><span className="sarah-orb sarah-orb--mini">
-                  <img src="/chloe-avatar-144.webp" alt="" width="144" height="144" />
-                </span><p>Chloé prépare les lignes à partir de votre catalogue et de vos anciens devis.</p></div>
+                  <picture>
+                    <source srcSet="/sarah-avatar-144.avif" type="image/avif" />
+                    <img src="/sarah-avatar-144.webp" alt="" width="144" height="144" />
+                  </picture>
+                </span><p>Sarah prépare les lignes depuis votre catalogue et vos anciens devis.</p></div>
                 <div className="demo-doc demo-doc--quote demo-stagger" style={{ animationDelay: "0.5s" }}>
-                  <div className="demo-doc__head"><strong>{demoQuote.reference}</strong><span>9 lignes</span></div>
+                  <div className="demo-doc__head"><strong>{demoQuote.reference}</strong><span>6 lignes</span></div>
                   {demoQuote.lines.map((line, index) => (
                     <div className="demo-doc__line demo-doc__line--quote demo-stagger" style={{ animationDelay: `${1.1 + index * 0.55}s` }} key={line.label}>
                       <span>{line.label}<em className={`demo-source demo-source--${line.tone}`}>{line.source}</em></span>
@@ -245,36 +184,46 @@ function Demo() {
                   <div className="demo-doc__line"><span>Lignes et sources relues</span><strong>✓</strong></div>
                   <div className="demo-doc__line"><span>Prix estimé confirmé par vous</span><strong>✓</strong></div>
                 </div>
-                <button className="demo-validate demo-stagger" style={{ animationDelay: "0.8s" }} type="button" onClick={() => setSent(true)}><Check aria-hidden="true" /> Envoyer le devis</button>
+                <button className="demo-validate demo-stagger" style={{ animationDelay: "0.8s" }} type="button" onClick={() => setSent(true)} aria-label="Envoyer le devis, simulation uniquement : aucun document réel ne sera transmis"><Check aria-hidden="true" /> Envoyer le devis</button>
               </>
             )}
             {started && active === 3 && sent && (
               <div className="demo-sent">
                 <div className="demo-sent__check"><Check aria-hidden="true" /></div>
-                <p className="demo-prompt">Devis envoyé à Mme Lefèvre.</p>
-                <p className="demo-note">PDF et lien de signature en ligne. {demoQuote.followUp}</p>
+                <p className="demo-prompt">Démonstration terminée.</p>
+                <p className="demo-note">Aucun devis n'a été envoyé. Cette démonstration s'arrête avant toute transmission.</p>
                 <button className="demo-replay" type="button" onClick={() => goTo(0)}><RefreshCw aria-hidden="true" /> Revoir la démonstration</button>
               </div>
             )}
             {started && !(active === 3 && sent) && (
               <>
-                <p className="demo-label">{demoSteps[active].label}</p>
+                <p className="demo-label" aria-live="polite">{demoSteps[active].label}</p>
                 <p className="demo-note">{demoSteps[active].note}</p>
+                {active < demoSteps.length - 1 && (
+                  <button
+                    key="demo-next-step"
+                    className="demo-validate demo-next"
+                    type="button"
+                    onClick={() => goTo(active + 1)}
+                  >
+                    Étape suivante : {demoSteps[active + 1].label} <ArrowRight aria-hidden="true" />
+                  </button>
+                )}
               </>
             )}
           </div>
         </div>
         <div className="demo-context">
           <p className="eyebrow">Contexte actif</p>
-          <div><IconEquipe /> <span><strong>Mme Lefèvre</strong>Cliente depuis 2024</span></div>
-          <div><IconDevis /> <span><strong>Salle de bain, 6 m²</strong>Villeurbanne, logement de plus de 2 ans</span></div>
-          <div><IconApprend /> <span><strong>Vos anciens devis</strong>Chloé y retrouve vos prix</span></div>
+          <div><IconEquipe /> <span><strong>Client de démonstration</strong>Données illustratives</span></div>
+          <div><IconDevis /> <span><strong>Salle de bain, 6 m²</strong>Cas de rénovation</span></div>
+          <div><IconApprend /> <span><strong>Catalogue et devis</strong>Sources de prix à vérifier</span></div>
         </div>
       </div>
       <div className="demo-cta">
-        <p>Sarah et Chloé sont prêtes. Il ne manque que votre entreprise.</p>
+        <p>Vous avez vu le parcours. Choisissez ensuite le mode de démarrage qui vous convient.</p>
         <div>
-          <a className="button button--primary" href="#tarifs">Gagner du temps <ArrowRight aria-hidden="true" /></a>
+          <a className="button button--primary" href="#tarifs">Voir les tarifs <ArrowRight aria-hidden="true" /></a>
           <WhatsAppCta className="button button--glass" source="demo">
             <MessageCircle aria-hidden="true" /> Poser une question
           </WhatsAppCta>
@@ -307,47 +256,59 @@ export default function HomePage({ structuredData }: { structuredData?: ReactNod
   );
 }
 
-function HomeContent({ articles }: { articles: ReturnType<typeof getArticles> }) {
+function HomeContent({ articles }: { articles: Article[] }) {
   return (
-    <main>
+    <main className="home-page">
       <section className="hero">
+        <picture className="hero__image">
+          <source
+            type="image/avif"
+            srcSet="/images/hero-chantier-v2-640.avif 640w, /images/hero-chantier-v2-960.avif 960w, /images/hero-chantier-v2.avif 1600w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcSet="/images/hero-chantier-v2-640.webp 640w, /images/hero-chantier-v2-960.webp 960w, /images/hero-chantier-v2.webp 1600w"
+            sizes="100vw"
+          />
+          <img
+            src="/images/hero-chantier-v2.webp"
+            alt="Artisan du bâtiment consulte une tablette sur un chantier"
+            width="1600"
+            height="900"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
         <div className="hero__content">
-          <p className="eyebrow">Le logiciel de gestion des artisans du BTP</p>
-          <h1>Je récupère 10 h et <em>18 % de marge</em> chaque mois.</h1>
-          <p className="hero__lead">Je prépare mes devis, mes relances et mon suivi de marge automatiquement pendant que je suis sur le chantier. Je garde la décision, pas les heures de paperasse le soir.</p>
+          <h1>Vos devis, factures et chantiers<br /><span>au même endroit.</span></h1>
+          <p className="hero__lead">Sarah peut préparer un brouillon avec vos informations et vos prix. Vous vérifiez, puis décidez de l'envoi.</p>
           <div className="hero__actions">
-            <a className="button button--primary" href="#tarifs">Récupérer mes 10 heures <ArrowRight aria-hidden="true" /></a>
+            <a className="button button--primary" href="#tarifs">Comparer les offres <ArrowRight aria-hidden="true" /></a>
+            <a className="hero__secondary-link" href="#demo">Voir le devis de démonstration <ArrowRight aria-hidden="true" /></a>
           </div>
         </div>
       </section>
 
       <ProofStrip />
 
-      <section id="benefices" className="section bento-section">
+      <section id="benefices" className="section home-overview">
         <div className="section-heading section-heading--split">
-          <div><p className="eyebrow">Ce que ça change</p><h2>Cinq angles morts.<br />Une seule mémoire.</h2></div>
-          <p>Atelier relie l'administratif au travail réel, pour que chaque information serve la prochaine décision.</p>
+          <div><h2>Le brief, les prix, le devis à relire.</h2></div>
+          <p>Sarah prépare un brouillon à partir de votre visite, de votre catalogue et de vos anciens devis. Une estimation reste à vérifier ; vous validez avant tout envoi.</p>
         </div>
-        <div className="bento-grid">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon;
-            return (
-              <article className={`bento-card ${benefit.className ?? ""}`} key={benefit.label}>
-                <div className="bento-card__icon"><Icon /></div>
-                <p className="eyebrow">{benefit.label}</p>
-                <h3>{benefit.title}</h3>
-                <p>{benefit.copy}</p>
-                <div className="bento-metric"><strong>{benefit.metric}</strong><span>{benefit.metricLabel}</span></div>
-              </article>
-            );
-          })}
-        </div>
+        <ol className="home-flow" aria-label="Étapes de préparation d'un devis">
+          <li><span>Votre visite</span><strong>Dictez les travaux</strong></li>
+          <li><span>Atelier</span><strong>Retrouvez les sources de prix</strong></li>
+          <li><span>Vous</span><strong>Relisez puis validez l'envoi</strong></li>
+        </ol>
+        <p className="home-overview__note">Les prix, quantités et la TVA dépendent du chantier. Les estimations sont signalées pour vérification.</p>
         <div className="section-cta">
-          <p><strong>Cinq angles morts couverts, une seule mémoire.</strong><br />Voyez ce que ça coûte et ce que ça vous rend.</p>
+          <p><strong>Vous gardez la main sur le devis.</strong><br />Découvrez les offres ou demandez si Atelier convient à votre entreprise.</p>
           <div>
-            <a className="button button--primary" href="#tarifs">Reprendre mes soirées <ArrowRight aria-hidden="true" /></a>
+            <a className="button button--primary" href="#tarifs">Voir les offres <ArrowRight aria-hidden="true" /></a>
             <WhatsAppCta className="button button--dark" source="benefits">
-              <MessageCircle aria-hidden="true" /> Gagner du temps
+              <MessageCircle aria-hidden="true" /> Poser une question
             </WhatsAppCta>
           </div>
         </div>
@@ -357,16 +318,6 @@ function HomeContent({ articles }: { articles: ReturnType<typeof getArticles> })
 
       <Pricing />
 
-      <MarketProof
-        actions={
-          <>
-            <a className="button button--primary" href="#tarifs">Retrouver mes soirées <ArrowRight aria-hidden="true" /></a>
-            <WhatsAppCta className="button button--dark" source="cases">
-              <MessageCircle aria-hidden="true" /> Voir Atelier en action
-            </WhatsAppCta>
-          </>
-        }
-      />
 
       <section className="section faq-section">
         <div className="section-heading section-heading--split">
@@ -410,12 +361,12 @@ function HomeContent({ articles }: { articles: ReturnType<typeof getArticles> })
       <section className="closing-section">
         <div>
           <p className="eyebrow eyebrow--light">Atelier par Orsayn</p>
-          <h2>Votre entreprise ne manque pas de courage.<br /><em>Elle manque d'un bureau qui suit.</em></h2>
-          <p>Montrez votre quotidien à Samuel. Il vous dira franchement où Atelier peut vous rendre du temps.</p>
+          <h2>Vous gardez les décisions.<br /><span>Atelier prépare le suivi.</span></h2>
+          <p>Parlez de votre quotidien à Samuel. Il vous aidera à vérifier si Atelier correspond à votre entreprise.</p>
           <div className="hero__actions">
-            <a className="button button--primary" href="#tarifs">Protéger ma marge <ArrowRight aria-hidden="true" /></a>
+            <a className="button button--primary" href="#tarifs">Comparer les offres <ArrowRight aria-hidden="true" /></a>
             <WhatsAppCta className="button button--glass" source="closing">
-              Récupérer mes soirées <ArrowRight />
+              Poser une question <ArrowRight />
             </WhatsAppCta>
           </div>
         </div>

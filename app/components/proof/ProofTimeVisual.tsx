@@ -1,41 +1,56 @@
 import { useState } from "react";
-import { Bell, ChevronDown, MailQuestion, Receipt, Send } from "lucide-react";
-import { ProofClock } from "../AtelierIcons";
+import { Calculator, ChevronDown, MailQuestion, Receipt, Search } from "lucide-react";
 
-/** Durées indicatives : préparation à la main (relire l'historique, rédiger, envoyer) contre validation dans Atelier. */
-const tasks = [
-  { icon: Send, label: "Devis DEV-2026-006 envoyé", when: "Il y a 2 h", saved: "-25 min", by: "25 min", withAtelier: "1 min", ratio: 4 },
-  { icon: Bell, label: "Relance facture n°2", when: "Il y a 2 j", saved: "-10 min", by: "10 min", withAtelier: "30 s", ratio: 5 },
-  { icon: Receipt, label: "Acompte 30 % généré", when: "Il y a 3 j", saved: "-15 min", by: "15 min", withAtelier: "1 min", ratio: 7 },
-  { icon: MailQuestion, label: "Relance devis sans réponse", when: "Il y a 5 j", saved: "-10 min", by: "10 min", withAtelier: "30 s", ratio: 5 },
+const checks = [
+  {
+    icon: Receipt,
+    label: "Lignes du devis",
+    status: "À vérifier",
+    detail: "Comparez les quantités et les prix avec vos références avant de valider le montant.",
+  },
+  {
+    icon: Search,
+    label: "Sources de prix",
+    status: "À vérifier",
+    detail: "Les sources disponibles restent visibles pour que vous puissiez juger si elles conviennent au chantier.",
+  },
+  {
+    icon: Calculator,
+    label: "TVA",
+    status: "À confirmer",
+    detail: "Vérifiez le taux applicable selon le type de travaux et la situation du client.",
+  },
+  {
+    icon: MailQuestion,
+    label: "Envoi du devis",
+    status: "Votre décision",
+    detail: "Relisez le document, corrigez si besoin, puis choisissez vous-même de l'envoyer.",
+  },
 ];
 
-/** Bloc « Envoyé automatiquement » du tableau de bord Atelier, avec l'horloge des heures rendues. Chaque tâche se déplie pour comparer. */
+/** Maquette de vérification d'un devis : les choix et les montants restent sous le contrôle de l'artisan. */
 export function ProofTimeVisual({ active }: { active: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div className={`pf-app pf-time ${active ? "is-active" : ""}`} role="group" aria-label="Aperçu interactif des tâches automatisées">
+    <div className={`pf-app pf-time ${active ? "is-active" : ""}`} role="group" aria-label="Maquette interactive des points à vérifier avant l'envoi d'un devis">
       <div className="pf-time__top">
-        <ProofClock className="pf-time__clock" active={active} />
-        <span><small>Temps rendu ce mois-ci</small><b>10 h</b></span>
+        <span><small>Maquette de devis</small><b>Avant l'envoi</b></span>
       </div>
-      <p className="pf-time__title">Envoyé automatiquement · 7 derniers jours</p>
+      <p className="pf-time__title">Points de contrôle · exemple</p>
       <ul className="pf-time__list">
-        {tasks.map(({ icon: Icon, label, when, saved, by, withAtelier, ratio }, index) => {
+        {checks.map(({ icon: Icon, label, status, detail }, index) => {
           const isOpen = open === index;
+          const detailId = `pf-time-detail-${index}`;
           return (
             <li key={label} className={isOpen ? "is-open" : ""} style={{ "--i": index } as React.CSSProperties}>
-              <button type="button" className="pf-time__row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : index)}>
+              <button type="button" className="pf-time__row" aria-expanded={isOpen} aria-controls={detailId} onClick={() => setOpen(isOpen ? null : index)}>
                 <span className="pf-time__icon"><Icon /></span>
-                <span className="pf-time__label"><b>{label}</b><small>{when}</small></span>
-                <em>{saved}</em>
-                <ChevronDown className="pf-time__chevron" />
+                <span className="pf-time__label"><b>{label}</b><small>Exemple · à revoir</small></span>
+                <em>{status}</em>
+                <ChevronDown className="pf-time__chevron" aria-hidden="true" />
               </button>
-              <div className="pf-time__detail" aria-hidden={!isOpen}>
-                <div>
-                  <p className="pf-time__cmp"><span>À la main</span><i className="track"><i style={{ width: "100%" }} /></i><b>{by}</b></p>
-                  <p className="pf-time__cmp is-after"><span>Avec Atelier</span><i className="track"><i style={{ width: `${Math.max(100 / ratio, 6)}%` }} /></i><b>{withAtelier}</b></p>
-                </div>
+              <div id={detailId} className="pf-time__detail" aria-hidden={!isOpen}>
+                <div><p>{detail}</p></div>
               </div>
             </li>
           );

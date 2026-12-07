@@ -11,25 +11,19 @@ const cells = Array.from({ length: 35 }, (_, i) => {
   return { day: offset - 29, muted: true, key: `oct-${offset - 29}` };
 });
 
-const SENT_DAY = 4;
-const PAID_DAY = 16;
-
-type Tone = "sent" | "reminder" | "paid";
+type Tone = "sent" | "reminder" | "review";
 const events: Record<number, { label: string; short: string; tone: Tone; title: string; when: string; detail: string }> = {
-  4: { label: "Envoyée", short: "Env.", tone: "sent", title: "Facture FAC-2026-034 envoyée", when: "Vendredi 4 septembre", detail: "Dupont Industrie · 3 680 € TTC · échéance à 30 jours." },
-  7: { label: "J+3", short: "J+3", tone: "reminder", title: "Relance automatique n°1", when: "Lundi 7 septembre · J+3", detail: "Email cordial envoyé à Dupont Industrie, sans que vous ayez à y penser." },
-  11: { label: "J+7", short: "J+7", tone: "reminder", title: "Relance automatique n°2", when: "Vendredi 11 septembre · J+7", detail: "Ton un peu plus ferme, avec le rappel du délai de paiement légal." },
-  16: { label: "Payée", short: "Payée", tone: "paid", title: "Facture FAC-2026-034 payée", when: "Mercredi 16 septembre · J+12", detail: "3 680 € encaissés, contre 45 jours en moyenne avant Atelier." },
+  4: { label: "Envoyé · démo", short: "Démo", tone: "sent", title: "Devis de démonstration", when: "Vendredi 4 septembre · exemple", detail: "Destinataire et montants illustratifs. Cette maquette ne transmet aucun document." },
+  7: { label: "À relire", short: "À relire", tone: "reminder", title: "Relance à relire", when: "Lundi 7 septembre · exemple", detail: "Relisez le message et choisissez vous-même si vous souhaitez l'envoyer. Aucun envoi automatique." },
+  11: { label: "Échéance", short: "Échéance", tone: "reminder", title: "Échéance de paiement", when: "Vendredi 11 septembre · exemple", detail: "Date illustrative à vérifier selon les conditions de la facture." },
+  16: { label: "À pointer", short: "À pointer", tone: "review", title: "Paiement à pointer", when: "Mercredi 16 septembre · exemple", detail: "Vérifiez la réception du paiement avant de mettre à jour le statut." },
 };
 
-/** Calendrier au style Google Agenda : la facture est payée à J+12 au lieu de J+45. Événements cliquables, scénarios activables. */
+/** Calendrier d'exemple : les événements sont illustratifs et aucune action n'est exécutée. */
 export function ProofCalendarVisual({ active }: { active: boolean }) {
   const [selected, setSelected] = useState<number | null>(null);
-  const [showAfter, setShowAfter] = useState(true);
-  const [showBefore, setShowBefore] = useState(true);
   const [ready, setReady] = useState(false);
 
-  /** Les barres et pastilles se déploient une fois la card visible. */
   useEffect(() => {
     if (!active) return;
     setReady(true);
@@ -46,45 +40,39 @@ export function ProofCalendarVisual({ active }: { active: boolean }) {
 
   return (
     <div
-      className={`pf-app pf-cal ${ready ? "is-active" : ""} ${showAfter ? "" : "hide-after"} ${showBefore ? "" : "hide-before"}`}
+      className={`pf-app pf-cal ${ready ? "is-active" : ""}`}
       role="group"
-      aria-label="Aperçu interactif du calendrier de paiement"
+      aria-label="Maquette interactive d'un calendrier de suivi"
       onClick={(event) => { if (!(event.target as HTMLElement).closest(".pf-cal__pop, .pf-cal__chip")) setSelected(null); }}
     >
       <div className="pf-cal__bar">
-        <span className="pf-cal__today">Aujourd'hui</span>
-        <span className="pf-cal__nav"><ChevronLeft /><ChevronRight /></span>
+        <span className="pf-cal__today">Exemple</span>
+        <span className="pf-cal__nav" aria-hidden="true"><ChevronLeft /><ChevronRight /></span>
         <strong>Septembre 2026</strong>
-        <span className="pf-cal__view">Mois <ChevronDown /></span>
+        <span className="pf-cal__view">Mois <ChevronDown aria-hidden="true" /></span>
       </div>
       <div className="pf-cal__grid">
         {weekdays.map((weekday) => <span className="pf-cal__weekday" key={weekday}>{weekday}</span>)}
         {cells.map((cell, index) => {
           const isSep = !cell.muted;
           const event = isSep ? events[cell.day] : undefined;
-          const afterSent = (isSep && cell.day >= SENT_DAY) || (cell.muted && index > 20);
-          const withAtelier = isSep && cell.day >= SENT_DAY && cell.day <= PAID_DAY;
           const column = index % 7;
           const row = Math.floor(index / 7);
-          const hidden = event && event.tone !== "sent" && !showAfter;
           return (
-            <div className={`pf-cal__cell ${cell.muted ? "is-muted" : ""}`} key={cell.key} style={{ "--d": cell.day } as React.CSSProperties}>
-              <span className={`pf-cal__num ${cell.day === PAID_DAY && isSep ? "is-today" : ""}`}>{cell.day}</span>
+            <div className={`pf-cal__cell ${cell.muted ? "is-muted" : ""}`} key={cell.key}>
+              <span className="pf-cal__num">{cell.day}</span>
               {event && (
                 <button
                   type="button"
-                  className={`pf-cal__chip pf-cal__chip--${event.tone} ${hidden ? "is-hidden" : ""} ${selected === cell.day ? "is-selected" : ""}`}
+                  className={`pf-cal__chip pf-cal__chip--${event.tone} ${selected === cell.day ? "is-selected" : ""}`}
                   style={{ "--e": cell.day } as React.CSSProperties}
                   aria-label={`${event.title}, ${event.when}`}
                   aria-expanded={selected === cell.day}
-                  tabIndex={hidden ? -1 : 0}
                   onClick={() => setSelected(selected === cell.day ? null : cell.day)}
                 >
                   <span className="pf-long">{event.label}</span><span className="pf-short" aria-hidden="true">{event.short}</span>
                 </button>
               )}
-              {withAtelier && <i className="pf-cal__bar-after" />}
-              {afterSent && <i className="pf-cal__bar-before" />}
               {selectedEvent && isSep && selected === cell.day && (
                 <div className={`pf-cal__pop pf-cal__pop--${column <= 1 ? "l" : column >= 5 ? "r" : "c"} ${row >= 2 ? "is-up" : ""}`} role="dialog" aria-label={selectedEvent.title}>
                   <button type="button" className="pf-cal__pop-close" aria-label="Fermer" onClick={() => setSelected(null)}><X /></button>
@@ -98,12 +86,8 @@ export function ProofCalendarVisual({ active }: { active: boolean }) {
         })}
       </div>
       <div className="pf-cal__legend">
-        <button type="button" className={`pf-cal__toggle ${showAfter ? "is-on" : ""}`} aria-pressed={showAfter} onClick={() => setShowAfter((value) => !value)}>
-          <i className="dot dot--after" />Avec Atelier : payée en <b>12 jours</b>
-        </button>
-        <button type="button" className={`pf-cal__toggle ${showBefore ? "is-on" : ""}`} aria-pressed={showBefore} onClick={() => setShowBefore((value) => !value)}>
-          <i className="dot dot--before" />Avant : payée en <b>45 jours</b>
-        </button>
+        <span><i className="dot dot--sent" aria-hidden="true" />Événement d'exemple</span>
+        <span><i className="dot dot--reminder" aria-hidden="true" />À vérifier</span>
       </div>
     </div>
   );

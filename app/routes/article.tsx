@@ -5,6 +5,10 @@ import { StructuredData } from "../components/StructuredData";
 import { getArticle, getRelatedArticles } from "../lib/articles";
 import { buildWhatsAppUrl, SITE_URL } from "../data/site";
 import { ConversionLink } from "../components/ConversionLink";
+import styles from "../components/Editorial.module.css";
+
+const ARTICLE_DATE = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+const formatDate = (value: string) => ARTICLE_DATE.format(new Date(value.length === 10 ? `${value}T12:00:00` : value));
 
 export function loader({ params }: LoaderFunctionArgs) {
   const article = getArticle(params.slug ?? "");
@@ -35,7 +39,7 @@ export const meta: MetaFunction<typeof loader> = ({ data: routeData }) => {
 
 export default function ArticleRoute() {
   const { article, related } = useLoaderData<typeof loader>();
-  const published = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${article.publishedAt}T12:00:00`));
+  const published = formatDate(article.publishedAt);
   const schema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -61,45 +65,43 @@ export default function ArticleRoute() {
   return (
     <SiteShell>
       <StructuredData data={[schema, breadcrumbs]} />
-      <main className="article-page">
-        <header className="article-hero">
-          <nav className="breadcrumbs" aria-label="Fil d'Ariane">
+      <main className={styles.page}>
+        <header className={styles.articleHero}>
+          <nav className={styles.breadcrumbs} aria-label="Fil d’Ariane">
             <ol>
               <li><Link to="/">Accueil</Link></li>
               <li><ChevronRight aria-hidden="true" /><Link to="/blog">Le journal</Link></li>
               <li><ChevronRight aria-hidden="true" /><span aria-current="page">{article.title}</span></li>
             </ol>
           </nav>
-          <p className="eyebrow">{article.pillar}</p>
           <h1>{article.title}</h1>
-          <p className="article-deck">{article.description}</p>
-          <div className="article-meta">
+          <p className={styles.deck}>{article.description}</p>
+          <div className={styles.meta}>
             <span>Par <a href={article.authorUrl} target="_blank" rel="noreferrer">{article.author}</a></span>
             <span>{published}</span>
-            {article.updatedAt && <span>Mis à jour le {article.updatedAt}</span>}
+            {article.updatedAt && <span>Mis à jour le {formatDate(article.updatedAt)}</span>}
             <span><Clock /> {article.readingMinutes} min</span>
           </div>
           <picture><source srcSet={article.heroImage.replace(".webp", ".avif")} type="image/avif" /><img src={article.heroImage} alt="" width="1200" height="750" fetchPriority="high" /></picture>
         </header>
-        <div className="article-layout">
-          <aside className="article-toc">
+        <div className={styles.articleLayout}>
+          <aside className={styles.toc}>
             <p>Dans cet article</p>
             {article.headings.map((heading) => <a key={heading.id} href={`#${heading.id}`}>{heading.text}</a>)}
           </aside>
-          <article className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
+          <article className={styles.prose} dangerouslySetInnerHTML={{ __html: article.html }} />
         </div>
-        <section className="article-sources">
+        <section className={styles.sources}>
           <h2>Sources</h2>
           <ol>{article.sources.map((source) => <li key={source.url}><a href={source.url} target={source.url.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{source.title}</a></li>)}</ol>
         </section>
-        <section className="article-cta">
-          <p className="eyebrow">Votre cas est toujours plus précis qu'un article</p>
-          <h2>Expliquez-le à Samuel en deux messages.</h2>
-          <ConversionLink className="button button--primary" href={buildWhatsAppUrl(undefined, `article-${article.slug}`, article.title)} source={`article-${article.slug}`} target="_blank" rel="noreferrer">
-            Récupérer du temps <ArrowRight />
+        <section className={styles.cta}>
+          <h2>Voyons Atelier avec vos chantiers.</h2>
+          <ConversionLink className={styles.primary} aria-label="Parler à Samuel sur WhatsApp, nouvel onglet" href={buildWhatsAppUrl(undefined, `article-${article.slug}`, article.title)} source={`article-${article.slug}`} target="_blank" rel="noreferrer">
+            Parler à Samuel sur WhatsApp <ArrowRight aria-hidden="true" />
           </ConversionLink>
         </section>
-        {related.length > 0 && <section className="related"><p className="eyebrow">Continuer</p><div>{related.map((item) => <Link key={item.slug} to={`/blog/${item.slug}`}>{item.title}<ArrowRight /></Link>)}</div></section>}
+        {related.length > 0 && <section className={styles.related}><h2>Pour la suite</h2><div>{related.map((item) => <Link key={item.slug} to={`/blog/${item.slug}`}>{item.title}<ArrowRight aria-hidden="true" /></Link>)}</div></section>}
       </main>
     </SiteShell>
   );

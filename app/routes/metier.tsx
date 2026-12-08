@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { data, Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from "react-router";
-import { ArrowRight, ChevronDown, ChevronRight, MessageCircle } from "lucide-react";
-import { IconDevis, IconPropose, IconApprend, IconConformite, IconMarge } from "../components/AtelierIcons";
+import { ArrowRight, Plus, ChevronRight } from "lucide-react";
 import { getMetierBySlug } from "@legacy/data/metiers";
 import { SiteShell } from "../components/Shell";
 import { StructuredData } from "../components/StructuredData";
-import { ProofStrip } from "../components/ProofStrip";
 import { buildTradeWhatsAppUrl, SITE_URL, TRADE_SIMULATOR_PROFILES } from "../data/site";
 import { Pricing } from "../components/Pricing";
 import { LeadCaptureModal } from "../components/LeadCaptureModal";
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { getMetierLeadConfig, getSetupLeadConfig } from "../data/leadForms";
+import { ChantierScene, MarginScene } from "../components/AppVignettes";
+import { ProductOverview } from "../components/ProductOverview";
+import styles from "../components/Marketing.module.css";
 
 export function loader({ params, request }: LoaderFunctionArgs) {
   const slug = params.slug ?? new URL(request.url).pathname.split("/").filter(Boolean)[0] ?? "";
@@ -35,19 +36,6 @@ export const meta: MetaFunction<typeof loader> = ({ data: routeData }) => {
   ];
 };
 
-const featureIcons = [IconDevis, IconPropose, IconMarge];
-
-function renderHeroHeadline(headline: string, accent: string) {
-  const accentStart = headline.indexOf(accent);
-  if (accentStart === -1) return headline;
-  return (
-    <>
-      {headline.slice(0, accentStart)}
-      <em>{accent}</em>
-      {headline.slice(accentStart + accent.length)}
-    </>
-  );
-}
 
 export default function MetierRoute() {
   const { metier } = useLoaderData<typeof loader>();
@@ -95,90 +83,36 @@ export default function MetierRoute() {
     <OpenLeadModalContext.Provider value={setLeadModalSource}>
       <SiteShell onWhatsAppClick={() => setLeadModalSource("navbar")}>
         <StructuredData data={schema} />
-        <main className="trade-page">
-          <nav className="breadcrumbs breadcrumbs--trade" aria-label="Fil d'Ariane">
-            <ol>
-              <li><Link to="/">Accueil</Link></li>
-              <li><ChevronRight aria-hidden="true" /><span aria-current="page">{metier.metier}</span></li>
-            </ol>
+        <main className={styles.page}>
+          <nav className={styles.breadcrumbs} aria-label="Fil d’Ariane">
+            <Link to="/">Accueil</Link><ChevronRight aria-hidden="true" /><span aria-current="page">{metier.metier}</span>
           </nav>
-          <section className="trade-hero trade-hero--centered">
-            <div className="trade-hero__copy">
-              <p className="eyebrow">Logiciel de gestion & suivi de chantier · {metier.metier}</p>
-              <h1>{renderHeroHeadline(metier.hero.headline, metier.hero.headlineAccent)}</h1>
-              <p>{metier.hero.subheadline.split("\n").map((line, index) => <span key={line}>{index > 0 && <br />}{line}</span>)}</p>
-              <div className="hero__actions">
-                <a className="button button--primary" href={pricingHref}>{metier.hero.ctaPrimary} <ArrowRight /></a>
-              </div>
+          <section className={styles.tradeHero} aria-labelledby="trade-title">
+            <div className={styles.heroCopy}>
+              <h1 id="trade-title">{metier.hero.headline}</h1>
+              <p>{metier.hero.subheadline}</p>
+              {whatsAppCta(`hero-${metier.slug}`, styles.primary, <>Demander une démo <ArrowRight aria-hidden="true" /></>)}
+              <a className={styles.heroSecondary} href={pricingHref}>Voir les tarifs <ArrowRight aria-hidden="true" /></a>
+            </div>
+            <div><ChantierScene /><p className={styles.exampleNote}>Exemple : salle de bain.</p></div>
+          </section>
+          <ProductOverview />
+          <section className={styles.costs} aria-labelledby="trade-margin-title">
+            <div className={styles.costsInner}>
+              <h2 id="trade-margin-title">Vérifiez ce que<br />le chantier vous laisse.</h2>
+              <MarginScene />
+              <p className={styles.exampleNote}>Exemple illustré : salle de bain Maison Martin. Montants HT.</p>
             </div>
           </section>
-
-          <ProofStrip onWhatsAppClick={() => setLeadModalSource("proof-band")} />
-
-          <section className="section trade-problems">
-            <div className="section-heading section-heading--split">
-              <div><p className="eyebrow">Le quotidien réel</p><h2>{metier.problems.title}</h2></div>
-              <p>Si vous vous reconnaissez dans deux de ces situations, Atelier a été construit pour vous.</p>
-            </div>
-            <div className="problem-grid">{metier.problems.items.map((item, index) => <article key={item}><span className="problem-num">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div>
-            <div className="section-cta">
-              <p><strong>Gardez vos informations au même endroit.</strong> Préparez vos devis depuis votre catalogue, retrouvez les échéances et vérifiez chaque envoi.</p>
-              <div>
-                <a className="button button--primary" href={pricingHref}>Arrêter les recalculs <ArrowRight aria-hidden="true" /></a>
-                {whatsAppCta(`metier-problems-${metier.slug}`, "button button--dark", <><MessageCircle aria-hidden="true" /> Changer ce quotidien</>)}
-              </div>
-            </div>
+          <Pricing sourceSuffix={metier.slug} note={metier.pricingNote} simulatorProfile={TRADE_SIMULATOR_PROFILES[metier.slug]} />
+          <section className={styles.faq} aria-labelledby="trade-faq-title">
+            <h2 id="trade-faq-title">Avant de démarrer.</h2>
+            <div>{metier.faq.map((item) => <details key={item.question}><summary>{item.question}<Plus aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
           </section>
-
-          <section className="section trade-features">
-            <div className="section-heading section-heading--split"><div><p className="eyebrow">Dans Atelier</p><h2>{metier.features.title}</h2></div><p>Devis, suivi et facturation : des fonctions à configurer selon votre activité.</p></div>
-            <div className="feature-list">{metier.features.items.map((item, index) => {
-              const Icon = featureIcons[index] ?? IconPropose;
-              return <article key={item.titre}><div><Icon /></div><h3>{item.titre}</h3><p>{item.description}</p></article>;
-            })}</div>
-            <div className="section-cta">
-              <p><strong>C'est exactement ce que fait Atelier pour {metier.metier.toLowerCase()}.</strong><br />Votre catalogue et vos prix restent au cœur de chaque proposition.</p>
-              <div>
-                <a className="button button--dark" href={pricingHref}>Voir les formules <ArrowRight aria-hidden="true" /></a>
-              </div>
-            </div>
-          </section>
-
-          <Pricing
-            sourceSuffix={metier.slug}
-            note={metier.pricingNote}
-            setupOffer={metier.setupOffer}
-            simulatorProfile={TRADE_SIMULATOR_PROFILES[metier.slug]}
-          />
-
-          <section className="section trade-sarah">
-            <div className="trade-sarah__portrait">
-              <div className="sarah-orb"><img src="/sarah-avatar.webp" alt="Sarah, assistante IA Atelier" width="512" height="512" loading="lazy" /></div>
-            </div>
-            <div className="trade-sarah__copy">
-              <p className="eyebrow">Sarah, votre assistante métier</p>
-              <h2>Elle s’appuie sur les informations disponibles dans Atelier.</h2>
-              <p>Décrivez votre besoin : Sarah peut préparer un brouillon de devis, de relance ou de point chantier. Vous vérifiez les données et confirmez les actions sensibles.</p>
-              <ul>
-                <li><IconPropose />Propose l'action et explique pourquoi.</li>
-                <li><IconApprend />Utilise le contexte accessible selon vos droits.</li>
-                <li><IconConformite />Attend votre accord avant les actions sensibles.</li>
-              </ul>
-              <Link className="text-link" to="/#demo">Voir Sarah préparer un devis <ArrowRight /></Link>
-            </div>
-          </section>
-
-          <section className="section trade-faq">
-            <div className="section-heading"><p className="eyebrow">Questions {metier.metier.toLowerCase()}</p><h2>Les réponses franches, avant de démarrer.</h2></div>
-            <div className="faq-list">{metier.faq.map((item) => <details key={item.question}><summary>{item.question}<ChevronDown /></summary><p>{item.answer}</p></details>)}</div>
-          </section>
-
-          <section className="trade-cta">
-            <p className="eyebrow eyebrow--light">{metier.metier}</p>
-            <h2>{metier.cta.headline}</h2>
-            <p>{metier.cta.subline}</p>
-            {whatsAppCta(`metier-closing-${metier.slug}`, "button button--primary", <>Poser une question <ArrowRight /></>)}
-            <small>Réponse directe de Samuel, sans engagement.</small>
+          <section className={styles.closing}>
+            <h2>Voyons Atelier<br />avec vos chantiers.</h2>
+            <p>Une présentation avec Samuel, adaptée à votre entreprise.</p>
+            {whatsAppCta(`metier-closing-${metier.slug}`, styles.primary, <>Demander une démo <ArrowRight aria-hidden="true" /></>)}
           </section>
         </main>
         <LeadCaptureModal

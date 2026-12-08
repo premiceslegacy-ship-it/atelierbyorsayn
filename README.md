@@ -21,10 +21,11 @@ Les parcours navigateur bloquent les requêtes externes par défaut. Les tests d
 
 ## Contrats de présentation
 
-- L’accueil présente les véritables interfaces Atelier, capturées avec des données synthétiques dans une instance locale isolée. Les scènes utilisent les images de `public/product/` et des cadrages CSS ; elles ne constituent pas une mesure de résultat client.
-- Le CTA « Demander une démo » ouvre le formulaire de contact existant. L’ancienne simulation interactive et le comparateur de gains ont été retirés de l’accueil ; le comparateur des pages métier conserve ses hypothèses explicites, sans économie garantie.
+- L’accueil et les pages métier partagent les mêmes vignettes HTML/CSS dans `AppVignettes` et `ProductOverview`. Leurs fragments représentent des fonctions et valeurs synthétiques qualifiées dans Atelier ; aucune capture d’écran n’est utilisée dans ces scènes. Les onglets du chantier explorent seulement les données d’exemple, sans requête ni mutation métier.
+- Le CTA « Demander une démo » ouvre le formulaire de contact existant. L’ancienne simulation de génération de devis reste supprimée. Le comparateur compact commun oppose les abonnements au clé en main, selon une durée et un budget IA explicitement choisis ; il expose les différences d’inclusions et coûts exclus, sans promettre une économie. Le mois affiché est le premier mois strictement moins cher, pas celui de l’égalité exacte.
 - Sarah prépare des propositions à partir des données accessibles ; l’utilisateur vérifie et confirme les actions sensibles.
 - Les offres dépendent des conditions d’éligibilité affichées. Générer un Factur-X ne suffit pas à prouver la transmission ou la conformité réglementaire d’une facture.
+- Les pages métier, le journal, les articles et les pages légales emploient la même palette neutre, les mêmes repères typographiques et les mêmes hauteurs d’action. Les contenus légaux et les sources éditoriales ne sont pas réécrits par cette mise en forme.
 - La capture de leads de production nécessite sa configuration serveur. Ne pas placer de clé fournisseur dans le bundle public.
 - Meta ne se charge qu'après un accord publicitaire valide, conservé 180 jours. Le refus n'empêche ni la consultation ni les formulaires. Le pied de page permet de changer le choix ; expiration, retrait et Global Privacy Control révoquent le pixel chargé.
 - Un événement `Lead` correspond à une capture serveur réussie. Un échec de capture peut ouvrir le brouillon WhatsApp demandé, mais ne compte pas comme un lead acquis. Fermer un formulaire en attente n'ouvre pas WhatsApp tardivement et n'autorise pas une seconde soumission simultanée.

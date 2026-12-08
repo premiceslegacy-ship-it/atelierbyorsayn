@@ -31,20 +31,13 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("la navigation Produit mène à une capture réelle et le CTA ouvre le contact", async ({ page }) => {
+test("la navigation Produit montre les fonctions et le CTA ouvre le contact", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Navigation principale" });
   await nav.getByRole("link", { name: "Produit", exact: true }).click();
   await expect(page).toHaveURL(/#produit$/);
   await expect(page.locator("#produit")).toBeInViewport();
 
-  const productCapture = page.locator("#produit picture img").first();
-  await expect(productCapture).toBeVisible();
-  await productCapture.scrollIntoViewIfNeeded();
-  await expect.poll(() => productCapture.evaluate((element) => {
-    const screenshot = element as HTMLImageElement;
-    return screenshot.complete && screenshot.naturalWidth > 0;
-  })).toBe(true);
 
   await nav.getByRole("button", { name: "Demander une démo", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();

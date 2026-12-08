@@ -1,0 +1,128 @@
+.page { --text: #1a1a1a; --secondary: #62626a; --canvas: #f3f3f6; --edge: #e3e3e8; background: #fff; color: var(--text); font-size: 17px; line-height: 1.55; }
+.page h1, .page h2, .page h3, .page h4, .page p { margin: 0; }
+.page h1, .page h2 { font-weight: 600; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+.page h2 { font-size: clamp(36px, 4.4vw, 56px); }
+.page h3 { font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.page p { color: var(--secondary); }
+.page :focus-visible { outline: 3px solid #995000; outline-offset: 5px; }
+.primary { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 12px 23px; background: #ff9f1c; color: #1a1a1a; border: 0; border-radius: 12px; font-size: 16px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: background .2s ease, transform .1s ease; }
+.primary svg { width: 18px; height: 18px; flex-shrink: 0; }
+.primary:hover { background: #f39410; }
+.primary:active { background: #e78a08; transform: scale(.97); }
+.hero { padding-top: 132px; }
+.heroCopy { width: min(940px, calc(100% - 48px)); margin: auto; text-align: center; }
+.heroCopy h1 { font-size: clamp(48px, 5.7vw, 76px); }
+.heroCopy h1 span { display: block; }
+.heroCopy p { max-width: 610px; margin: 24px auto 28px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+.product, .costsInner, .pricing, .comparison, .faq { width: min(1200px, calc(100% - 64px)); margin: auto; }
+.product { margin: 112px auto 128px; }
+.sectionIntro { margin-bottom: 48px; }
+.bento { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px; }
+.productCard { grid-column: span 2; min-width: 0; overflow: hidden; border: 1px solid #e8e8ed; border-radius: 28px; background: #fff; }
+.wideCard { grid-column: span 3; }
+.cardCopy { padding: 28px 30px 32px; }
+.cardCopy h3 { max-width: 350px; font-size: 24px; text-wrap: balance; }
+.cardCopy p { max-width: 400px; margin-top: 12px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.costs { padding: 112px 0 80px; background: #1c1c1f; color: #fff; }
+.costsIntro { display: flex; justify-content: space-between; align-items: end; gap: 64px; }
+.costsIntro p { max-width: 300px; color: #b8b8c2; }
+.exampleNote { margin-top: 40px !important; color: #62616a !important; font-size: 12px; }
+.costs .exampleNote { color: #aaaab4 !important; }
+.pricing { margin-top: 128px; padding-bottom: 96px; }
+.centerIntro { margin-bottom: 48px; text-align: center; }
+.centerIntro p { margin-top: 16px; }
+.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.setup { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 44px; border: 1px solid #e3e3e8; border-radius: 24px; background: var(--canvas); }
+.setup h3, .selfServeHeading h3 { font-size: 28px; }
+.setup .price { margin-top: 24px; color: var(--text); font-size: 58px; font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.price span { font-size: 18px; letter-spacing: 0; }
+.pricePeriod { margin-top: 6px !important; font-size: 16px; }
+.setup ul { display: grid; gap: 14px; margin: 32px 0 0; padding: 0; list-style: none; }
+.setup li { display: flex; align-items: start; gap: 12px; font-size: 16px; }
+.setup li svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 3px; }
+.setup .conditions { max-width: 380px; margin-bottom: 24px; }
+.conditions { font-size: 13px; line-height: 1.6; }
+.selfServe { padding: 24px 12px 0 32px; }
+.selfServeHeading p { margin-top: 8px; font-size: 15px; }
+.subscription { padding: 28px 0; border-bottom: 1px solid var(--edge); }
+.subscription:last-child { padding-bottom: 0; border-bottom: 0; }
+.subscriptionTitle { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.subscriptionTitle h4 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.subscriptionTitle p { font-size: 13px; white-space: nowrap; }
+.subscriptionTitle strong { color: var(--text); font-size: 28px; font-weight: 600; letter-spacing: -.025em; }
+.subscription .quota { display: grid; gap: 4px; max-width: 410px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.subscription .conditions { max-width: 420px; margin-top: 8px; }
+.planLink { display: inline-flex; gap: 16px; min-height: 44px; align-items: center; margin-top: 8px; font-size: 15px; font-weight: 600; }
+.planLink svg { width: 17px; height: 17px; }
+.planLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.comparison { margin-bottom: 112px; }
+.comparison h2 { margin-bottom: 36px; font-size: 40px; }
+.faq { display: grid; grid-template-columns: 4fr 7fr; gap: 72px; padding: 0 0 112px; }
+.faq h2 { font-size: 38px; }
+.faq details { border-bottom: 1px solid var(--edge); }
+.faq details:first-child { border-top: 1px solid var(--edge); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 76px; padding: 20px 0; font-size: 17px; font-weight: 500; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: 0 0 18px; width: 18px; height: 18px; transition: transform .24s ease; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { max-width: 640px; padding: 0 40px 24px 0; font-size: 16px; }
+.closing { padding: 112px 24px 128px; text-align: center; background: var(--canvas); }
+.closing h2 { font-size: clamp(40px, 5vw, 64px); }
+.closing p { margin: 24px auto 28px; }
+.breadcrumbs { display: flex; align-items: center; gap: 10px; width: min(1200px,calc(100% - 64px)); margin: auto; padding-top: 110px; color: var(--secondary); font-size: 13px; }
+.breadcrumbs a { display: inline-flex; min-width: 44px; align-items: center; min-height: 44px; }
+.breadcrumbs svg { width: 14px; height: 14px; }
+.tradeHero { padding-top: 32px; }
+.tradeHero h1 { max-width: 860px; margin-inline: auto; font-size: clamp(42px,5.3vw,68px); }
+.heroSecondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-left: 24px; font-size: 15px; }
+.heroSecondary svg { width: 16px; height: 16px; }
+.heroSecondary:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1100px) and (min-width: 761px) {
+ .bento { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .productCard, .wideCard { grid-column: auto; }
+ .productCard:last-child { grid-column: span 2; }
+ .cardCopy { padding: 28px; }
+ .setup { padding: 32px; }
+ .selfServe { padding-left: 12px; }
+}
+@media (max-width: 760px) {
+ .hero { padding-top: 112px; }
+ .heroCopy { width: calc(100% - 36px); }
+ .heroCopy h1 { font-size: clamp(29px, 8.5vw, 42px); letter-spacing: -.035em; }
+ .heroCopy p { max-width: 370px; margin-top: 20px; font-size: 17px; line-height: 1.55; }
+ .product, .costsInner, .pricing, .comparison, .faq { width: calc(100% - 40px); }
+ .product { margin-block: 80px 88px; }
+ .page h2 { font-size: 34px; }
+ .sectionIntro { margin-bottom: 32px; }
+ .bento { grid-template-columns: 1fr; gap: 20px; }
+ .productCard, .wideCard { grid-column: auto; border-radius: 24px; }
+ .cardCopy { padding: 26px 24px 28px; }
+ .cardCopy h3 { font-size: 25px; }
+ .cardCopy p { font-size: 16px; }
+ .costs { padding: 80px 0 56px; }
+ .costsIntro { display: block; }
+ .costsIntro p { max-width: 320px; margin-top: 20px; }
+ .pricing { margin-top: 88px; padding-bottom: 80px; }
+ .centerIntro { text-align: left; margin-bottom: 32px; }
+ .offers { grid-template-columns: 1fr; gap: 36px; }
+ .setup { gap: 32px; padding: 32px 24px; border-radius: 20px; }
+ .setup .price { font-size: 52px; }
+ .setup li { font-size: 15px; }
+ .selfServe { padding: 0 4px; }
+ .subscription { padding: 28px 0; }
+ .comparison { margin-bottom: 80px; }
+ .comparison h2 { margin-bottom: 28px; }
+ .faq { grid-template-columns: 1fr; gap: 32px; padding-bottom: 80px; }
+ .faq h2 { font-size: 32px; }
+ .faq summary { font-size: 16px; }
+ .faq details p { padding-right: 12px; }
+ .closing { padding: 80px 24px 96px; }
+ .closing h2 { font-size: 36px; }
+ .closing p { max-width: 300px; }
+ .breadcrumbs { width: calc(100% - 40px); padding-top: 92px; }
+ .tradeHero { padding-top: 28px; }
+ .tradeHero h1 { font-size: 36px; }
+ .heroSecondary { display: flex; width: fit-content; margin: 12px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { .primary, .faq summary svg { transition: none; } .primary:active { transform: none; } }
+@media (min-width:761px) and (max-width:1100px) { .cardCopy h3 { min-height: 2.4em; } }

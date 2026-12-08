@@ -1,13 +1,5 @@
 import { expect, test } from "./fixtures";
 
-const productImages = [
-  "/product/chantier.webp",
-  "/product/quote.webp",
-  "/product/costs.webp",
-  "/product/mobile-hours.webp",
-  "/product/planning.webp",
-  "/product/allocation.webp",
-];
 
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
@@ -19,28 +11,32 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Démonstration interactive de préparation d'un devis" })).toHaveCount(0);
-    await expect(page.getByRole("region", { name: "Comparateur indicatif de coûts" })).toHaveCount(0);
-    for (const imagePath of productImages) {
-      const image = page.locator(`img[src="${imagePath}"]`).filter({ visible: true }).first();
-      await expect(image).toBeVisible();
-      await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate((element) => {
-        const screenshot = element as HTMLImageElement;
-        return screenshot.complete && screenshot.naturalWidth > 0;
-      })).toBe(true);
-      if (imagePath === "/product/costs.webp") {
-        const bounds = await image.evaluate((element) => {
-          const image = element.getBoundingClientRect();
-          const frame = element.closest("figure")!.getBoundingClientRect();
-          return { image: { top: image.top, right: image.right, bottom: image.bottom, left: image.left }, frame: { top: frame.top, right: frame.right, bottom: frame.bottom, left: frame.left } };
-        });
-        expect(bounds.image.bottom).toBeLessThanOrEqual(bounds.frame.bottom + 1);
-        expect(bounds.image.top).toBeGreaterThanOrEqual(bounds.frame.top - 1);
-        expect(bounds.image.left).toBeGreaterThanOrEqual(bounds.frame.left - 1);
-        expect(bounds.image.right).toBeLessThanOrEqual(bounds.frame.right + 1);
-      }
+    await expect(page.getByRole("region", { name: "Comparateur indicatif de coûts" })).toBeVisible();
+    const chantier = page.getByRole("figure", { name: "Un chantier Atelier, du devis aux heures et aux dépenses" });
+    await expect(chantier).toBeVisible();
+    const position = await chantier.boundingBox();
+    expect(position).not.toBeNull();
+    expect(Math.abs(position!.x - (viewport.width - position!.x - position!.width))).toBeLessThanOrEqual(1);
+    const panel = chantier.getByRole("tabpanel");
+    const values = panel.locator("strong").filter({ hasText: /€$/ });
+    await expect(values).toHaveCount(3);
+    for (const value of await values.all()) {
+      const bounds = await value.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        const frame = element.closest('[role="tabpanel"]')!.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, frameLeft: frame.left, frameRight: frame.right };
+      });
+      expect(bounds.left).toBeGreaterThanOrEqual(bounds.frameLeft);
+      expect(bounds.right).toBeLessThanOrEqual(bounds.frameRight);
     }
+    const quoteTotal = page.locator("#produit").getByText("Total HT", { exact: true }).locator("..");
+    const totalBounds = await quoteTotal.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      const frame = element.closest('[aria-hidden="true"]')!.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, frameTop: frame.top, frameBottom: frame.bottom };
+    });
+    expect(totalBounds.top).toBeGreaterThanOrEqual(totalBounds.frameTop);
+    expect(totalBounds.bottom).toBeLessThanOrEqual(totalBounds.frameBottom);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`accueil-${viewport.name}.png`), fullPage: true });
   });
@@ -84,7 +80,7 @@ test("une page métier conserve son pricing et son simulateur", async ({ page })
   await page.goto("/electricien");
 
   await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Tarifs", exact: true })).toHaveAttribute("href", /\/electricien\/?#tarifs$/);
-  await page.locator('.trade-hero a[href$="#tarifs"]').click();
+  await page.getByRole("link", { name: "Voir les tarifs", exact: true }).click();
   await expect(page).toHaveURL(/\/electricien\/?#tarifs$/);
   await expect(page.locator("#tarifs")).toBeInViewport();
 
@@ -96,7 +92,7 @@ test("une page métier conserve son pricing et son simulateur", async ({ page })
 test("enchaîner le CTA de la hero puis celui du simulateur garde le simulateur visible", async ({ page }) => {
   await page.goto("/peintre");
 
-  await page.locator('.trade-hero a[href$="#tarifs"]').click();
+  await page.getByRole("link", { name: "Voir les tarifs", exact: true }).click();
   await expect(page).toHaveURL(/\/peintre\/?#tarifs$/);
   await expect(page.locator("#tarifs")).toBeInViewport();
 

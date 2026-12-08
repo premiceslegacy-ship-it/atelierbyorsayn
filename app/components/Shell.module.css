@@ -3,7 +3,7 @@
 .logo { display: flex; align-items: center; min-height: 44px; flex-shrink: 0; }
 .logo img { width: 142px; height: auto; }
 .links { display: flex; gap: 28px; margin-left: auto; }
-.links a, .login { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 500; }
+.links a, .login { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; }
 .links a:hover, .login:hover { color: #744000; }
 .actions { display: flex; gap: 24px; align-items: center; }
 .cta { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #ff9f1c; color: #1a1a1a; font-size: 14px; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background .18s ease; }
@@ -39,3 +39,5 @@
  .footerBottom { flex-direction: column; gap: 8px; margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+.skip { position: fixed; top: 8px; left: 16px; z-index: 100; display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid #995000; border-radius: 10px; background: #fff; color: #1a1a1a; font-size: 15px; transform: translateY(-160%); }
+.skip:focus { transform: none; }

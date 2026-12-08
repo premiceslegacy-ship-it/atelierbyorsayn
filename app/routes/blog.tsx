@@ -4,6 +4,7 @@ import { SiteShell } from "../components/Shell";
 import { StructuredData } from "../components/StructuredData";
 import { getArticles } from "../lib/articles";
 import { SITE_URL } from "../data/site";
+import styles from "../components/Editorial.module.css";
 
 export const meta: MetaFunction = () => [
   { title: "Le journal Atelier : Gestion, marge et IA pour artisans du BTP" },
@@ -20,18 +21,16 @@ export default function BlogRoute() {
   return (
     <SiteShell>
       <StructuredData data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Le journal Atelier", url: `${SITE_URL}/blog` }} />
-      <main className="blog-page">
-        <header className="blog-hero">
-          <p className="eyebrow">Le journal Atelier</p>
-          <h1>Des réponses de terrain.<br /><em>Pour mieux décider.</em></h1>
-          <p>Facturation, marge, trésorerie et IA métier expliquées avec des phrases de terrain, des sources et des limites claires.</p>
+      <main className={styles.page}>
+        <header className={styles.blogHero}>
+          <h1>Les chiffres et papiers<br />de vos chantiers.</h1>
+          <p>Devis, marge, factures et trésorerie : des guides pour le bâtiment.</p>
         </header>
-        <div className="article-grid article-grid--blog">
+        <div className={styles.grid}>
           {articles.map((article, index) => (
-            <Link className={`article-card ${index === 0 ? "article-card--featured" : ""}`} to={`/blog/${article.slug}`} key={article.slug}>
-              <picture><source srcSet={article.heroImage.replace(".webp", ".avif")} type="image/avif" /><img src={article.heroImage} alt="" width="1200" height="750" /></picture>
+            <Link className={`${styles.card} ${index === 0 ? styles.featured : ""}`} to={`/blog/${article.slug}`} key={article.slug}>
+              <picture><source srcSet={article.heroImage.replace(".webp", ".avif")} type="image/avif" /><img src={article.heroImage} alt="" width="1200" height="750" loading={index === 0 ? "eager" : "lazy"} decoding="async" /></picture>
               <div>
-                <p className="eyebrow">{article.pillar}</p>
                 <h2>{article.title}</h2>
                 <p>{article.description}</p>
                 <span>{article.readingMinutes} min de lecture <ArrowRight /></span>

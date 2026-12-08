@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { metiers } from "@legacy/data/metiers";
 import { APP_URL, buildWhatsAppUrl } from "../data/site";
 import { ConversionLink } from "./ConversionLink";
@@ -12,13 +12,15 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const path = location.pathname.replace(/\/$/, "");
-  const pricingHref = metiers.some((metier) => path === `/${metier.slug}`) ? `${path}#tarifs` : "/#tarifs";
+  const isTradePage = metiers.some((metier) => path === `/${metier.slug}`);
+  const pricingHref = isTradePage ? `${path}#tarifs` : "/#tarifs";
+  const productHref = isTradePage ? `${path}#produit` : "/#produit";
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
   const contact = onWhatsAppClick ? (
-    <button type="button" className={styles.cta} onClick={() => { setOpen(false); onWhatsAppClick(); }}>Demander une démo</button>
+    <button type="button" className={styles.cta} aria-label="Demander une démo" onClick={() => { setOpen(false); onWhatsAppClick(); }}>Une démo</button>
   ) : (
-    <ConversionLink className={styles.cta} href={buildWhatsAppUrl(undefined, "navbar")} source="navbar" target="_blank" rel="noreferrer">Demander une démo</ConversionLink>
+    <ConversionLink className={styles.cta} aria-label="Demander une démo via WhatsApp, nouvel onglet" href={buildWhatsAppUrl(undefined, "navbar")} source="navbar" target="_blank" rel="noreferrer">WhatsApp</ConversionLink>
   );
 
   return (
@@ -30,13 +32,13 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
           <img src="/logo-atelier-noir.svg" alt="" width="706" height="80" />
         </Link>
         <div className={styles.links}>
-          <Link to="/#produit">Produit</Link>
+          <Link to={productHref}>Produit</Link>
           <Link to={pricingHref}>Tarifs</Link>
         </div>
         <div className={styles.actions}>
           <a className={styles.login} href={`${APP_URL}/login`}>Connexion</a>
           {contact}
-          <button ref={menuButton} type="button" className={styles.toggle} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+          <button ref={menuButton} type="button" className={styles.toggle} aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
             <span className="sr-only">Menu</span>
           </button>
@@ -44,7 +46,7 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
       </nav>
       {open && (
         <nav id="mobile-menu" className={styles.mobile} aria-label="Navigation mobile">
-          <Link to="/#produit">Produit</Link>
+          <Link to={productHref}>Produit</Link>
           <Link to={pricingHref}>Tarifs</Link>
           <a href={`${APP_URL}/login`}>Connexion</a>
         </nav>
@@ -94,34 +96,15 @@ export function SiteShell({ children, onWhatsAppClick }: {
   children: React.ReactNode;
   onWhatsAppClick?: () => void;
 }) {
-  const location = useLocation();
-  const [showMobileCta, setShowMobileCta] = useState(false);
-
-  useEffect(() => {
-    if (location.pathname === "/") return;
-    const hero = document.querySelector(".hero");
-    if (!hero) { setShowMobileCta(true); return; }
-    const observer = new IntersectionObserver(([entry]) => setShowMobileCta(!entry.isIntersecting), { threshold: 0.08 });
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [location.pathname]);
 
   return (
     <>
+      <a className={styles.skip} href="#site-content">Aller au contenu</a>
       <Navbar onWhatsAppClick={onWhatsAppClick} />
       <div className="site-shell">
-        {children}
+        <div id="site-content" tabIndex={-1}>{children}</div>
         <Footer />
       </div>
-      {location.pathname !== "/" && (onWhatsAppClick ? (
-        <button type="button" className={`mobile-whatsapp ${showMobileCta ? "is-visible" : ""}`} onClick={onWhatsAppClick} tabIndex={showMobileCta ? undefined : -1} aria-hidden={!showMobileCta}>
-          <MessageCircle aria-hidden="true" /> Voir Atelier
-        </button>
-      ) : (
-        <ConversionLink className={`mobile-whatsapp ${showMobileCta ? "is-visible" : ""}`} href={buildWhatsAppUrl(undefined, "mobile-sticky")} source="mobile-sticky" target="_blank" rel="noreferrer" tabIndex={showMobileCta ? undefined : -1} aria-hidden={!showMobileCta}>
-          <MessageCircle aria-hidden="true" /> Voir Atelier
-        </ConversionLink>
-      ))}
     </>
   );
 }

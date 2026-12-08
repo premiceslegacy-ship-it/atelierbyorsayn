@@ -4,6 +4,7 @@ import { LeadCaptureForm, type LeadSubmission } from "./LeadCaptureForm";
 import { trackConversion } from "./ConversionLink";
 import { trackMetaEvent } from "../lib/metaPixel";
 import type { LeadFormConfig } from "../data/leadForms";
+import styles from "./LeadCaptureModal.module.css";
 
 type LeadCaptureModalProps = {
   open: boolean;
@@ -132,7 +133,7 @@ export function LeadCaptureModal({ open, onClose, whatsappUrl, config, trackingS
   return (
     <dialog
       ref={dialogRef}
-      className="lead-modal"
+      className={styles.dialog}
       aria-modal="true"
       aria-labelledby="lead-modal-title"
       onKeyDown={(event) => {
@@ -170,8 +171,8 @@ export function LeadCaptureModal({ open, onClose, whatsappUrl, config, trackingS
       <button type="button" className="lead-modal__close" onClick={dismiss} aria-label="Fermer">
         <X aria-hidden="true" />
       </button>
-      <p className="eyebrow">Avant de continuer</p>
-      <h2 id="lead-modal-title">Quelques infos, et on vous répond directement.</h2>
+      <h2 id="lead-modal-title">Demander une démo</h2>
+      <p className={styles.intro}>Samuel vous répond sur WhatsApp.</p>
       {status === "success" || status === "error" ? (
         <div
           ref={statusRef}
@@ -187,6 +188,7 @@ export function LeadCaptureModal({ open, onClose, whatsappUrl, config, trackingS
       ) : (
         <LeadCaptureForm config={config} onSubmit={handleSubmit} submitting={submitting} submitLabel="Continuer sur WhatsApp" />
       )}
+      <a className={styles.privacy} href="/confidentialite" target="_blank" rel="noreferrer">Confidentialité</a>
     </dialog>
   );
 }

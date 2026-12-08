@@ -143,7 +143,6 @@ const SECTION_CONTEXT: Record<string, string> = {
   navbar: "je regardais votre site",
   "mobile-sticky": "je regardais votre site",
   hero: "je viens de voir votre page d'accueil",
-  demo: "je viens de voir la démo de Sarah sur votre site",
   benefits: "je viens de voir ce qu'Atelier change au quotidien",
   "proof-band": "je viens de voir les résultats d'autres artisans sur votre site",
   cases: "je viens de voir les témoignages d'artisans qui utilisent Atelier",

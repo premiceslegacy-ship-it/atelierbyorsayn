@@ -1,0 +1,32 @@
+.dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100svh - 32px); margin: auto; padding: 32px; border: 1px solid #e3e3e8; border-radius: 20px; background: #fff; color: #1a1a1a; overflow-y: auto; box-shadow: 0 24px 80px #00000029; }
+.dialog::backdrop { background: #00000059; }
+.dialog h2 { margin: 8px 36px 0 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
+.intro { margin: 16px 0 28px; color: #62626a; font-size: 16px; line-height: 1.5; }
+.dialog :global(.lead-modal__close) { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #f2f2f7; color: #1a1a1a; box-shadow: none; cursor: pointer; }
+.dialog :global(.lead-modal__close) svg { width: 18px; height: 18px; }
+.dialog :global(.lead-form) { display: grid; gap: 20px; }
+.dialog :global(.lead-form__field) { display: grid; gap: 8px; min-width: 0; }
+.dialog fieldset { margin: 0; padding: 0; border: 0; }
+.dialog legend { margin-bottom: 12px; }
+.dialog :global(.lead-form__field) > label, .dialog :global(.lead-form__label) { color: #1a1a1a; font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: normal; }
+.dialog :global(.lead-form__field) > input, .dialog select { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #8e8e93; border-radius: 10px; background: #fff; color: #1a1a1a; font-size: 16px; line-height: 1.4; box-shadow: none; }
+.dialog input::placeholder { color: #74747c; }
+.dialog :focus-visible { outline: 3px solid #a35400; outline-offset: 3px; }
+.dialog :global(.lead-form__field) input:focus, .dialog select:focus { border-color: #a35400; box-shadow: none; }
+.dialog :global(.lead-form__optional) { border-top: 1px solid #e3e3e8; border-bottom: 1px solid #e3e3e8; }
+.dialog summary { display: list-item; min-height: 48px; padding: 12px 0; font-size: 14px; font-weight: 500; cursor: pointer; }
+.dialog summary span { color: #62626a; font-weight: 400; }
+.dialog :global(.lead-form__optional[open]) > :not(summary) { margin-top: 16px; margin-bottom: 20px; }
+.dialog :global(.lead-form__checks) { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialog :global(.lead-form__checks--stack) { display: grid; gap: 8px; }
+.dialog :global(.lead-form__check) { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid #e3e3e8; border-radius: 10px; background: #f8f8fa; color: #1a1a1a; font-size: 14px; font-weight: 400; letter-spacing: normal; line-height: 1.4; box-shadow: none; cursor: pointer; }
+.dialog :global(.lead-form__check) input { width: 16px; height: 16px; flex-shrink: 0; accent-color: #8d4800; }
+.dialog :global(.lead-form__submit) { justify-content: center; gap: 12px; min-height: 50px; margin: 4px 0 0; padding: 12px 16px; border: 0; border-radius: 12px; background: #ff9f1c; color: #1a1a1a; font-size: 15px; font-weight: 600; line-height: 1.5; box-shadow: none; transform: none; }
+.dialog :global(.lead-form__submit):hover { background: #f39410; }
+.dialog :global(.lead-form__submit):disabled { opacity: .65; cursor: wait; }
+.dialog :global(.lead-form__error) { color: #b42318; font-size: 13px; }
+.dialog :global(.lead-modal__done) { padding: 24px 0; border: 0; background: transparent; box-shadow: none; }
+.dialog :global(.lead-modal__done) p { font-size: 17px; line-height: 1.5; }
+.dialog :global(.lead-modal__done) small { font-size: 14px; line-height: 1.5; color: #62626a; }
+.privacy { display: flex; width: fit-content; min-height: 44px; align-items: center; margin: 12px auto -12px; color: #62626a; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .dialog { padding: 28px 24px; } .dialog h2 { font-size: 24px; } }

@@ -1,16 +1,18 @@
 import { expect, test } from "./fixtures";
 import { metiers } from "../src/data/metiers";
 
-test("le CTA 7 jours révèle Pro et conserve les UTM", async ({ page }) => {
+test("l'offre Pro conserve ses paramètres d'inscription et les UTM", async ({ page }) => {
   await page.goto("/?utm_source=google&utm_medium=cpc&utm_campaign=devis");
-  await page.getByRole("button", { name: /Je démarre maintenant/ }).click();
+  await page.locator("#tarifs").scrollIntoViewIfNeeded();
 
-  const trial = page.locator('a.pricing-card[href*="preferred=pro"]');
+  const trial = page.locator('#tarifs a[href*="preferred=pro"]');
+  await expect(trial).toBeVisible();
+  await page.route("https://app.atelier-btp.fr/login**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Inscription isolée</title>" }));
   await expect(trial).toHaveAttribute("href", /app\.atelier-btp\.fr\/login/);
-  await trial.evaluate((element) => element.addEventListener("click", (event) => event.preventDefault(), { once: true }));
-  await trial.click();
 
-  const destination = new URL(await trial.getAttribute("href") ?? "");
+  await trial.click();
+  await page.waitForURL(/app\.atelier-btp\.fr\/login/);
+  const destination = new URL(page.url());
   expect(destination.searchParams.get("mode")).toBe("signup");
   expect(destination.searchParams.get("intent")).toBe("trial");
   expect(destination.searchParams.get("preferred")).toBe("pro");
@@ -19,19 +21,22 @@ test("le CTA 7 jours révèle Pro et conserve les UTM", async ({ page }) => {
   expect(destination.searchParams.get("utm_campaign")).toBe("devis");
 });
 
-test("la card Expert ouvre l'onboarding avec le bon niveau", async ({ page }) => {
+test("l'offre Expert conserve son niveau d'inscription et les UTM", async ({ page }) => {
   await page.goto("/?utm_source=google&utm_medium=cpc&utm_campaign=devis");
-  await page.getByRole("button", { name: /Je démarre maintenant/ }).click();
+  await page.locator("#tarifs").scrollIntoViewIfNeeded();
 
-  const expert = page.locator('a.pricing-card[href*="preferred=expert"]');
-  await expect(expert).toHaveAttribute("href", "https://app.atelier-btp.fr/login?mode=signup&intent=none&preferred=expert&source=atelier-lp");
-  await expert.evaluate((element) => element.addEventListener("click", (event) => event.preventDefault(), { once: true }));
+  const expert = page.locator('#tarifs a[href*="preferred=expert"]');
+  await expect(expert).toBeVisible();
+  await page.route("https://app.atelier-btp.fr/login**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Inscription isolée</title>" }));
   await expert.click();
-
-  const destination = new URL(await expert.getAttribute("href") ?? "");
+  await page.waitForURL(/app\.atelier-btp\.fr\/login/);
+  const destination = new URL(page.url());
+  expect(destination.hostname).toBe("app.atelier-btp.fr");
+  expect(destination.pathname).toBe("/login");
   expect(destination.searchParams.get("mode")).toBe("signup");
   expect(destination.searchParams.get("intent")).toBe("none");
   expect(destination.searchParams.get("preferred")).toBe("expert");
+  expect(destination.searchParams.get("source")).toBe("atelier-lp");
   expect(destination.searchParams.get("utm_source")).toBe("google");
   expect(destination.searchParams.get("utm_medium")).toBe("cpc");
   expect(destination.searchParams.get("utm_campaign")).toBe("devis");

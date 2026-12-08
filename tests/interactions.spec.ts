@@ -5,7 +5,7 @@ for (const width of [390, 1280]) {
   test(`contact clavier et retour au déclencheur à ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Poser une question", exact: true });
+    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true });
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByLabel("Prénom", { exact: true })).toBeFocused();
@@ -31,35 +31,23 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("la comparaison conserve les volumes et la durée après consultation des abonnements", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("la navigation Produit mène à une capture réelle et le CTA ouvre le contact", async ({ page }) => {
   await page.goto("/");
-  const simulator = page.getByRole("region", { name: "Comparateur indicatif de coûts" });
-  const quotes = simulator.getByRole("textbox", { name: "Devis chiffrés ou analysés par les assistants d'Atelier", exact: true });
-  await quotes.fill("45");
-  const duration = simulator.getByRole("group", { name: "Durée de comparaison" }).getByRole("button").nth(1);
-  await duration.click();
-  const durationName = await duration.innerText();
-  await expect(duration).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: /Je démarre maintenant/ }).click();
-  await expect(page.locator('a.pricing-card[href*="preferred=pro"]')).toBeVisible();
-  await page.getByRole("button", { name: "Voir l'offre clé en main", exact: true }).click();
-  await page.locator('#tarifs a[href$="#simulateur-ia"]').click();
-  await expect(quotes).toHaveValue("45");
-  await expect(simulator.getByRole("button", { name: durationName, exact: true })).toHaveAttribute("aria-pressed", "true");
-});
+  const nav = page.getByRole("navigation", { name: "Navigation principale" });
+  await nav.getByRole("link", { name: "Produit", exact: true }).click();
+  await expect(page).toHaveURL(/#produit$/);
+  await expect(page.locator("#produit")).toBeInViewport();
 
-test("la démonstration attend les choix du lecteur, même avec mouvement réduit", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.clock.install();
-  await page.goto("/");
-  const demo = page.locator("#demo");
-  const steps = demo.getByRole("navigation", { name: "Étapes de la démonstration" }).getByRole("button");
-  await steps.nth(0).click();
-  await page.clock.fastForward(90_000);
-  await expect(steps.nth(0)).toHaveAttribute("aria-current", "step");
-  await steps.nth(1).click();
-  await expect(steps.nth(1)).toHaveAttribute("aria-current", "step");
+  const productCapture = page.locator("#produit picture img").first();
+  await expect(productCapture).toBeVisible();
+  await productCapture.scrollIntoViewIfNeeded();
+  await expect.poll(() => productCapture.evaluate((element) => {
+    const screenshot = element as HTMLImageElement;
+    return screenshot.complete && screenshot.naturalWidth > 0;
+  })).toBe(true);
+
+  await nav.getByRole("button", { name: "Demander une démo", exact: true }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
 });
 
 test("fermer un contact en attente ne relance ni la capture ni WhatsApp après réouverture", async ({ page, context }) => {
@@ -77,7 +65,7 @@ test("fermer un contact en attente ne relance ni la capture ni WhatsApp après r
   });
   try {
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Poser une question", exact: true });
+    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true });
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Prénom", { exact: true }).fill("Qualification");
@@ -103,4 +91,37 @@ test("fermer un contact en attente ne relance ni la capture ni WhatsApp après r
   } finally {
     release();
   }
+});
+
+test("les champs obligatoires expliquent le blocage et les précisions restent facultatives", async ({ page, context }) => {
+  let captured: Record<string, unknown> | undefined;
+  await page.route("**/api/lead", (route) => {
+    captured = route.request().postDataJSON();
+    return route.fulfill({ contentType: "application/json", body: "{}" });
+  });
+  await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Brouillon isolé</title>" }));
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByLabel("Entreprise", { exact: true })).not.toBeVisible();
+  await dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click();
+  await expect(dialog.getByText("Indiquez votre prénom.", { exact: true })).toBeVisible();
+  await expect(dialog.getByLabel("Prénom", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  await expect(dialog.getByLabel("Téléphone", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  expect(captured).toBeUndefined();
+  await dialog.getByLabel("Prénom", { exact: true }).fill("Julien");
+  await dialog.getByLabel("Téléphone", { exact: true }).fill("06 12 34 56 78");
+  const optional = dialog.locator("summary");
+  await optional.click();
+  await dialog.getByLabel("Entreprise", { exact: true }).fill("Entreprise de démonstration");
+  await dialog.getByLabel("Métier", { exact: true }).selectOption("Électricien");
+  await optional.click();
+  await expect(dialog.getByLabel("Entreprise", { exact: true })).not.toBeVisible();
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click(),
+  ]);
+  await popup.waitForURL(/wa\.me\/33651664068/);
+  expect(captured).toMatchObject({ prenom: "Julien", telephone: "06 12 34 56 78", entreprise: "Entreprise de démonstration", metier: "Électricien" });
+  await popup.close();
 });

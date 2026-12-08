@@ -21,8 +21,8 @@ Les parcours navigateur bloquent les requêtes externes par défaut. Les tests d
 
 ## Contrats de présentation
 
-- Les maquettes et la démonstration sont fictives, ne constituent pas une mesure de résultat client et n’envoient aucun vrai devis.
-- Aucun délai de réalisation, gain de temps moyen ou économie ne doit être présenté comme acquis sans preuve. Le comparateur expose ses hypothèses ; il ne calcule pas une économie garantie.
+- L’accueil présente les véritables interfaces Atelier, capturées avec des données synthétiques dans une instance locale isolée. Les scènes utilisent les images de `public/product/` et des cadrages CSS ; elles ne constituent pas une mesure de résultat client.
+- Le CTA « Demander une démo » ouvre le formulaire de contact existant. L’ancienne simulation interactive et le comparateur de gains ont été retirés de l’accueil ; le comparateur des pages métier conserve ses hypothèses explicites, sans économie garantie.
 - Sarah prépare des propositions à partir des données accessibles ; l’utilisateur vérifie et confirme les actions sensibles.
 - Les offres dépendent des conditions d’éligibilité affichées. Générer un Factur-X ne suffit pas à prouver la transmission ou la conformité réglementaire d’une facture.
 - La capture de leads de production nécessite sa configuration serveur. Ne pas placer de clé fournisseur dans le bundle public.

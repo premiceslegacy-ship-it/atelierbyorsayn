@@ -79,21 +79,13 @@ export function LeadCaptureForm({
           value={values.prenom}
           onChange={(event) => setValues((prev) => ({ ...prev, prenom: event.target.value }))}
           placeholder="Votre prénom"
+          aria-invalid={touched && !values.prenom.trim() || undefined}
+          aria-describedby={touched && !values.prenom.trim() ? `${formId}-prenom-error` : undefined}
           required
         />
+        {touched && !values.prenom.trim() && <small id={`${formId}-prenom-error`} className="lead-form__error">Indiquez votre prénom.</small>}
       </div>
 
-      <div className="lead-form__field">
-        <label htmlFor={`${formId}-entreprise`}>Entreprise</label>
-        <input
-          id={`${formId}-entreprise`}
-          type="text"
-          autoComplete="organization"
-          value={values.entreprise}
-          onChange={(event) => setValues((prev) => ({ ...prev, entreprise: event.target.value }))}
-          placeholder="Nom de votre entreprise"
-        />
-      </div>
 
       <div className="lead-form__field">
         <label htmlFor={`${formId}-telephone`}>Téléphone</label>
@@ -105,11 +97,26 @@ export function LeadCaptureForm({
           value={values.telephone}
           onChange={(event) => setValues((prev) => ({ ...prev, telephone: event.target.value }))}
           placeholder="06 12 34 56 78"
+          aria-invalid={touched && !phoneValid || undefined}
+          aria-describedby={touched && !phoneValid ? `${formId}-telephone-error` : undefined}
           required
         />
-        {touched && !phoneValid && <small className="lead-form__error">Numéro incomplet.</small>}
+        {touched && !phoneValid && <small id={`${formId}-telephone-error`} className="lead-form__error">Numéro incomplet.</small>}
       </div>
 
+      <details className="lead-form__optional">
+        <summary>Préciser mon besoin <span>(facultatif)</span></summary>
+      <div className="lead-form__field">
+        <label htmlFor={`${formId}-entreprise`}>Entreprise</label>
+        <input
+          id={`${formId}-entreprise`}
+          type="text"
+          autoComplete="organization"
+          value={values.entreprise}
+          onChange={(event) => setValues((prev) => ({ ...prev, entreprise: event.target.value }))}
+          placeholder="Nom de votre entreprise"
+        />
+      </div>
       <div className="lead-form__field">
         <label htmlFor={`${formId}-metier`}>Métier</label>
         <select
@@ -117,7 +124,7 @@ export function LeadCaptureForm({
           value={values.metier}
           onChange={(event) => setValues((prev) => ({ ...prev, metier: event.target.value }))}
         >
-          <option value="">Sélectionner…</option>
+          <option value="">Choisir un métier</option>
           {SITE_METIERS.map((option) => (
             <option key={option} value={option}>{option}</option>
           ))}
@@ -125,8 +132,8 @@ export function LeadCaptureForm({
       </div>
 
       {config.showMetaux && (
-        <div className="lead-form__field">
-          <span className="lead-form__label">Métaux travaillés</span>
+        <fieldset className="lead-form__field">
+          <legend className="lead-form__label">Métaux travaillés</legend>
           <div className="lead-form__checks">
             {METAUX_OPTIONS.map((metal) => (
               <label key={metal} className="lead-form__check">
@@ -135,11 +142,11 @@ export function LeadCaptureForm({
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       )}
 
-      <div className="lead-form__field">
-        <span className="lead-form__label">Ce qui vous pèse le plus (facultatif)</span>
+      <fieldset className="lead-form__field">
+        <legend className="lead-form__label">Ce qui vous pèse le plus</legend>
         <div className="lead-form__checks lead-form__checks--stack">
           {BTP_DOULEURS.map((douleur) => (
             <label key={douleur} className="lead-form__check">
@@ -148,11 +155,12 @@ export function LeadCaptureForm({
             </label>
           ))}
         </div>
-      </div>
+      </fieldset>
+      </details>
 
-      <button type="submit" className="button button--primary lead-form__submit" disabled={submitting}>
+      <button type="submit" className="button button--primary lead-form__submit" disabled={submitting} aria-busy={submitting}>
         {submitting ? <Loader2 className="lead-form__spinner" aria-hidden="true" /> : null}
-        {submitting ? "Envoi…" : submitLabel}
+        {submitting ? "Envoi en cours" : submitLabel}
       </button>
     </form>
   );

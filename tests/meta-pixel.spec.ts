@@ -27,7 +27,7 @@ const tracked = (probe: MetaProbe, event: string) => probe.commands.filter(({ co
 const notice = (page: Page) => page.getByRole("region", { name: "Confidentialité et publicités" });
 
 async function submitContact(page: Page) {
-  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Poser une question", exact: true }).click();
+  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Prénom", { exact: true }).fill("Qualification");
   await dialog.getByLabel("Téléphone", { exact: true }).fill("06 12 34 56 78");

@@ -1,17 +1,18 @@
 import type { MetaFunction } from "react-router";
 import HomePage from "../components/HomePage";
 import { StructuredData } from "../components/StructuredData";
-import { FAQ_ITEMS, PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_DAYS } from "../data/site";
+import { PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_DAYS } from "../data/site";
+import { HOME_FAQ } from "../data/home";
 
 export const meta: MetaFunction = () => [
   { title: "Atelier : Le logiciel de gestion des artisans du BTP" },
-  { name: "description", content: "Devis, factures, relances et suivi de chantier pour les artisans du BTP. Sarah aide à préparer certaines tâches à partir des informations disponibles ; vous vérifiez et gardez la main sur l'envoi." },
+  { name: "description", content: "Devis, factures, planning et marge : gardez le suivi de vos chantiers dans Atelier, au bureau comme sur le terrain. L’application des artisans du BTP." },
   { name: "robots", content: "index, follow" },
-  { property: "og:title", content: "Atelier : Une secrétaire métier dans votre poche" },
-  { property: "og:description", content: "Devis, factures et suivi de chantier. Sarah prépare des brouillons ; vous relisez et gardez la main sur l'envoi." },
+  { property: "og:title", content: "Atelier BTP : du devis à la facture" },
+  { property: "og:description", content: "Préparez vos devis, suivez heures, dépenses et marge de chaque chantier, depuis votre téléphone ou votre ordinateur." },
   { property: "og:type", content: "website" },
   { property: "og:url", content: `${SITE_URL}/` },
-  { property: "og:image", content: `${SITE_URL}/og-image-home.jpg` },
+  { property: "og:image", content: `${SITE_URL}/product/og.jpg` },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
   { name: "twitter:card", content: "summary_large_image" },
@@ -48,10 +49,10 @@ const schemas = [
       itemListElement: [
         {
           "@type": "Offer",
-          name: "Atelier - On s'occupe de tout",
+          name: "Atelier Clé en main",
           price: SETUP_PRICE,
           priceCurrency: "EUR",
-          description: "Configuration métier, reprise du catalogue, prise en main guidée, 14 jours de support prioritaire et accès sans abonnement mensuel.",
+          description: "Configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire. Aucun abonnement Atelier obligatoire ensuite ; IA facturée à l'usage, live vocal non inclus.",
         },
         ...PRICING_TIERS.map((tier) => ({
           "@type": "Offer",
@@ -60,7 +61,7 @@ const schemas = [
           priceCurrency: "EUR",
           priceSpecification: { "@type": "UnitPriceSpecification", price: tier.price, priceCurrency: "EUR", unitText: "mois" },
           description: tier.trial
-            ? `Sans frais de départ. Pro offert pendant ${TRIAL_DAYS} jours sans carte bancaire et sans prélèvement automatique à l'expiration.`
+            ? `Sans frais de départ. Pro offert pendant ${TRIAL_DAYS} jours sans carte bancaire pour les entreprises éligibles, après vérification de leur email et des informations de l'entreprise. Aucun prélèvement automatique à l'expiration.`
             : "Sans frais de départ. Pas d'essai gratuit automatique ; le checkout Stripe est généré après l'onboarding.",
         })),
       ],
@@ -69,7 +70,7 @@ const schemas = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
+    mainEntity: HOME_FAQ.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },

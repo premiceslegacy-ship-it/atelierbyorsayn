@@ -15,14 +15,15 @@
 .heroCopy h1 span { display: block; }
 .heroCopy p { max-width: 610px; margin: 24px auto 28px; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
 .product, .costsInner, .pricing, .comparison, .faq { width: min(1200px, calc(100% - 64px)); margin: auto; }
-.product { margin: 112px auto 128px; }
-.sectionIntro { margin-bottom: 48px; }
-.bento { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20px; }
-.productCard { grid-column: span 2; min-width: 0; overflow: hidden; border: 1px solid #e8e8ed; border-radius: 28px; background: #fff; }
+.productBand { margin: 64px 0; padding: 64px 0; background: #f7f7f8; }
+.product { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+.sectionIntro { margin-bottom: 40px; }
+.bento { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 24px; }
+.productCard { grid-column: span 2; min-width: 0; overflow: hidden; padding: 7px; border: 1px solid #f4f2f1; border-radius: 20px; background: #fff; box-shadow: 0 5px 24px -16px #2b252929; }
 .wideCard { grid-column: span 3; }
-.cardCopy { padding: 28px 30px 32px; }
-.cardCopy h3 { max-width: 350px; font-size: 24px; text-wrap: balance; }
-.cardCopy p { max-width: 400px; margin-top: 12px; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.cardCopy { padding: 13px 10px 15px; }
+.cardCopy h3 { font-size: 20px; letter-spacing: -.03em; line-height: 1.25; }
+.cardCopy p { max-width: 48ch; margin-top: 5px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .costs { padding: 112px 0 80px; background: #1c1c1f; color: #fff; }
 .costsIntro { display: flex; justify-content: space-between; align-items: end; gap: 64px; }
 .costsIntro p { max-width: 300px; color: #b8b8c2; }
@@ -81,7 +82,7 @@
  .bento { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .productCard, .wideCard { grid-column: auto; }
  .productCard:last-child { grid-column: span 2; }
- .cardCopy { padding: 28px; }
+ .cardCopy { padding: 13px 10px 15px; }
  .setup { padding: 32px; }
  .selfServe { padding-left: 12px; }
 }
@@ -91,14 +92,14 @@
  .heroCopy h1 { font-size: clamp(29px, 8.5vw, 42px); letter-spacing: -.035em; }
  .heroCopy p { max-width: 370px; margin-top: 20px; font-size: 17px; line-height: 1.55; }
  .product, .costsInner, .pricing, .comparison, .faq { width: calc(100% - 40px); }
- .product { margin-block: 80px 88px; }
+ .productBand { margin-block: 40px; padding-block: 40px; }
  .page h2 { font-size: 34px; }
  .sectionIntro { margin-bottom: 32px; }
  .bento { grid-template-columns: 1fr; gap: 20px; }
- .productCard, .wideCard { grid-column: auto; border-radius: 24px; }
- .cardCopy { padding: 26px 24px 28px; }
- .cardCopy h3 { font-size: 25px; }
- .cardCopy p { font-size: 16px; }
+ .productCard, .wideCard { grid-column: auto; border-radius: 20px; }
+ .cardCopy { padding: 13px 10px 15px; }
+ .cardCopy h3 { font-size: 20px; }
+ .cardCopy p { font-size: 15px; }
  .costs { padding: 80px 0 56px; }
  .costsIntro { display: block; }
  .costsIntro p { max-width: 320px; margin-top: 20px; }
@@ -125,4 +126,3 @@
  .heroSecondary { display: flex; width: fit-content; margin: 12px auto 0; }
 }
 @media (prefers-reduced-motion: reduce) { .primary, .faq summary svg { transition: none; } .primary:active { transform: none; } }
-@media (min-width:761px) and (max-width:1100px) { .cardCopy h3 { min-height: 2.4em; } }

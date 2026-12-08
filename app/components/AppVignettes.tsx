@@ -1,5 +1,5 @@
-import { useId, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, Check, ChevronRight, Clock3, FileText, Mic, Paperclip } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Check, ChevronRight, Clock3, FileText, Paperclip, Send } from "lucide-react";
 import styles from "./AppVignettes.module.css";
 
 // Qualification Morel Rénovation : valeurs synthétiques cohérentes avec les
@@ -40,37 +40,103 @@ export function ChantierScene() {
   );
 }
 
+// Motifs pile, planning et invite du skill Apple, portés en JSX avec les champs Atelier.
+function Vignette({ kind, label, children }: { kind: string; label: string; children: ReactNode }) {
+  return <div className={styles.scene} data-vignette={kind} role="img" aria-label={label}><div className={styles.stage} aria-hidden="true">{children}</div></div>;
+}
+
+const QUOTE_LINKS = [["quote-line", "quote-total"]] as const;
+const HOURS_LINKS = [["julien", "hours-left"], ["marc", "hours-right"]] as const;
+const PLANNING_LINKS = [["day-eight", "intervention"]] as const;
+const SARAH_LINKS = [["quote-source", "draft-quote"], ["client-source", "draft-client"]] as const;
+const ALLOCATION_LINKS = [["source-top", "cuisine"], ["source-bottom", "bathroom"]] as const;
+type Wire = { d: string; ax: number; ay: number; bx: number; by: number };
+
+// Coudes arrondis du motif Apple, calculés depuis les ports réels.
+function SceneWires({ links }: { links: readonly (readonly [string, string])[] }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [wires, setWires] = useState<Wire[]>([]);
+  useEffect(() => {
+    const stage = ref.current?.parentElement;
+    if (!stage) return;
+    let active = true;
+    const update = () => {
+      if (!active) return;
+      const bounds = stage.getBoundingClientRect();
+      const next = links.flatMap(([from, to]) => {
+        const source = stage.querySelector(`[data-wire-port="${from}"]`);
+        const target = stage.querySelector(`[data-wire-port="${to}"]`);
+        if (!source || !target) return [];
+        const a = source.getBoundingClientRect(), b = target.getBoundingClientRect();
+        const ax = a.left + a.width / 2 - bounds.left, ay = a.top + a.height / 2 - bounds.top;
+        const bx = b.left + b.width / 2 - bounds.left, by = b.top + b.height / 2 - bounds.top;
+        const dx = bx - ax, dy = by - ay, sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1;
+        const mid = ax + dx / 2, radius = Math.min(12, Math.abs(dx) / 2, Math.abs(dy) / 2);
+        const d = Math.abs(dy) < 0.8 ? `M${ax} ${ay}H${bx}` : `M${ax} ${ay}H${mid - sx * radius}Q${mid} ${ay} ${mid} ${ay + sy * radius}V${by - sy * radius}Q${mid} ${by} ${mid + sx * radius} ${by}H${bx}`;
+        return [{ d, ax, ay, bx, by }];
+      });
+      setWires(previous => previous.length === next.length && previous.every((wire, index) => wire.d === next[index].d) ? previous : next);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    update();
+    void document.fonts.ready.then(update);
+    return () => { active = false; observer.disconnect(); };
+  }, [links]);
+  return <svg ref={ref} className={styles.sceneWires} aria-hidden="true">{wires.map((wire, index) => <g key={index}><path d={wire.d} /><circle cx={wire.ax} cy={wire.ay} r="3" /><circle cx={wire.bx} cy={wire.by} r="3" /></g>)}</svg>;
+}
+
 export function QuoteScene() {
-  return <div className={`${styles.scene} ${styles.quoteScene}`} aria-hidden="true">
-    <div className={styles.quoteSheet}>
-      <div className={styles.documentHeading}><span>Devis</span><small>DEV-2026-001</small></div>
-      <strong className={styles.quoteClient}>Maison Martin</strong><small>Salle de bain</small>
-      <div className={styles.quoteItems}>{[["Dépose et évacuation", "480 €"], ["Pose des réseaux", "2 450 €"], ["Carrelage · 12 m²", "1 320 €"]].map(([label, amount]) => <div key={label}><span>{label}</span><b>{amount}</b></div>)}</div>
-      <div className={styles.quoteTotal}><small>Total HT</small><strong>4 250 €</strong></div>
+  return <Vignette kind="quote" label="La prestation de carrelage reprend quantité et prix unitaire ; le devis de trois lignes totalise 4 250 euros HT.">
+    <SceneWires links={QUOTE_LINKS} />
+    <div className={styles.quoteBehind}><FileText /><div className={styles.documentLines}><i /><i /><i /></div></div>
+    <div className={styles.quoteSheet} data-vignette-surface>
+      <div className={styles.documentHeading}><span>Prestation</span><small>Brouillon</small></div>
+      <div className={styles.quoteField}><small>Désignation</small><strong>Pose du carrelage</strong></div>
+      <div className={styles.quoteNumbers}><div><small>Quantité</small><b data-vignette-focus>12 <span>m²</span></b></div><div><small>Prix unitaire</small><b data-vignette-focus>110 €</b></div></div>
+      <div className={styles.quoteLineTotal}><span>Montant HT</span><b data-vignette-focus>1 320 €</b></div>
+      <i className={styles.bottomPort} data-wire-port="quote-line" />
     </div>
-  </div>;
+    <div className={styles.quoteTotal} data-vignette-focus data-vignette-surface><i className={styles.topPort} data-wire-port="quote-total" /><small>Devis · 3 lignes</small><strong>4 250 € HT</strong></div>
+  </Vignette>;
 }
 
 export function HoursScene() {
-  return <div className={`${styles.scene} ${styles.hoursScene}`} aria-hidden="true"><div className={styles.timeSlip}><span className={styles.slipDay}>Mardi 8 décembre</span><div className={styles.largeTime}>8<span> h</span></div><strong>Pose des réseaux</strong><small>Salle de bain · Maison Martin</small><div className={styles.timeScale}><i /><i /><i /><i /><i /><i /><i /><i /></div><div className={styles.person}><span className={styles.initials}>JM</span><div><strong>Julien Morel</strong><small>Heures enregistrées</small></div><Check /></div></div></div>;
+  return <Vignette kind="hours" label="Les huit heures de Julien et les huit heures de Marc sont réunies sur le chantier Salle de bain, soit seize heures enregistrées.">
+    <SceneWires links={HOURS_LINKS} />
+    <div className={styles.hourPerson} data-vignette-focus><span className={styles.workerAvatar}>JM</span><strong>Julien Morel</strong><b>8 <small>h</small></b><i className={styles.bottomPort} data-wire-port="julien" /></div>
+    <div className={styles.hourPerson} data-vignette-focus><span className={styles.workerAvatar}>MD</span><strong>Marc Dubois</strong><b>8 <small>h</small></b><i className={styles.bottomPort} data-wire-port="marc" /></div>
+    <div className={styles.hoursTotal} data-vignette-focus><i className={styles.totalPortLeft} data-wire-port="hours-left" /><i className={styles.totalPortRight} data-wire-port="hours-right" /><Clock3 /><div><small>Salle de bain</small><strong>16 h enregistrées</strong></div></div>
+  </Vignette>;
 }
 
 export function PlanningScene() {
-  return <div className={`${styles.scene} ${styles.planningScene}`} aria-hidden="true"><div className={styles.agenda}><div className={styles.agendaHeading}><strong>Décembre</strong><small>7 au 9</small></div>{[["Lun", "7", "Préparation", "Salle de bain"], ["Mar", "8", "Pose des réseaux", "Salle de bain"], ["Mer", "9", "Intervention cuisine", "Cuisine"]].map(([day, date, work, job], index) => <div className={styles.agendaDay} key={day}><div><small>{day}</small><b>{date}</b></div><div className={index === 1 ? styles.selectedSlot : styles.slot}><small>08:00 à 12:00</small><strong>{work}</strong><span>{job} · Marc Dubois</span></div></div>)}</div></div>;
+  return <Vignette kind="planning" label="Le planning du 7 au 9 décembre présente les interventions ; Marc est prévu pour la pose des réseaux le mardi 8 de 8 heures à midi.">
+    <SceneWires links={PLANNING_LINKS} />
+    <div className={styles.agenda} data-vignette-surface><div className={styles.agendaHeading}><CalendarDays /><strong>Décembre</strong><span>Semaine</span></div><div className={styles.weekStrip}><div><small>Lun.</small><b data-vignette-focus>7</b><i /></div><div className={styles.selectedDay}><small>Mar.</small><b data-vignette-focus>8</b><i /></div><div><small>Mer.</small><b data-vignette-focus>9</b><i /></div></div><i className={styles.bottomPort} data-wire-port="day-eight" /></div>
+    <div className={styles.nextVisit}><CalendarDays /><div className={styles.documentLines}><i /><i /><i /></div></div>
+    <div className={styles.workTicket} data-vignette-focus data-vignette-surface><i className={styles.topPort} data-wire-port="intervention" /><div><span>08:00 à 12:00</span><b>4 h</b></div><strong>Pose des réseaux</strong><footer><span>Salle de bain</span><span className={styles.workerAvatar}>MD</span></footer></div>
+  </Vignette>;
 }
 
 export function SarahScene() {
-  return <div className={`${styles.scene} ${styles.sarahScene}`} aria-hidden="true">
-    <div className={styles.sarahWindow}>
-      <div className={styles.sarahHeading}><span className={styles.sarahMark}><Mic /></span><div><strong>Sarah</strong><small>Votre assistante Atelier</small></div></div>
-      <div className={styles.draft}><div><FileText /><strong>Relance à relire</strong></div><p>Bonjour Mme Martin, avez-vous pu regarder le devis ?</p></div>
-      <div className={styles.composer}><span>Une relance pour Mme Martin.</span><ArrowUpRight /></div>
-    </div>
-  </div>;
+  return <Vignette kind="sarah" label="Une demande à Sarah prépare un brouillon de relance pour Madame Martin, qui reste à confirmer avant l’envoi.">
+    <SceneWires links={SARAH_LINKS} />
+    <div className={styles.sourceChip} data-vignette-focus data-vignette-surface><FileText /><span>DEV-2026-001</span><i className={styles.bottomPort} data-wire-port="quote-source" /></div>
+    <div className={styles.sourceChip} data-vignette-focus data-vignette-surface><span className={styles.clientMark}>SM</span><span>Sophie Martin</span><i className={styles.bottomPort} data-wire-port="client-source" /></div>
+    <div className={styles.draft} data-vignette-focus data-vignette-surface><i className={styles.totalPortLeft} data-wire-port="draft-quote" /><i className={styles.totalPortRight} data-wire-port="draft-client" /><span className={styles.confirmTag} data-vignette-focus>À confirmer</span><div><FileText /><strong>Relance</strong></div><p>Bonjour Mme Martin, avez-vous pu regarder le devis ?</p></div>
+    <div className={styles.composer} data-vignette-focus data-vignette-surface><span className={styles.sarahMark}>S</span><span>Une relance pour Mme Martin.</span><b><Send /></b></div>
+  </Vignette>;
 }
 
 export function AllocationScene() {
-  return <div className={`${styles.scene} ${styles.allocationScene}`} aria-hidden="true"><div className={styles.original}><FileText /><strong>Plomberie Rhône</strong><small>PR-2026-185</small><div className={styles.documentLines}><i /><i /><i /></div><b>1 000 € HT</b><span><Paperclip /> Pièce d’origine</span></div><div className={styles.splitConnector}><i /><span /></div><div className={styles.allocations}><div><span className={styles.jobDot} /><small>Maison Martin</small><strong>Cuisine</strong><b>600 € HT</b></div><div><span className={styles.jobDot} /><small>Maison Martin</small><strong>Salle de bain</strong><b>400 € HT</b></div><span className={styles.allocationCheck}><Check /> Total réparti : 1 000 € HT</span></div></div>;
+  return <Vignette kind="allocation" label="La facture de mille euros HT reste liée à son original ; six cents euros vont au chantier Cuisine et quatre cents au chantier Salle de bain.">
+    <SceneWires links={ALLOCATION_LINKS} />
+    <div className={styles.originalBack} />
+    <div className={styles.original}><FileText /><strong>Plomberie Rhône</strong><small>PR-2026-185</small><div className={styles.documentLines}><i /><i /><i /></div><b data-vignette-focus>1 000 €</b><small>Total HT</small><i className={styles.sourcePortTop} data-wire-port="source-top" /><i className={styles.sourcePortBottom} data-wire-port="source-bottom" /></div>
+    <div className={styles.allocations}><div data-vignette-focus><i className={styles.allocationPort} data-wire-port="cuisine" /><strong>Cuisine</strong><b>600 €</b></div><div data-vignette-focus><i className={styles.allocationPort} data-wire-port="bathroom" /><strong>Salle de bain</strong><b>400 €</b></div></div>
+    <div className={styles.allocationCheck}><Paperclip /> Original conservé</div>
+  </Vignette>;
 }
 
 export function MarginScene() {

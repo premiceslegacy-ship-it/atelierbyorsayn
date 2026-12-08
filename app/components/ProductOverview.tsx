@@ -10,12 +10,12 @@ const FEATURES = [
 ];
 
 export function ProductOverview() {
-  return <section id="produit" className={styles.product} aria-labelledby="product-title">
+  return <section id="produit" className={styles.productBand} aria-labelledby="product-title"><div className={styles.product}>
     <div className={styles.sectionIntro}><h2 id="product-title">Tout le chantier<br />sous la main.</h2></div>
     <div className={styles.bento}>{FEATURES.map(({ Scene, title, copy }, index) => <article className={`${styles.productCard}${index > 2 ? ` ${styles.wideCard}` : ""}`} key={title}>
       <Scene />
       <div className={styles.cardCopy}><h3>{title}</h3><p>{copy}</p></div>
     </article>)}</div>
     <p className={styles.exampleNote}>Exemples illustrés. Montants HT.</p>
-  </section>;
+  </div></section>;
 }

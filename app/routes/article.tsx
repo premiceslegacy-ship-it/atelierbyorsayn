@@ -2,7 +2,7 @@ import { data, Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction }
 import { ArrowRight, ChevronRight, Clock } from "lucide-react";
 import { SiteShell } from "../components/Shell";
 import { StructuredData } from "../components/StructuredData";
-import { getArticle, getRelatedArticles } from "../lib/articles";
+import { getArticle, getRelatedArticles, titleForDisplay } from "../lib/articles";
 import { buildWhatsAppUrl, SITE_URL } from "../data/site";
 import { ConversionLink } from "../components/ConversionLink";
 import styles from "../components/Editorial.module.css";
@@ -74,7 +74,7 @@ export default function ArticleRoute() {
               <li><ChevronRight aria-hidden="true" /><span aria-current="page">{article.title}</span></li>
             </ol>
           </nav>
-          <h1>{article.title}</h1>
+          <h1>{titleForDisplay(article.title)}</h1>
           <p className={styles.deck}>{article.description}</p>
           <div className={styles.meta}>
             <span>Par <a href={article.authorUrl} target="_blank" rel="noreferrer">{article.author}</a></span>

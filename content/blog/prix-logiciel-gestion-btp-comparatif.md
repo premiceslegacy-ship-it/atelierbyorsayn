@@ -25,6 +25,8 @@ Un logiciel de gestion BTP peut coûter de 0 € (Excel) à plusieurs centaines 
 
 Si votre besoin commence avant le devis, comparez aussi [ce qu'un logiciel d'étude de prix BTP doit vraiment calculer](/blog/logiciel-etude-prix-btp-artisan) : quantités, coûts, heures, variantes et marge attendue.
 
+Vous hésitez encore sur la famille d'outil elle-même ? Lisez d'abord [la différence entre un ERP BTP et un logiciel de gestion](/blog/erp-btp-ou-logiciel-gestion-artisan), avant de comparer les prix.
+
 ## Le prix affiché ne compare rien tout seul
 
 Les logiciels de gestion BTP se rangent dans deux familles de prix.

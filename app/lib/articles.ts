@@ -26,6 +26,9 @@ export type Article = ArticleFrontmatter & {
 
 const articles = generatedArticles as Article[];
 
+/** Espace insécable avant : ; ? ! pour qu'un titre ne commence jamais une ligne par la ponctuation. */
+export const titleForDisplay = (title: string) => title.replace(/ ([:;?!])/g, "\u00a0$1");
+
 export function getArticles() { return articles; }
 export function getArticle(slug: string) { return articles.find((article) => article.slug === slug); }
 export function getRelatedArticles(article: Article, limit = 2) {

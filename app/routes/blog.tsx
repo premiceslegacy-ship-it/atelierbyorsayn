@@ -2,7 +2,7 @@ import { Link, type MetaFunction } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../components/Shell";
 import { StructuredData } from "../components/StructuredData";
-import { getArticles } from "../lib/articles";
+import { getArticles, titleForDisplay } from "../lib/articles";
 import { SITE_URL } from "../data/site";
 import styles from "../components/Editorial.module.css";
 
@@ -31,7 +31,7 @@ export default function BlogRoute() {
             <Link className={`${styles.card} ${index === 0 ? styles.featured : ""}`} to={`/blog/${article.slug}`} key={article.slug}>
               <picture><source srcSet={article.heroImage.replace(".webp", ".avif")} type="image/avif" /><img src={article.heroImage} alt="" width="1200" height="750" loading={index === 0 ? "eager" : "lazy"} decoding="async" /></picture>
               <div>
-                <h2>{article.title}</h2>
+                <h2>{titleForDisplay(article.title)}</h2>
                 <p>{article.description}</p>
                 <span>{article.readingMinutes} min de lecture <ArrowRight /></span>
               </div>

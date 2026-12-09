@@ -1,6 +1,6 @@
 {
   "cadence": "2 articles tous les 2 jours",
-  "updatedAt": "2026-10-06",
+  "updatedAt": "2026-12-09",
   "articles": [
     {
       "slug": "setup-vs-abonnement-logiciel-btp-economie",
@@ -17,8 +17,8 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "abonnement-logiciel-gestion-btp-sarah-ia",
-        "prix-logiciel-gestion-btp-comparatif"
+        "erp-btp-ou-logiciel-gestion-artisan",
+        "abonnement-logiciel-gestion-btp-sarah-ia"
       ]
     },
     {
@@ -36,7 +36,7 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "ia-chatgpt-claude-gemini-artisan-btp",
+        "erp-btp-ou-logiciel-gestion-artisan",
         "setup-vs-abonnement-logiciel-btp-economie"
       ]
     },
@@ -54,6 +54,7 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
+        "secretaire-ia-artisan-sarah",
         "abonnement-logiciel-gestion-btp-sarah-ia"
       ]
     },
@@ -72,6 +73,7 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
+        "planning-chantier-conflits-equipe-btp",
         "logiciel-suivi-chantier-macon"
       ]
     },
@@ -91,8 +93,8 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "devis-facture-erreurs-artisan-btp",
-        "logiciel-etude-prix-btp-artisan"
+        "logiciel-etude-prix-btp-artisan",
+        "devis-facture-erreurs-artisan-btp"
       ]
     },
     {
@@ -137,7 +139,10 @@
         "gestion-chantier-plombier-chauffagiste"
       ],
       "commercialTarget": "/#tarifs",
-      "relatedLinks": []
+      "relatedLinks": [
+        "checklist-rentree-artisan-btp",
+        "logiciel-suivi-chantier-macon"
+      ]
     },
     {
       "slug": "relancer-client-impaye-artisan-btp",
@@ -151,12 +156,13 @@
       "parent": "repondre-vite-devis-artisan-btp",
       "incomingLinks": [
         "devis-facture-erreurs-artisan-btp",
-        "repondre-vite-devis-artisan-btp"
+        "repondre-vite-devis-artisan-btp",
+        "logiciel-contrat-entretien-artisan-btp"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "checklist-rentree-artisan-btp",
-        "repondre-vite-devis-artisan-btp"
+        "repondre-vite-devis-artisan-btp",
+        "checklist-rentree-artisan-btp"
       ]
     },
     {
@@ -175,6 +181,7 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
+        "logiciel-etude-prix-btp-artisan",
         "sous-traitance-btp-suivi-chantier-marge"
       ]
     },
@@ -188,19 +195,21 @@
         "facturation-electronique-artisans-btp-2026-2027",
         "secretaire-ia-artisan-sarah",
         "logiciel-etude-prix-btp-artisan",
-        "achats-chantier-btp-materiaux-marge"
+        "achats-chantier-btp-materiaux-marge",
+        "erp-btp-ou-logiciel-gestion-artisan"
       ],
       "parent": "/blog",
       "incomingLinks": [
         "calcul-marge-chantier-btp",
         "facturation-electronique-artisans-btp-2026-2027",
         "logiciel-etude-prix-btp-artisan",
-        "achats-chantier-btp-materiaux-marge"
+        "achats-chantier-btp-materiaux-marge",
+        "erp-btp-ou-logiciel-gestion-artisan"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "abonnement-logiciel-gestion-btp-sarah-ia",
-        "setup-vs-abonnement-logiciel-btp-economie"
+        "erp-btp-ou-logiciel-gestion-artisan",
+        "abonnement-logiciel-gestion-btp-sarah-ia"
       ]
     },
     {
@@ -220,10 +229,12 @@
         "achats-chantier-btp-materiaux-marge",
         "logiciel-suivi-chantier-macon",
         "pre-metre-plan-ia-artisan-btp",
-        "prix-logiciel-gestion-btp-comparatif"
+        "prix-logiciel-gestion-btp-comparatif",
+        "erp-btp-ou-logiciel-gestion-artisan"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
+        "pre-metre-plan-ia-artisan-btp",
         "sous-traitance-btp-suivi-chantier-marge"
       ]
     },
@@ -245,10 +256,12 @@
         "gestion-chantier-plombier-chauffagiste",
         "prix-logiciel-gestion-btp-comparatif",
         "sous-traitance-btp-suivi-chantier-marge",
-        "suivi-heures-chantier-marge-btp"
+        "suivi-heures-chantier-marge-btp",
+        "erp-btp-ou-logiciel-gestion-artisan"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
+        "sous-traitance-btp-suivi-chantier-marge",
         "suivi-heures-chantier-marge-btp"
       ]
     },
@@ -264,11 +277,13 @@
       "parent": "/blog",
       "incomingLinks": [
         "devis-facture-erreurs-artisan-btp",
-        "prix-logiciel-gestion-btp-comparatif"
+        "prix-logiciel-gestion-btp-comparatif",
+        "erp-btp-ou-logiciel-gestion-artisan"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "checklist-rentree-artisan-btp"
+        "checklist-rentree-artisan-btp",
+        "devis-facture-erreurs-artisan-btp"
       ]
     },
     {
@@ -294,11 +309,13 @@
         "prix-logiciel-gestion-btp-comparatif",
         "relancer-client-impaye-artisan-btp",
         "setup-vs-abonnement-logiciel-btp-economie",
-        "suivi-heures-chantier-marge-btp"
+        "suivi-heures-chantier-marge-btp",
+        "logiciel-contrat-entretien-artisan-btp"
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "sous-traitance-btp-suivi-chantier-marge"
+        "sous-traitance-btp-suivi-chantier-marge",
+        "suivi-heures-chantier-marge-btp"
       ]
     },
     {
@@ -322,7 +339,10 @@
         "setup-vs-abonnement-logiciel-btp-economie"
       ],
       "commercialTarget": "/#tarifs",
-      "relatedLinks": []
+      "relatedLinks": [
+        "ia-chatgpt-claude-gemini-artisan-btp",
+        "abonnement-logiciel-gestion-btp-sarah-ia"
+      ]
     },
     {
       "slug": "logiciel-suivi-chantier-macon",
@@ -360,8 +380,8 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "logiciel-suivi-chantier-macon",
-        "sous-traitance-btp-suivi-chantier-marge"
+        "sous-traitance-btp-suivi-chantier-marge",
+        "logiciel-suivi-chantier-macon"
       ]
     },
     {
@@ -378,8 +398,8 @@
       ],
       "commercialTarget": "/#tarifs",
       "relatedLinks": [
-        "gestion-chantier-plombier-chauffagiste",
-        "suivi-heures-chantier-marge-btp"
+        "suivi-heures-chantier-marge-btp",
+        "gestion-chantier-plombier-chauffagiste"
       ]
     },
     {
@@ -389,16 +409,59 @@
       "primaryQuery": "gestion chantiers plombiers chauffagistes",
       "internalLinks": [
         "planning-chantier-conflits-equipe-btp",
-        "achats-chantier-btp-materiaux-marge"
+        "achats-chantier-btp-materiaux-marge",
+        "logiciel-contrat-entretien-artisan-btp"
       ],
       "parent": "planning-chantier-conflits-equipe-btp",
       "incomingLinks": [
-        "planning-chantier-conflits-equipe-btp"
+        "planning-chantier-conflits-equipe-btp",
+        "logiciel-contrat-entretien-artisan-btp"
       ],
       "commercialTarget": "/plombier",
       "relatedLinks": [
-        "logiciel-suivi-chantier-macon",
-        "sous-traitance-btp-suivi-chantier-marge"
+        "sous-traitance-btp-suivi-chantier-marge",
+        "logiciel-suivi-chantier-macon"
+      ]
+    },
+    {
+      "slug": "logiciel-contrat-entretien-artisan-btp",
+      "pillar": "Organisation et planning",
+      "intent": "Suivre des contrats d'entretien récurrents : visites planifiées, comptes rendus, échéances de facturation et marge par contrat",
+      "primaryQuery": "logiciel contrat entretien BTP",
+      "internalLinks": [
+        "calcul-marge-chantier-btp",
+        "gestion-chantier-plombier-chauffagiste",
+        "relancer-client-impaye-artisan-btp"
+      ],
+      "parent": "gestion-chantier-plombier-chauffagiste",
+      "incomingLinks": [
+        "gestion-chantier-plombier-chauffagiste"
+      ],
+      "commercialTarget": "/plombier",
+      "relatedLinks": [
+        "gestion-chantier-plombier-chauffagiste",
+        "logiciel-suivi-chantier-macon"
+      ]
+    },
+    {
+      "slug": "erp-btp-ou-logiciel-gestion-artisan",
+      "pillar": "Choisir son logiciel",
+      "intent": "Distinguer ERP BTP, gestion commerciale et logiciel de gestion BTP pour choisir selon la taille de l'entreprise",
+      "primaryQuery": "logiciel ERP BTP",
+      "internalLinks": [
+        "achats-chantier-btp-materiaux-marge",
+        "facturation-electronique-artisans-btp-2026-2027",
+        "logiciel-etude-prix-btp-artisan",
+        "prix-logiciel-gestion-btp-comparatif"
+      ],
+      "parent": "prix-logiciel-gestion-btp-comparatif",
+      "incomingLinks": [
+        "prix-logiciel-gestion-btp-comparatif"
+      ],
+      "commercialTarget": "/#tarifs",
+      "relatedLinks": [
+        "abonnement-logiciel-gestion-btp-sarah-ia",
+        "setup-vs-abonnement-logiciel-btp-economie"
       ]
     }
   ]

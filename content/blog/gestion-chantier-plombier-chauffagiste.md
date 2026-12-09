@@ -34,7 +34,7 @@ Commencez par six informations simples :
 - Le prochain geste : devis à préparer, facture à contrôler, rendez-vous à confirmer ou relance à proposer.
 - La personne qui doit vérifier avant l'envoi ou la modification d'un document sensible.
 
-Cette liste vaut pour un dépannage, une installation ou un contrat d'entretien. Elle ne remplace pas votre diagnostic technique et ne transforme pas une information manquante en certitude.
+Cette liste vaut pour un dépannage, une installation ou un contrat d'entretien. Elle ne remplace pas votre diagnostic technique et ne transforme pas une information manquante en certitude. Pour les visites récurrentes, voyez aussi [comment suivre un contrat d'entretien, de la visite à la facture](/blog/logiciel-contrat-entretien-artisan-btp).
 
 ## Le coût invisible commence souvent dans le camion
 

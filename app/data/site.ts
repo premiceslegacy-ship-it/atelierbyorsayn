@@ -23,7 +23,23 @@ export type PricingTier = {
 export const TRIAL_DAYS = 7;
 
 /** Offre clé en main : configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire. */
-export const SETUP_PRICE = 3000;
+export const SETUP_PRICE = 2500;
+/** Ancien prix du clé en main, affiché barré à côté du prix actuel. */
+export const SETUP_PRICE_BEFORE = 3000;
+/** Budget IA mensuel retenu pour comparer le clé en main aux abonnements (usage courant d'un artisan). */
+export const SETUP_AI_MONTHLY = 5;
+
+export type MarketSubscription = { name: string; plan: string; monthly: number };
+
+/**
+ * Abonnements publics de logiciels BTP, offre la plus proche d'Atelier, 1 utilisateur, HT, sans engagement
+ * quand l'éditeur le propose. Relevé de décembre 2026 sur les pages tarifs et comparatifs publics.
+ */
+export const MARKET_SUBSCRIPTIONS: MarketSubscription[] = [
+  { name: "EBP Bâtiment", plan: "Pro", monthly: 82 },
+  { name: "Batappli", plan: "Artisan", monthly: 79 },
+  { name: "Obat", plan: "Pro", monthly: 49 },
+];
 
 export const PRICING_TIERS: PricingTier[] = [
   {

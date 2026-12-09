@@ -5,7 +5,7 @@ for (const width of [390, 1280]) {
   test(`contact clavier et retour au déclencheur à ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true });
+    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true });
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByLabel("Prénom", { exact: true })).toBeFocused();
@@ -34,12 +34,12 @@ for (const width of [390, 1280]) {
 test("la navigation Produit montre les fonctions et le CTA ouvre le contact", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Navigation principale" });
-  await nav.getByRole("link", { name: "Produit", exact: true }).click();
+  await nav.getByRole("link", { name: "Fonctionnalités", exact: true }).click();
   await expect(page).toHaveURL(/#produit$/);
   await expect(page.locator("#produit")).toBeInViewport();
 
 
-  await nav.getByRole("button", { name: "Demander une démo", exact: true }).click();
+  await nav.getByRole("button", { name: "Parler à Samuel", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
@@ -58,7 +58,7 @@ test("fermer un contact en attente ne relance ni la capture ni WhatsApp après r
   });
   try {
     await page.goto("/");
-    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true });
+    const trigger = page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true });
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Prénom", { exact: true }).fill("Qualification");
@@ -94,7 +94,7 @@ test("les champs obligatoires expliquent le blocage et les précisions restent f
   });
   await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Brouillon isolé</title>" }));
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Demander une démo", exact: true }).click();
+  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByLabel("Entreprise", { exact: true })).not.toBeVisible();
   await dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click();

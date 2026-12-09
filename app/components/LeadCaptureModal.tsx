@@ -171,7 +171,7 @@ export function LeadCaptureModal({ open, onClose, whatsappUrl, config, trackingS
       <button type="button" className="lead-modal__close" onClick={dismiss} aria-label="Fermer">
         <X aria-hidden="true" />
       </button>
-      <h2 id="lead-modal-title">Demander une démo</h2>
+      <h2 id="lead-modal-title">Parler à Samuel</h2>
       <p className={styles.intro}>Samuel vous répond sur WhatsApp.</p>
       {status === "success" || status === "error" ? (
         <div

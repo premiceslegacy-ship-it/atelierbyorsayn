@@ -18,9 +18,9 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
   const contact = onWhatsAppClick ? (
-    <button type="button" className={styles.cta} aria-label="Demander une démo" onClick={() => { setOpen(false); onWhatsAppClick(); }}>Une démo</button>
+    <button type="button" className={styles.cta} onClick={() => { setOpen(false); onWhatsAppClick(); }}>Parler à Samuel</button>
   ) : (
-    <ConversionLink className={styles.cta} aria-label="Demander une démo via WhatsApp, nouvel onglet" href={buildWhatsAppUrl(undefined, "navbar")} source="navbar" target="_blank" rel="noreferrer">WhatsApp</ConversionLink>
+    <ConversionLink className={styles.cta} aria-label="Parler à Samuel sur WhatsApp, nouvel onglet" href={buildWhatsAppUrl(undefined, "navbar")} source="navbar" target="_blank" rel="noreferrer">Parler à Samuel</ConversionLink>
   );
 
   return (
@@ -32,11 +32,12 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
           <img src="/logo-atelier-noir.svg" alt="" width="706" height="80" />
         </Link>
         <div className={styles.links}>
-          <Link to={productHref}>Produit</Link>
+          <Link to={productHref}>Fonctionnalités</Link>
           <Link to={pricingHref}>Tarifs</Link>
+          <Link to="/blog">Guides</Link>
         </div>
         <div className={styles.actions}>
-          <a className={styles.login} href={`${APP_URL}/login`}>Connexion</a>
+          <a className={styles.login} href={`${APP_URL}/login`}>Se connecter</a>
           {contact}
           <button ref={menuButton} type="button" className={styles.toggle} aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
@@ -46,9 +47,10 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
       </nav>
       {open && (
         <nav id="mobile-menu" className={styles.mobile} aria-label="Navigation mobile">
-          <Link to={productHref}>Produit</Link>
+          <Link to={productHref}>Fonctionnalités</Link>
           <Link to={pricingHref}>Tarifs</Link>
-          <a href={`${APP_URL}/login`}>Connexion</a>
+          <Link to="/blog">Guides</Link>
+          <a href={`${APP_URL}/login`}>Se connecter</a>
         </nav>
       )}
     </header>

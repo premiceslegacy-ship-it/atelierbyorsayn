@@ -1,17 +1,18 @@
 import { useState } from "react";
-import { data, Link, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from "react-router";
-import { ArrowRight, Plus, ChevronRight } from "lucide-react";
+import { data, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from "react-router";
 import { getMetierBySlug } from "@legacy/data/metiers";
 import { SiteShell } from "../components/Shell";
 import { StructuredData } from "../components/StructuredData";
-import { buildTradeWhatsAppUrl, SITE_URL, TRADE_SIMULATOR_PROFILES } from "../data/site";
+import { buildTradeWhatsAppUrl, SITE_URL } from "../data/site";
 import { Pricing } from "../components/Pricing";
 import { LeadCaptureModal } from "../components/LeadCaptureModal";
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { getMetierLeadConfig, getSetupLeadConfig } from "../data/leadForms";
-import { ChantierScene, MarginScene } from "../components/AppVignettes";
-import { ProductOverview } from "../components/ProductOverview";
-import styles from "../components/Marketing.module.css";
+import { Closing, Faq, Features, Hero, Steps } from "../components/HomePage";
+import { htQuote } from "../components/home/demo";
+import { METIER_COMMON_FAQ } from "../data/home";
+import { useLiquidGlass } from "../lib/useLiquidGlass";
+import h from "../components/home/Home.module.css";
 
 export function loader({ params, request }: LoaderFunctionArgs) {
   const slug = params.slug ?? new URL(request.url).pathname.split("/").filter(Boolean)[0] ?? "";
@@ -45,16 +46,9 @@ export default function MetierRoute() {
   const isSetupLead = leadModalSource?.endsWith("-done-for-you") ?? false;
   const leadConfig = isSetupLead ? setupLeadConfig : generalLeadConfig;
   const whatsappUrl = buildTradeWhatsAppUrl(metier.whatsapp, undefined, metier.whatsappHook, leadModalSource ?? "metier");
-  // Ces CTA pointent vers une section de la page courante : une ancre locale
-  // évite une navigation de document qui peut réinitialiser le scroll avant
-  // que le hash du simulateur soit traité.
-  const pricingHref = "#tarifs";
-
-  const whatsAppCta = (source: string, className: string, children: React.ReactNode) => (
-    <button type="button" className={className} onClick={() => setLeadModalSource(source)}>
-      {children}
-    </button>
-  );
+  const quote = htQuote(metier.quote);
+  const faq = [...metier.faq, ...METIER_COMMON_FAQ];
+  useLiquidGlass();
   const schema = [
     {
       "@context": "https://schema.org",
@@ -76,44 +70,26 @@ export default function MetierRoute() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: metier.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
+      mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })),
     },
   ];
   return (
     <OpenLeadModalContext.Provider value={setLeadModalSource}>
       <SiteShell onWhatsAppClick={() => setLeadModalSource("navbar")}>
         <StructuredData data={schema} />
-        <main className={styles.page}>
-          <nav className={styles.breadcrumbs} aria-label="Fil d’Ariane">
-            <Link to="/">Accueil</Link><ChevronRight aria-hidden="true" /><span aria-current="page">{metier.metier}</span>
-          </nav>
-          <section className={styles.tradeHero} aria-labelledby="trade-title">
-            <div className={styles.heroCopy}>
-              <h1 id="trade-title">{metier.hero.headline}</h1>
-              <p>{metier.hero.subheadline}</p>
-              {whatsAppCta(`hero-${metier.slug}`, styles.primary, <>Demander une démo <ArrowRight aria-hidden="true" /></>)}
-              <a className={styles.heroSecondary} href={pricingHref}>Voir les tarifs <ArrowRight aria-hidden="true" /></a>
-            </div>
-            <div><ChantierScene /><p className={styles.exampleNote}>Exemple : salle de bain.</p></div>
-          </section>
-          <ProductOverview />
-          <section className={styles.costs} aria-labelledby="trade-margin-title">
-            <div className={styles.costsInner}>
-              <h2 id="trade-margin-title">Vérifiez ce que<br />le chantier vous laisse.</h2>
-              <MarginScene />
-              <p className={styles.exampleNote}>Exemple illustré : salle de bain Maison Martin. Montants HT.</p>
-            </div>
-          </section>
-          <Pricing sourceSuffix={metier.slug} note={metier.pricingNote} simulatorProfile={TRADE_SIMULATOR_PROFILES[metier.slug]} />
-          <section className={styles.faq} aria-labelledby="trade-faq-title">
-            <h2 id="trade-faq-title">Avant de démarrer.</h2>
-            <div>{metier.faq.map((item) => <details key={item.question}><summary>{item.question}<Plus aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div>
-          </section>
-          <section className={styles.closing}>
-            <h2>Voyons Atelier<br />avec vos chantiers.</h2>
-            <p>Une présentation avec Samuel, adaptée à votre entreprise.</p>
-            {whatsAppCta(`metier-closing-${metier.slug}`, styles.primary, <>Demander une démo <ArrowRight aria-hidden="true" /></>)}
-          </section>
+        <main className={h.page}>
+          <Hero
+            photo={false}
+            titleId="trade-title"
+            title={<>{metier.hero.headline} <em>{metier.hero.accent}</em></>}
+            text={metier.hero.subheadline}
+            quote={quote}
+          />
+          <Features copy={metier.vignettes} quote={quote} />
+          <Steps />
+          <div className={h.pricingBand}><Pricing sourceSuffix={metier.slug} /></div>
+          <Faq items={faq} title="Avant de démarrer." source={`metier-${metier.slug}`} />
+          <Closing quote={quote} />
         </main>
         <LeadCaptureModal
           open={leadModalSource !== null}

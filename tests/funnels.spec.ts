@@ -49,7 +49,7 @@ for (const metier of metiers) {
     await page.goto(`/${metier.slug}`);
 
     await page.locator("#tarifs").scrollIntoViewIfNeeded();
-    await page.locator("#tarifs").getByRole("button", { name: "Demander une démo", exact: true }).click();
+    await page.locator("#tarifs").getByRole("button", { name: "Choisir le clé en main", exact: true }).click();
     const setupDialog = page.getByRole("dialog");
     await expect(setupDialog).toBeVisible();
     await setupDialog.getByLabel("Prénom").fill("Test");
@@ -64,7 +64,7 @@ for (const metier of metiers) {
     await setupDialog.getByRole("button", { name: "Fermer" }).click();
     await expect(setupDialog).not.toBeVisible();
 
-    await page.getByRole("region", { name: "Comparateur indicatif de coûts" }).getByRole("button", { name: "Parler de mon cas", exact: true }).click();
+    await page.getByRole("main").getByRole("button", { name: "Récupérer mes soirées", exact: true }).last().click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByLabel("Prénom").fill("Test");

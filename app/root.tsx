@@ -26,7 +26,7 @@ export const links: LinksFunction = () => [
 ];
 
 export const meta: MetaFunction = ({ error }) => error ? [
-  { title: "Page indisponible · Atelier" },
+  { title: "Page indisponible - Atelier" },
   { name: "robots", content: "noindex" },
 ] : [];
 

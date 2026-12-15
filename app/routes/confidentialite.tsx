@@ -5,7 +5,7 @@ import { SITE_URL } from "../data/site";
 import styles from "../components/Editorial.module.css";
 
 export const meta: MetaFunction = () => [
-  { title: "Politique de confidentialité · Atelier" },
+  { title: "Politique de confidentialité | Atelier" },
   { name: "robots", content: "index, follow" },
   { tagName: "link", rel: "canonical", href: `${SITE_URL}/confidentialite` },
 ];

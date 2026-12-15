@@ -5,7 +5,7 @@ import { SITE_URL } from "../data/site";
 import styles from "../components/Editorial.module.css";
 
 export const meta: MetaFunction = () => [
-  { title: "Mentions légales · Atelier" },
+  { title: "Mentions légales | Atelier" },
   { name: "robots", content: "index, follow" },
   { tagName: "link", rel: "canonical", href: `${SITE_URL}/mentions-legales` },
 ];

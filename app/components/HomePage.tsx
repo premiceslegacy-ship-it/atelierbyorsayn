@@ -45,14 +45,14 @@ function SentNotification({ className, dark, quote = MARTIN_QUOTE }: { className
   return <AppNotification dark={dark} className={className} title="Devis DEV-2026-001 envoyé" text={`${quote.client} - ${euro(quote.total)} ${suffix}`} time="à l’instant" />;
 }
 
-const HOME_TITLE = <>Le devis est prêt <em>avant le dîner.</em></>;
-const HOME_TEXT = "Dictez-le sur le chantier, Sarah le chiffre avec vos prix. Vous relisez, vous envoyez, puis suivez heures et marge jusqu’au règlement.";
+const HOME_TITLE = <>Envoyez vos devis <br />depuis le chantier.</>;
+const HOME_TEXT = "Dictez les travaux, Sarah chiffre avec vos prix. Rien à retaper le soir.";
 
 /** Le hero de l'accueil (photo de chantier) et celui des pages métier (fond uni, devis du métier). */
 export function Hero({ title = HOME_TITLE, text = HOME_TEXT, quote = MARTIN_QUOTE, photo = true, titleId = "home-title" }: { title?: ReactNode; text?: string; quote?: DemoQuote; photo?: boolean; titleId?: string }) {
   const label = `L’écran du devis DEV-2026-001 dans Atelier : ${quote.lines.length} lignes de travaux, ${quote.totalLabel.toLowerCase()} ${euro(quote.total)}, et la notification d’envoi à ${quote.client}.`;
   return (
-    <section className={`${h.hero} ${photo ? "" : h.heroPlain}`} aria-labelledby={titleId}>
+    <section className={`${h.hero} ${photo ? h.onSite : h.heroPlain}`} aria-labelledby={titleId}>
       {photo && (
         <div className={h.heroFrame}>
           <picture>
@@ -64,7 +64,10 @@ export function Hero({ title = HOME_TITLE, text = HOME_TEXT, quote = MARTIN_QUOT
       <div className={h.heroCopy}>
         <h1 id={titleId}>{title}</h1>
         <p>{text}</p>
-        <div className={h.actions}><DemoButton source="hero" /><TrialLink source="hero-trial" /></div>
+        <div className={h.actions}>
+          <DemoButton source="hero" label={photo ? "Demander une démo" : undefined} />
+          <TrialLink source="hero-trial" />
+        </div>
       </div>
       <div className={h.heroApp} role="img" aria-label={label}>
         <div className={h.heroWindow}><Screen w={1280} h={760}><AppWindow active="Documents"><QuoteContent quote={quote} /></AppWindow></Screen></div>

@@ -49,20 +49,12 @@ for (const metier of metiers) {
     await page.goto(`/${metier.slug}`);
 
     await page.locator("#tarifs").scrollIntoViewIfNeeded();
-    await page.locator("#tarifs").getByRole("button", { name: "Choisir le clé en main", exact: true }).click();
-    const setupDialog = page.getByRole("dialog");
-    await expect(setupDialog).toBeVisible();
-    await setupDialog.getByLabel("Prénom").fill("Test");
-    await setupDialog.getByLabel("Téléphone").fill("06 12 34 56 78");
-    const setupPopupPromise = page.waitForEvent("popup");
-    await setupDialog.getByRole("button", { name: /Continuer sur WhatsApp/ }).click();
-    const setupPopup = await setupPopupPromise;
-    await setupPopup.waitForURL(/wa\.me\/33651664068/);
-    const setupMessage = new URL(setupPopup.url()).searchParams.get("text") ?? "";
-    expect(setupMessage.toLocaleLowerCase("fr")).toContain(metier.whatsapp.toLocaleLowerCase("fr"));
-    await setupPopup.close();
-    await setupDialog.getByRole("button", { name: "Fermer" }).click();
-    await expect(setupDialog).not.toBeVisible();
+    const setup = page.locator('#tarifs a[href*="/cle-en-main/commande"]');
+    const checkout = "https://app.atelier-btp.fr/cle-en-main/commande";
+    await context.route(checkout, route => route.fulfill({ contentType: "text/html", body: "<title>Commande isolée</title>" }));
+    await setup.click();
+    await expect(page).toHaveURL(checkout);
+    await page.goBack();
 
     await page.getByRole("main").getByRole("button", { name: "Récupérer mes soirées", exact: true }).last().click();
     const dialog = page.getByRole("dialog");

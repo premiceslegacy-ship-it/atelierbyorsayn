@@ -27,7 +27,7 @@ const APP_ICON = "/icon_meta-48.png";
 /** Dictée à Sarah, reliée par le catalogue au brouillon du devis. */
 export function DictationScene({ quote = MARTIN_QUOTE }: { quote?: DemoQuote }) {
   return (
-    <div className={`${s.panel} ${s.dots} ${s.tWarm}`} aria-hidden="true">
+    <div className={`${s.panel} ${s.tWarm}`} aria-hidden="true">
       <svg className={`${s.wires} ${s.dictWires}`} viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className={s.wire} d="M23 66 C 23 80, 40 78, 53 74" />
       </svg>
@@ -64,7 +64,7 @@ export function PocketScene() {
 /** Deux personnes reliées au créneau qui les attend. */
 export function TeamScene() {
   return (
-    <div className={`${s.panel} ${s.dots} ${s.tCream}`} aria-hidden="true">
+    <div className={`${s.panel} ${s.tCream}`} aria-hidden="true">
       <svg className={s.wires} viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className={s.wire} d="M24 27 C 24 46, 50 40, 50 58" />
         <path className={s.wire} d="M76 27 C 76 46, 50 40, 50 58" />
@@ -119,7 +119,7 @@ const CATALOG = [
 /** Étape 1 : vos fichiers de prix deviennent le catalogue. */
 export function ImportScene() {
   return (
-    <div className={`${s.panel} ${s.dots} ${s.tCool}`} aria-hidden="true">
+    <div className={`${s.panel} ${s.tCool}`} aria-hidden="true">
       <svg className={s.wires} viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className={s.wire} d="M27 30 C 27 42, 50 40, 50 52" />
         <path className={s.wire} d="M73 30 C 73 42, 50 40, 50 52" />

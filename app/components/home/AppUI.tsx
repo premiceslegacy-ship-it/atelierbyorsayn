@@ -195,11 +195,11 @@ export function QuoteLines({ compact = false, quote = MARTIN_QUOTE }: { compact?
 }
 
 const WEEK = [
-  { day: "LUN", date: 7, title: "Préparation et relevé", site: "Salle de bain - Maison Martin", dot: "green" },
-  { day: "MAR", date: 8, title: "Pose des réseaux", site: "Salle de bain - Maison Martin", dot: "green", active: true },
-  { day: "MER", date: 9, title: "Raccordements cuisine", site: "Cuisine - Famille Leroy", dot: "amber" },
+  { day: "LUN", date: 7, title: "Préparation et relevé", site: "Salle de bain - Maison Martin" },
+  { day: "MAR", date: 8, title: "Pose des réseaux", site: "Salle de bain - Maison Martin", active: true },
+  { day: "MER", date: 9, title: "Raccordements cuisine", site: "Cuisine - Famille Leroy" },
   { day: "JEU", date: 10 },
-  { day: "VEN", date: 11, title: "Faïence murale", site: "Salle de bain - Maison Martin", dot: "green" },
+  { day: "VEN", date: 11, title: "Faïence murale", site: "Salle de bain - Maison Martin" },
 ] as const;
 
 /** Rangée de la semaine du planning, vue Semaine. */
@@ -209,7 +209,7 @@ export function PlanningWeek() {
       {WEEK.map((day) => (
         <div key={day.day} className={`${s.day} ${"active" in day && day.active ? s.dayActive : ""}`}>
           <small>{day.day}</small><b>{day.date}</b>
-          {"title" in day ? <span className={s.event}><small>08:00</small><strong>{day.title}</strong><small><i className={day.dot === "amber" ? s.dotAmber : s.dotGreen} />{day.site}</small></span> : <small className={s.free}>Libre</small>}
+          {"title" in day ? <span className={s.event}><small>08:00</small><strong>{day.title}</strong><small>{day.site}</small></span> : <small className={s.free}>Libre</small>}
         </div>
       ))}
     </div>

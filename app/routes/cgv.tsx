@@ -5,7 +5,7 @@ import { SITE_URL } from "../data/site";
 import styles from "../components/Editorial.module.css";
 
 export const meta: MetaFunction = () => [
-  { title: "Conditions générales de vente · Atelier" },
+  { title: "Conditions générales de vente | Atelier" },
   { name: "robots", content: "index, follow" },
   { tagName: "link", rel: "canonical", href: `${SITE_URL}/cgv` },
 ];

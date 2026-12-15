@@ -158,7 +158,6 @@ export const TRADE_SIMULATOR_PROFILES: Record<string, TradeSimulatorProfile> = {
 const SECTION_CONTEXT: Record<string, string> = {
   navbar: "je regardais votre site",
   "mobile-sticky": "je regardais votre site",
-  hero: "je viens de voir votre page d'accueil",
   benefits: "je viens de voir ce qu'Atelier change au quotidien",
   "proof-band": "je viens de voir les résultats d'autres artisans sur votre site",
   cases: "je viens de voir les témoignages d'artisans qui utilisent Atelier",
@@ -181,7 +180,9 @@ export function buildWhatsAppUrl(tier?: PricingTier, source = "site", articleTit
   const details = tier
     ? `\n\nOffre envisagée : ${tier.name}, ${tier.price} € HT/mois d'abonnement`
     : "";
-  const message = `Bonjour Samuel, ${sectionHook(source, undefined, articleTitle)}, je suis intéressé par Atelier pour mon entreprise.${details}\n\nOn peut en parler ?`;
+  const message = source === "hero"
+    ? "Bonjour Samuel, je voudrais voir comment faire un devis avec mes prix dans Atelier. Quand seriez-vous disponible pour une démo ?"
+    : `Bonjour Samuel, ${sectionHook(source, undefined, articleTitle)}, je suis intéressé par Atelier pour mon entreprise.${details}\n\nOn peut en parler ?`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 

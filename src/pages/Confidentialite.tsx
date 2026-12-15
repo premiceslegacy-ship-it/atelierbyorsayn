@@ -33,7 +33,7 @@ export default function Confidentialite() {
             <div className="space-y-4">
               <div>
                 <p className="font-medium text-white mb-1">Formulaire de contact / demande de démo :</p>
-                <ul className="list-disc list-inside space-y-1 text-neutral-400">
+                <ul className="list-none space-y-1 text-neutral-400">
                   <li>Nom, prénom, email, téléphone, nom de l'entreprise</li>
                   <li>Finalité : répondre à votre demande, vous contacter pour une démo</li>
                   <li>Base légale : exécution de mesures précontractuelles (art. 6(1)(b) RGPD)</li>
@@ -42,7 +42,7 @@ export default function Confidentialite() {
               </div>
               <div>
                 <p className="font-medium text-white mb-1">Données de navigation (logs serveur) :</p>
-                <ul className="list-disc list-inside space-y-1 text-neutral-400">
+                <ul className="list-none space-y-1 text-neutral-400">
                   <li>Adresse IP, type de navigateur, pages consultées, horodatage</li>
                   <li>Finalité : sécurité, détection d'abus</li>
                   <li>Base légale : intérêt légitime (art. 6(1)(f) RGPD)</li>
@@ -72,7 +72,7 @@ export default function Confidentialite() {
               4. Destinataires des données
             </h2>
             <p className="mb-3">Vos données peuvent être transmises aux prestataires techniques suivants dans le cadre de la fourniture du service :</p>
-            <ul className="list-disc list-inside space-y-2 text-neutral-400">
+            <ul className="list-none space-y-2 text-neutral-400">
               <li><strong className="text-white">Cloudflare, Inc.</strong> (USA) - exécution applicative. Certifié Data Privacy Framework UE-USA.</li>
               <li><strong className="text-white">Supabase, Inc.</strong> (USA, données stockées UE Frankfurt) - base de données. Certifié Data Privacy Framework UE-USA.</li>
               <li><strong className="text-white">Resend, Inc.</strong> (USA) - emails transactionnels. DPA RGPD, clauses contractuelles types.</li>

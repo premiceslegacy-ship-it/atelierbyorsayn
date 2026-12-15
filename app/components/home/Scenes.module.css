@@ -9,7 +9,6 @@
   --vert: #34c759;
   --fil: #c9c9cf;
   --toile: #f4f4f6;
-  --texture: #cfcfd5;
   position: absolute;
   inset: 10px 10px 0;
   overflow: hidden;
@@ -26,15 +25,14 @@
 .panel svg { display: block; }
 
 /* Textures du panneau : des traits, jamais de halo */
-.dots { background-image: radial-gradient(circle, var(--texture) 1px, transparent 1.3px); background-size: 18px 18px; background-position: 9px 9px; }
 .grid { --texture: #dfe3ee; background-image: linear-gradient(var(--texture) 1px, transparent 1px), linear-gradient(90deg, var(--texture) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; }
 .diag { background-image: repeating-linear-gradient(135deg, rgba(20, 18, 14, .045) 0 1px, transparent 1px 11px); }
 .rings { background-image: repeating-radial-gradient(circle at 50% 46%, transparent 0 58px, var(--texture) 58px 59px); }
 
 /* Teintes de panneau : la toile change, les traits suivent */
-.tWarm { --toile: #fff1de; --texture: #f2cf9c; --fil: #e0b57c; }
-.tCool { --toile: #eceff6; --texture: #cdd3e2; --fil: #aab3c8; }
-.tCream { --toile: #f6f1e6; --texture: #ddd3bd; --fil: #c8bb9d; }
+.tWarm { --toile: #fff1de; --fil: #e0b57c; }
+.tCool { --toile: #eceff6; --fil: #aab3c8; }
+.tCream { --toile: #f6f1e6; --fil: #c8bb9d; }
 
 /* Fils qui relient les fragments */
 .wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -42,16 +40,15 @@
 
 /* Fragments, au style des cartes de l'app */
 .card { position: absolute; border: 1px solid transparent; border-radius: 18px; background: linear-gradient(180deg, #ffffff, #f6f6f8) padding-box, linear-gradient(165deg, #ffffff 0%, rgba(20, 18, 14, .07) 48%, rgba(20, 18, 14, .22) 100%) border-box; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(20, 18, 14, .05), 0 20px 34px -18px rgba(20, 18, 14, .34); }
-.pill { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(180deg, #ffffff, #f5f5f7) padding-box, linear-gradient(165deg, #ffffff, rgba(20, 18, 14, .2)) border-box; box-shadow: inset 0 1px 0 #fff, 0 10px 18px -10px rgba(20, 18, 14, .4); color: var(--encre); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pill { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px; background: var(--carte); box-shadow: 0 8px 18px -10px rgb(20 18 14 / 30%); color: var(--encre); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .pill svg { width: 15px; height: 15px; color: #b05d00; }
-.chip { padding: 3px 9px; border-radius: 7px; background: #e6e6e7; color: #3a3a3c; font-size: 12px; font-style: normal; font-weight: 600; }
+.chip { color: #3a3a3c; font-size: 12px; font-style: normal; font-weight: 600; }
 .ok { display: grid; place-items: center; flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--vert); color: #fff; }
 .ok svg { width: 13px; height: 13px; stroke-width: 3; }
 .iconSoft { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; background: #fff1dc; color: #b05d00; }
 .iconSoft svg { width: 18px; height: 18px; }
 .avatar, .avatarDark { display: grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #e6e6e7; color: #3a3a3c; font-size: 11px; font-style: normal; font-weight: 600; }
 .avatarDark { background: #1a1a1a; color: #fff; }
-.dotGreen { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--vert); }
 .panel small { color: var(--encre-2); }
 
 /* Dictée vers devis */

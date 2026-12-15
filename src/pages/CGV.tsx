@@ -20,7 +20,7 @@ export default function CGV() {
 
           <Section title="Article 1 - Champ d'application">
             <p>Les présentes CGV régissent :</p>
-            <ul className="list-disc list-inside mt-2 space-y-1 text-neutral-400">
+            <ul className="list-none mt-2 space-y-1 text-neutral-400">
               <li>La mise en place d’Atelier clé en main, sans abonnement Atelier.</li>
               <li>Les abonnements mensuels Pro et Expert à la plateforme partagée Atelier.</li>
               <li>Les prestations annexes : migration de données, formation, accompagnement.</li>
@@ -61,7 +61,7 @@ export default function CGV() {
               </p>
             </SubSection>
             <SubSection title="3.4 Prestations annexes">
-              <ul className="list-disc list-inside space-y-1 text-neutral-400">
+              <ul className="list-none space-y-1 text-neutral-400">
                 <li>Migration de données hors reprise incluse : sur devis, 150 € HT/heure.</li>
                 <li>Formation et accompagnement supplémentaires : 150 € HT/heure ou forfait 3 heures à 350 € HT.</li>
               </ul>
@@ -110,7 +110,7 @@ export default function CGV() {
             </SubSection>
             <SubSection title="5.3 Pénalités de retard">
               <p className="mb-2">Conformément à l'article L.441-10 du Code de commerce, tout retard de paiement entraîne de plein droit, sans mise en demeure préalable :</p>
-              <ul className="list-disc list-inside space-y-1 text-neutral-400">
+              <ul className="list-none space-y-1 text-neutral-400">
                 <li>Des pénalités de retard au taux de <strong className="text-white">3 fois le taux d'intérêt légal</strong> en vigueur, calculées sur le montant TTC de la facture, à compter de la date d'échéance.</li>
                 <li>Une indemnité forfaitaire pour frais de recouvrement de <strong className="text-white">40 €</strong> par facture impayée (article D.441-5 du Code de commerce).</li>
               </ul>
@@ -131,7 +131,7 @@ export default function CGV() {
               <p>En cas de manquement grave de l'une des parties à ses obligations contractuelles (notamment non-paiement répété, usage contraire aux conditions d'utilisation, atteinte à la sécurité du service), l'autre partie peut résilier le contrat de plein droit après mise en demeure restée sans effet pendant <strong className="text-white">15 jours</strong>.</p>
             </SubSection>
             <SubSection title="6.4 Effets de la résiliation">
-              <ul className="list-disc list-inside space-y-1 text-neutral-400">
+              <ul className="list-none space-y-1 text-neutral-400">
                 <li>Pour les abonnements, la facturation s’arrête à la fin de la période de préavis. Le prix de l’offre clé en main n’est pas remboursé en cas de résiliation.</li>
                 <li>Orsayn met à disposition un export complet des données du client dans les 30 jours suivant la résiliation effective, conformément à l'Annexe RGPD / DPA.</li>
                 <li>Les données de l’organisation sont ensuite supprimées ou anonymisées, sous réserve des durées légales de conservation.</li>
@@ -234,7 +234,7 @@ export default function CGV() {
           </Section>
 
           <p className="text-[10px] text-text-secondary/40 border-t border-white/5 pt-6">
-            CGV Orsayn - Version 1.1 - 9 août 2026 · Samuel Mbeboura EI - SIRET 98920815200011
+            Samuel Mbeboura EI, SIRET 98920815200011
           </p>
 
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_AI_MONTHLY, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
@@ -18,10 +18,9 @@ type PricingProps = {
 
 const EUR = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 const SETUP_INCLUDES = [
-  "On reprend votre catalogue et vos anciens devis",
-  "On règle Atelier sur votre métier, avec vous",
-  "Prise en main en direct, pas une vidéo",
-  "14 jours de support prioritaire",
+  "Reprise de vos clients, devis et tarifs",
+  "Vous vérifiez chaque fiche avant l’ajout",
+  "30 jours d’aide, dont 14 en priorité",
 ];
 const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
   pro: { who: "Pour l’artisan qui fait ses devis lui-même.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "1 h de conversation à la voix avec Sarah"] },
@@ -42,17 +41,17 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
         <article className={styles.setup} aria-labelledby="setup-title">
           <div>
             <p className={styles.kicker} id="setup-title">Atelier clé en main</p>
-            <h3>Zéro abonnement.<br />Un seul paiement.</h3>
+            <h3>Gardez vos prix et votre façon de travailler.</h3>
             <p className={styles.price}>
               <del><span className="sr-only">Ancien prix : </span>{EUR.format(SETUP_PRICE_BEFORE)} €</del>
               <span><strong>{EUR.format(SETUP_PRICE)} €</strong> HT, une fois</span>
             </p>
-            <p className={styles.gain}>Jusqu’à <strong>{EUR.format(fiveYearGap)} €</strong> gardés sur 5 ans, face à un logiciel BTP payé au mois.</p>
+            <p className={styles.gain}>Jusqu’à <strong>{EUR.format(fiveYearGap)} €</strong> d’économie en 5 ans face à EBP Bâtiment Pro.</p>
           </div>
-          <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
+          <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className={styles.setupFoot}>
-            <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={`${source}-done-for-you`} tier="setup" preserveUtm>Choisir le clé en main <ArrowRight aria-hidden="true" /></ConversionLink>
-            <p>Ensuite, vous ne payez que l’IA utilisée : autour de {SETUP_AI_MONTHLY} € par mois.</p>
+            <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={`${source}-done-for-you`} tier="setup" preserveUtm>Choisir cette offre <ArrowRight aria-hidden="true" /></ConversionLink>
+            <p>IA à part, selon votre usage. Estimation : {SETUP_AI_MONTHLY} € par mois.</p>
           </div>
         </article>
 
@@ -67,7 +66,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
                 </div>
                 <p className={styles.who}>{copy.who}</p>
                 <ul>{copy.lines.map((line) => <li key={line}>{line}</li>)}</ul>
-                <ConversionLink className={tier.trial ? styles.secondary : styles.link} href={buildPricingSignupUrl(tier.id)} source={`${source}-signup`} tier={tier.id} preserveUtm>
+                <ConversionLink className={styles.secondary} href={buildPricingSignupUrl(tier.id)} source={`${source}-signup`} tier={tier.id} preserveUtm>
                   {tier.trial ? `Essayer ${TRIAL_DAYS} jours, sans carte` : "Choisir Expert"}<ArrowRight aria-hidden="true" />
                 </ConversionLink>
               </article>

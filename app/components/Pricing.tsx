@@ -1,10 +1,9 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import {
-  MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_AI_MONTHLY, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
+  APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_AI_MONTHLY, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
 } from "../data/site";
-import { OpenLeadModalContext } from "../lib/leadModal";
 import { ConversionLink } from "./ConversionLink";
 import styles from "./Pricing.module.css";
 
@@ -30,7 +29,6 @@ const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
 };
 
 export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
-  const openLeadModal = useContext(OpenLeadModalContext);
   const source = sourceSuffix ? `pricing-${sourceSuffix}` : "pricing";
   const fiveYearGap = Math.max(...MARKET_SUBSCRIPTIONS.map((item) => item.monthly)) * 60 - (SETUP_PRICE + SETUP_AI_MONTHLY * 60);
   return (
@@ -53,7 +51,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
           </div>
           <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
           <div className={styles.setupFoot}>
-            <button type="button" className={styles.primary} onClick={() => openLeadModal(`${source}-done-for-you`)}>Choisir le clé en main <ArrowRight aria-hidden="true" /></button>
+            <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={`${source}-done-for-you`} tier="setup" preserveUtm>Choisir le clé en main <ArrowRight aria-hidden="true" /></ConversionLink>
             <p>Ensuite, vous ne payez que l’IA utilisée : autour de {SETUP_AI_MONTHLY} € par mois.</p>
           </div>
         </article>

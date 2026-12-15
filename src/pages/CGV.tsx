@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SETUP_PRICE } from "@/data/site";
 
 export default function CGV() {
   return (
@@ -10,7 +11,7 @@ export default function CGV() {
         <h1 className="font-display text-3xl md:text-4xl font-extrabold text-white mb-2 tracking-tight">
           Conditions Générales de Vente
         </h1>
-        <p className="text-xs text-text-secondary mb-1">Version 1.1 - 9 août 2026</p>
+        <p className="text-xs text-text-secondary mb-1">Version 1.2 - 15 décembre 2026</p>
         <p className="text-xs text-text-secondary/60 mb-10">
           Ces CGV s'appliquent à toutes les prestations réalisées par Orsayn (Samuel Mbeboura, entrepreneur individuel, SIRET 98920815200011) au bénéfice de ses clients professionnels. Elles prévalent sur tout document d'achat du client, sauf accord écrit contraire.
         </p>
@@ -20,7 +21,7 @@ export default function CGV() {
           <Section title="Article 1 - Champ d'application">
             <p>Les présentes CGV régissent :</p>
             <ul className="list-disc list-inside mt-2 space-y-1 text-neutral-400">
-              <li>Les prestations de déploiement one-shot du logiciel Atelier (setup).</li>
+              <li>La mise en place d’Atelier clé en main, sans abonnement Atelier.</li>
               <li>Les abonnements mensuels Pro et Expert à la plateforme partagée Atelier.</li>
               <li>Les prestations annexes : migration de données, formation, accompagnement.</li>
             </ul>
@@ -43,11 +44,11 @@ export default function CGV() {
           </Section>
 
           <Section title="Article 3 - Description des prestations">
-            <SubSection title="3.1 Offre clé en main - environnement dédié">
+            <SubSection title="3.1 Atelier clé en main">
               <p>
-                Prestation de déploiement de l'application Atelier incluant : création et configuration de l'instance Supabase (base de données, authentification, stockage), déploiement sur Cloudflare Workers, configuration du domaine et des emails transactionnels, exécution des migrations SQL, initialisation du profil entreprise et du catalogue, onboarding du compte propriétaire, tests de mise en service, et 14 jours de support prioritaire au démarrage.
+                Le Client dispose d’un espace entreprise isolé sur la plateforme partagée Atelier, sans infrastructure dédiée. Le prix comprend la configuration métier, la reprise des clients, devis et du catalogue à la demande du Client, la prise en main guidée et 30 jours d’accompagnement dès l’activation, dont les 14 premiers avec support prioritaire.
               </p>
-              <p className="mt-2">Le setup est une prestation de service unique, non un transfert de propriété du code source.</p>
+              <p className="mt-2">Le Client peut importer ses fichiers ou commencer sans. Il vérifie et corrige les données avant de valider leur reprise. Il règle sa consommation d’IA séparément auprès d’OpenRouter avec son propre compte. L’offre ne transfère pas la propriété du code source.</p>
             </SubSection>
             <SubSection title="3.2 Abonnements Pro et Expert - plateforme partagée">
               <p>
@@ -61,8 +62,8 @@ export default function CGV() {
             </SubSection>
             <SubSection title="3.4 Prestations annexes">
               <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                <li>Migration depuis un ancien logiciel : sur devis, 150 € HT/heure.</li>
-                <li>Formation et accompagnement : 150 € HT/heure ou forfait 3 heures à 350 € HT.</li>
+                <li>Migration de données hors reprise incluse : sur devis, 150 € HT/heure.</li>
+                <li>Formation et accompagnement supplémentaires : 150 € HT/heure ou forfait 3 heures à 350 € HT.</li>
               </ul>
             </SubSection>
           </Section>
@@ -81,11 +82,11 @@ export default function CGV() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   {[
-                    ["On s'occupe de tout - environnement dédié", "3 000 € HT"],
+                    ["Atelier clé en main", `${SETUP_PRICE.toLocaleString("fr-FR")} € en une fois`],
                     ["Atelier Pro", "69 € HT/mois par organisation"],
                     ["Atelier Expert", "169 € HT/mois par organisation"],
-                    ["Migration données", "150 € HT/heure"],
-                    ["Formation / accompagnement", "150 € HT/heure - forfait 3h : 350 € HT"],
+                    ["Migration hors reprise incluse", "150 € HT/heure"],
+                    ["Formation et accompagnement supplémentaires", "150 € HT/heure - forfait 3h : 350 € HT"],
                   ].map(([label, price]) => (
                     <tr key={label}>
                       <td className="py-2.5 pr-4 text-neutral-300">{label}</td>
@@ -101,8 +102,8 @@ export default function CGV() {
           </Section>
 
           <Section title="Article 5 - Conditions de paiement">
-            <SubSection title="5.1 Setup one-shot">
-              <p>Paiement intégral à la commande, avant le début du déploiement, par virement bancaire ou tout autre moyen convenu par écrit.</p>
+            <SubSection title="5.1 Atelier clé en main">
+              <p>Le prix se règle intégralement à la commande via Stripe. L’accès s’ouvre après confirmation du paiement.</p>
             </SubSection>
             <SubSection title="5.2 Abonnement MRR">
               <p>Le paiement est réalisé par carte via Stripe au début de chaque période mensuelle. La facturation ne commence qu'après une souscription volontaire ; l'essai sans carte ne se transforme jamais automatiquement en abonnement. Un passage à une formule supérieure est appliqué immédiatement avec prorata. Un passage à une formule inférieure prend effet à l'échéance suivante.</p>
@@ -120,8 +121,8 @@ export default function CGV() {
           </Section>
 
           <Section title="Article 6 - Durée et résiliation">
-            <SubSection title="6.1 Setup">
-              <p>La prestation de setup est conclue pour une durée déterminée prenant fin à la livraison confirmée et à l'expiration des 14 jours de support prioritaire au démarrage. Elle ne comporte pas d'engagement de durée postérieur.</p>
+            <SubSection title="6.1 Atelier clé en main">
+              <p>La prestation de mise en place prend fin à la livraison confirmée et à l’expiration des 30 jours d’accompagnement. L’accès à Atelier se poursuit sans abonnement mensuel.</p>
             </SubSection>
             <SubSection title="6.2 Abonnement MRR">
               <p>L'abonnement est conclu pour une durée indéterminée à compter de la date d'activation. Le Client peut demander sa résiliation depuis Atelier en indiquant un motif. La fin est programmée exactement <strong className="text-white">30 jours calendaires</strong> après la demande ; l'accès reste ouvert jusque-là et Stripe calcule la dernière période au prorata.</p>
@@ -131,9 +132,9 @@ export default function CGV() {
             </SubSection>
             <SubSection title="6.4 Effets de la résiliation">
               <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                <li>L'abonnement MRR est arrêté à la fin de la période de préavis. Aucun remboursement du setup one-shot n'est dû.</li>
+                <li>Pour les abonnements, la facturation s’arrête à la fin de la période de préavis. Le prix de l’offre clé en main n’est pas remboursé en cas de résiliation.</li>
                 <li>Orsayn met à disposition un export complet des données du client dans les 30 jours suivant la résiliation effective, conformément à l'Annexe RGPD / DPA.</li>
-                <li>Pour l'offre dédiée, l'environnement peut ensuite être supprimé. Pour la plateforme partagée, les données de l'organisation sont supprimées ou anonymisées selon le même calendrier, sous réserve des durées légales de conservation.</li>
+                <li>Les données de l’organisation sont ensuite supprimées ou anonymisées, sous réserve des durées légales de conservation.</li>
               </ul>
             </SubSection>
           </Section>

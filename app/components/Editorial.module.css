@@ -75,13 +75,15 @@
 .legal h1 { font-size: clamp(36px,4vw,52px); }
 .legal h2 { margin: 40px 0 16px; font-size: 25px; }
 .legal h3 { margin: 28px 0 12px; font-size: 20px; }
-.legal p, .legal li { color: #42424b; font-size: 16px; }
+.legal p, .legal li, .legal dd { color: #42424b; font-size: 16px; }
+.legal td, .legal th { color: #1a1a1a; font-size: 14px; white-space: normal; vertical-align: top; }
+.legal tr { border-bottom: 1px solid #dedee2; }
 .legal p { margin-bottom: 20px; }
 .legal a { color: #8c4a00; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width:1000px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .featured { grid-column: auto; } .featured img { aspect-ratio: 1.6; } .articleLayout { grid-template-columns: minmax(0,740px); gap: 36px; } .toc { position: static; } .toc > a { display: inline-flex; margin-right: 20px; } .sources { margin-inline: auto; } }
 @media (max-width:760px) { .page { width: calc(100% - 40px); padding: 112px 0 72px; font-size: 17px; } .page h1 { font-size: 38px; } .blogHero { margin-bottom: 40px; } .blogHero > p { margin-top: 20px; font-size: 17px; } .grid { grid-template-columns: 1fr; gap: 20px; } .card { border-radius: 20px; } .card > div { padding: 24px; } .card h2 { font-size: 25px; } .articleHero h1 { margin-top: 24px; font-size: 34px; } .deck { font-size: 18px; } .meta { gap: 10px 20px; font-size: 12px; } .articleHero picture { border-radius: 18px; } .articleLayout { margin-top: 36px; } .toc > a { display: flex; margin: 0; } .prose h2 { font-size: 28px; margin-top: 40px; } .prose h3 { font-size: 22px; } .cta { padding: 28px 24px; margin-top: 56px; border-radius: 20px; } .cta h2 { font-size: 28px; } .related > div { grid-template-columns: 1fr; gap: 16px; } .related a { padding: 24px; } .legal h1 { font-size: 34px; } }
 @media (prefers-reduced-motion:reduce) { .card img, .primary { transition: none; } .card:hover img, .primary:active { transform: none; } }
 .legal > div > div { max-width: none; margin: 0; padding: 0; }
-.legal :where(h1,h2,h3,strong) { color: #1a1a1a; }
+.legal :where(h1,h2,h3,strong,dt) { color: #1a1a1a; }
 .legal h2 { text-transform: none; letter-spacing: -.025em; }
 .legal > div > div > a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 32px; font-size: 13px; }

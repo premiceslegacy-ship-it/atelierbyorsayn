@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import {
   APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_AI_MONTHLY, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
 } from "../data/site";
+import { OpenLeadModalContext } from "../lib/leadModal";
 import { ConversionLink } from "./ConversionLink";
 import styles from "./Pricing.module.css";
 
@@ -29,6 +30,9 @@ const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
 
 export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
   const source = sourceSuffix ? `pricing-${sourceSuffix}` : "pricing";
+  const openLeadModal = useContext(OpenLeadModalContext);
+  const setupSource = `${source}-done-for-you`;
+  const setupLabel = <>Choisir cette offre <ArrowRight aria-hidden="true" /></>;
   const fiveYearGap = Math.max(...MARKET_SUBSCRIPTIONS.map((item) => item.monthly)) * 60 - (SETUP_PRICE + SETUP_AI_MONTHLY * 60);
   return (
     <section id="tarifs" className={styles.section} aria-labelledby="pricing-title">
@@ -50,7 +54,15 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
           </div>
           <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className={styles.setupFoot}>
-            <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={`${source}-done-for-you`} tier="setup" preserveUtm>Choisir cette offre <ArrowRight aria-hidden="true" /></ConversionLink>
+            {import.meta.env.VITE_SETUP_CHECKOUT_ENABLED === "true" ? (
+              <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={setupSource} tier="setup" preserveUtm>
+                {setupLabel}
+              </ConversionLink>
+            ) : (
+              <button type="button" className={styles.primary} onClick={() => openLeadModal(setupSource)}>
+                {setupLabel}
+              </button>
+            )}
             <p>IA à part, selon votre usage. Estimation : {SETUP_AI_MONTHLY} € par mois.</p>
           </div>
         </article>

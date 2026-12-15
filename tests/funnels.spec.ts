@@ -49,12 +49,29 @@ for (const metier of metiers) {
     await page.goto(`/${metier.slug}`);
 
     await page.locator("#tarifs").scrollIntoViewIfNeeded();
-    const setup = page.locator('#tarifs a[href*="/cle-en-main/commande"]');
-    const checkout = "https://app.atelier-btp.fr/cle-en-main/commande";
-    await context.route(checkout, route => route.fulfill({ contentType: "text/html", body: "<title>Commande isolée</title>" }));
-    await setup.click();
-    await expect(page).toHaveURL(checkout);
-    await page.goBack();
+    if (process.env.VITE_SETUP_CHECKOUT_ENABLED === "true") {
+      const setup = page.getByRole("link", { name: "Choisir cette offre", exact: true });
+      const checkout = "https://app.atelier-btp.fr/cle-en-main/commande";
+      await context.route(checkout, route => route.fulfill({ contentType: "text/html", body: "<title>Commande isolée</title>" }));
+      await setup.click();
+      await expect(page).toHaveURL(checkout);
+      await page.goBack();
+    } else {
+      await page.getByRole("button", { name: "Choisir cette offre", exact: true }).click();
+      const setupDialog = page.getByRole("dialog");
+      await setupDialog.getByLabel("Prénom").fill("Test");
+      await setupDialog.getByLabel("Téléphone").fill("06 12 34 56 78");
+      const [popup] = await Promise.all([
+        page.waitForEvent("popup"),
+        setupDialog.getByRole("button", { name: /Continuer sur WhatsApp/ }).click(),
+      ]);
+      await popup.waitForURL(/wa\.me\/33651664068/);
+      const message = new URL(popup.url()).searchParams.get("text") ?? "";
+      expect(message.toLocaleLowerCase("fr")).toContain(metier.whatsapp.toLocaleLowerCase("fr"));
+      await popup.close();
+      await setupDialog.getByRole("button", { name: "Fermer" }).click();
+      await expect(setupDialog).not.toBeVisible();
+    }
 
     await page.getByRole("main").getByRole("button", { name: "Récupérer mes soirées", exact: true }).last().click();
     const dialog = page.getByRole("dialog");

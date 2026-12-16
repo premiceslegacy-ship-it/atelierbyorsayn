@@ -34,7 +34,7 @@
 .heroFrame { position: absolute; inset: 0; }
 .heroFrame picture img { width: 100%; height: 100%; object-fit: cover; object-position: 55% center; filter: saturate(.6); }
 .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero::before { background: linear-gradient(100deg, rgb(15 14 12 / 76%), rgb(15 14 12 / 56%) 55%, rgb(15 14 12 / 22%)); }
+.hero::before { background: linear-gradient(180deg, rgb(15 14 12 / 68%), rgb(15 14 12 / 62%) 52%, rgb(15 14 12 / 22%)); }
 .hero::after { display: none; }
 .heroApp { position: relative; z-index: 2; width: min(1160px, calc(100% - 48px)); margin: 56px auto 0; }
 .heroWindow { height: clamp(360px, 47vw, 610px); overflow: hidden; border-radius: 22px 22px 0 0; background: #f2f2f7; box-shadow: 0 0 0 1px rgba(30, 24, 14, .08), 0 -2px 0 rgba(255, 255, 255, .6) inset, 0 40px 90px -20px rgba(30, 24, 14, .45), 0 18px 36px -18px rgba(30, 24, 14, .3); }
@@ -48,31 +48,20 @@
 .heroPlain + .features { padding-top: 120px; }
 .heroCopy p { max-width: 600px; margin: 24px auto 30px; color: #3e3d44; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; text-wrap: pretty; }
 
-.onSite .heroCopy { width: min(1160px, calc(100% - 64px)); text-align: left; color: white; }
+.onSite .heroCopy { color: #fff; }
 .onSite h1 { font-size: clamp(32px, 6vw, 72px); font-weight: 650; text-wrap: initial; }
-.onSite .heroCopy > p { max-width: 39ch; margin: 18px 0 28px; color: #fff; line-height: 1.42; text-wrap: balance; }
-.onSite .actions { justify-content: flex-start; gap: 14px; }
-.onSite .textLink {
-  min-height: 52px; padding: 0 20px; color: #fff; border-radius: 999px;
-  background: rgb(0 0 0 / 22%); box-shadow: inset 0 0 0 1px #ffbd62, 0 5px 16px -6px rgb(255 159 28 / 30%);
-}
-.onSite .textLink:hover { background: rgb(0 0 0 / 40%); text-decoration: none; }
+.onSite .heroCopy > p { max-width: 39ch; margin: 18px auto 28px; color: inherit; line-height: 1.42; text-wrap: balance; }
+.onSite .textLink { color: #ffe1ad; }
 .onSite :focus-visible { outline-color: #fff; }
-@media (prefers-reduced-motion: no-preference) {
-  .onSite .textLink { transition: transform .12s ease, background .2s ease; }
-  .onSite .textLink:active { transform: scale(.97); }
-}
 @media (max-width: 760px) {
-  .onSite::before { background: linear-gradient(160deg, rgb(15 14 12 / 76%), rgb(15 14 12 / 58%) 48%, rgb(15 14 12 / 24%)); }
-  .onSite .heroCopy { width: calc(100% - 40px); }
   .onSite h1 { font-size: min(9.75vw, 52px); }
   .onSite .heroCopy > p { font-size: clamp(16px, 4.5vw, 18px); margin-block: 16px 24px; }
   .onSite .actions { gap: 12px; }
-  .onSite .actions > * { min-height: 48px; font-size: 15px; padding-inline: 16px; gap: 6px; }
+  .onSite .actions > * { font-size: 15px; gap: 6px; }
+  .onSite .primary { min-height: 48px; padding-inline: 16px; }
 }
 @media (max-width: 460px) {
-  .onSite .actions { flex-direction: column; align-items: stretch; }
-  .onSite .textLink { justify-content: center; }
+  .onSite .actions { flex-direction: column; }
 }
 
 /* Problème : la semaine en chiffres */

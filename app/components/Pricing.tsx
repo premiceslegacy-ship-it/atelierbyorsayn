@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import {
-  APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_AI_MONTHLY, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
+  APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
 } from "../data/site";
 import { OpenLeadModalContext } from "../lib/leadModal";
@@ -33,7 +33,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
   const openLeadModal = useContext(OpenLeadModalContext);
   const setupSource = `${source}-done-for-you`;
   const setupLabel = <>Choisir cette offre <ArrowRight aria-hidden="true" /></>;
-  const fiveYearGap = Math.max(...MARKET_SUBSCRIPTIONS.map((item) => item.monthly)) * 60 - (SETUP_PRICE + SETUP_AI_MONTHLY * 60);
+  const fiveYearGap = Math.max(...MARKET_SUBSCRIPTIONS.map((item) => item.monthly)) * 60 - SETUP_PRICE;
   return (
     <section id="tarifs" className={styles.section} aria-labelledby="pricing-title">
       <div className={styles.intro}>
@@ -50,7 +50,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
               <del><span className="sr-only">Ancien prix : </span>{EUR.format(SETUP_PRICE_BEFORE)} €</del>
               <span><strong>{EUR.format(SETUP_PRICE)} €</strong> HT, une fois</span>
             </p>
-            <p className={styles.gain}>Jusqu’à <strong>{EUR.format(fiveYearGap)} €</strong> d’économie en 5 ans face à EBP Bâtiment Pro.</p>
+            <p className={styles.gain}><strong>{EUR.format(fiveYearGap)} € de moins</strong> sur 5 ans qu’avec EBP Bâtiment Pro, hors IA.</p>
           </div>
           <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className={styles.setupFoot}>
@@ -63,7 +63,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
                 {setupLabel}
               </button>
             )}
-            <p>IA à part, selon votre usage. Estimation : {SETUP_AI_MONTHLY} € par mois.</p>
+            <p>Vous payez l’IA uniquement quand vous l’utilisez.</p>
           </div>
         </article>
 
@@ -99,7 +99,7 @@ export function CostComparison({ sourceNote }: { sourceNote?: number }) {
   const [years, setYears] = useState<(typeof YEARS)[number]>(5);
   const months = years * 12;
   const rows = [
-    { name: "Atelier clé en main", detail: `${EUR.format(SETUP_PRICE)} € une fois + IA à l’usage`, total: SETUP_PRICE + SETUP_AI_MONTHLY * months, ours: true },
+    { name: "Atelier clé en main", detail: "Paiement unique, hors IA", total: SETUP_PRICE, ours: true },
     ...MARKET_SUBSCRIPTIONS.map((item) => ({ name: `${item.name} ${item.plan}`, detail: `${item.monthly} € / mois`, total: item.monthly * months, ours: false })),
     { name: `Atelier ${PRICING_TIERS[0].name}`, detail: `${PRICING_TIERS[0].price} € / mois`, total: PRICING_TIERS[0].price * months, ours: false },
   ].sort((a, b) => b.total - a.total);
@@ -111,8 +111,8 @@ export function CostComparison({ sourceNote }: { sourceNote?: number }) {
     <div className={styles.compare} role="region" aria-label="Coût cumulé des logiciels BTP">
       <div className={styles.compareHead}>
         <div>
-          <h3>Ce que vous aurez payé dans {years} ans{sourceNote ? <sup><a href={`#note-${sourceNote}`} aria-label={`Source ${sourceNote}`}>{sourceNote}</a></sup> : null}</h3>
-          <p role="status" aria-live="polite">{gap > 0 ? <>Avec le clé en main, <strong>{EUR.format(gap)} € de moins</strong> qu’avec {priciest.name}.</> : <>Sur {years} ans, l’abonnement reste le plus léger.</>}</p>
+          <h3>Prix du logiciel sur {years} ans{sourceNote ? <sup><a href={`#note-${sourceNote}`} aria-label={`Source ${sourceNote}`}>{sourceNote}</a></sup> : null}</h3>
+          <p role="status" aria-live="polite">{gap > 0 ? <>Avec le clé en main, <strong>{EUR.format(gap)} € de moins</strong> qu’avec {priciest.name}, hors IA.</> : <>Sur {years} ans, l’abonnement reste le plus léger.</>}</p>
         </div>
         <div className={styles.years} role="group" aria-label="Durée">
           {YEARS.map((value) => <button key={value} type="button" aria-pressed={years === value} onClick={() => setYears(value)}>{value} ans</button>)}

@@ -22,7 +22,7 @@ export const HOME_FAQ = [
   },
   {
     question: `Après les ${euros(SETUP_PRICE)}, je paie quoi chaque mois ?`,
-    answer: "Aucun abonnement Atelier. Vous payez seulement l’IA que vous utilisez, souvent quelques euros par mois pour un artisan. La conversation vocale en direct et une éventuelle plateforme agréée se règlent à part si vous en voulez.",
+    answer: "Aucun abonnement Atelier. Vous payez l’IA à l’usage. Si vous ne l’utilisez pas, elle ne vous coûte rien. La conversation vocale en direct et une éventuelle plateforme agréée se règlent à part si vous en voulez.",
   },
   {
     question: "Clé en main ou abonnement Pro, comment choisir ?",
@@ -46,7 +46,7 @@ export const HOME_FAQ = [
 export const HOME_NOTES = [
   "Étude Qonto et OpinionWay auprès de 300 dirigeants de TPE du BTP, avril 2026 : temps moyen consacré chaque semaine à la gestion administrative et financière.",
   "Dodge Construction Network et CMiC, rapport « AI for Contractors », décembre 2025 : part des entreprises de construction américaines qui attendent de l’IA qu’elle change la façon de préparer, gérer et livrer leurs chantiers.",
-  "Prix publics HT relevés en décembre 2026, 1 utilisateur, formule mensuelle la plus proche d’Atelier : EBP Bâtiment Pro, Batappli Artisan, Obat Pro. Atelier clé en main compté avec 5 € d’IA par mois.",
+  "Prix publics HT relevés en décembre 2026, 1 utilisateur, formule mensuelle la plus proche d’Atelier : EBP Bâtiment Pro, Batappli Artisan, Obat Pro. Pour Atelier clé en main, le calcul exclut l’IA, facturée à l’usage.",
 ];
 
 /**

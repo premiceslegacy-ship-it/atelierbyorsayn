@@ -7,7 +7,7 @@ import {
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { buildWhatsAppUrl, buildPricingSignupUrl, TRIAL_DAYS } from "../data/site";
 import { HOME_FAQ, HOME_NOTES, TESTIMONIALS } from "../data/home";
-import { MARKET_SUBSCRIPTIONS, SETUP_AI_MONTHLY, SETUP_PRICE } from "../data/site";
+import { MARKET_SUBSCRIPTIONS, SETUP_PRICE } from "../data/site";
 import { HOME_LEAD_CONFIG, SETUP_LEAD_CONFIG } from "../data/leadForms";
 import { getArticles } from "../lib/articles";
 import { SiteShell } from "./Shell";
@@ -88,10 +88,9 @@ const EVENINGS = [
 const hm = (minutes: number) => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`;
 
 const FIVE_YEARS_IN_MONTHS = 60;
-/** Économie sur 5 ans du clé en main face à EBP Bâtiment Pro, même calcul que le comparatif des tarifs. */
+/** Comparaison du prix des logiciels hors consommation d’IA. */
 const FIVE_YEARS_EBP = MARKET_SUBSCRIPTIONS[0].monthly * FIVE_YEARS_IN_MONTHS;
-const FIVE_YEARS_US = SETUP_PRICE + SETUP_AI_MONTHLY * FIVE_YEARS_IN_MONTHS;
-const SAVED_FIVE_YEARS = FIVE_YEARS_EBP - FIVE_YEARS_US;
+const FIVE_YEAR_GAP = FIVE_YEARS_EBP - SETUP_PRICE;
 
 const AI_LOGOS = [
   { name: "Claude", src: "/images/ai/claude.svg" },
@@ -150,10 +149,10 @@ function Problem() {
             <div className={h.factArt} aria-hidden="true">
               <div className={h.duel}>
                 <span><i style={{ width: "100%" }} /><em>EBP Bâtiment Pro - {FIVE_YEARS_EBP.toLocaleString("fr-FR")} €</em></span>
-                <span><i className={h.duelUs} style={{ width: `${(FIVE_YEARS_US / FIVE_YEARS_EBP) * 100}%` }} /><em>Atelier - {FIVE_YEARS_US.toLocaleString("fr-FR")} €</em></span>
+                <span><i className={h.duelUs} style={{ width: `${(SETUP_PRICE / FIVE_YEARS_EBP) * 100}%` }} /><em>Atelier - {SETUP_PRICE.toLocaleString("fr-FR")} €</em></span>
               </div>
             </div>
-            <div><strong className={h.factNumber}>{SAVED_FIVE_YEARS.toLocaleString("fr-FR")} €<Note n={3} /></strong><p>gardés en 5 ans face à EBP Bâtiment Pro, avec le clé en main d’Atelier.</p></div>
+            <div><strong className={h.factNumber}>{FIVE_YEAR_GAP.toLocaleString("fr-FR")} €<Note n={3} /></strong><p>de moins sur 5 ans avec Atelier clé en main qu’avec EBP Bâtiment Pro, hors IA.</p></div>
           </div>
         </div>
       </div>

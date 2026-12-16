@@ -26,8 +26,6 @@ export const TRIAL_DAYS = 7;
 export const SETUP_PRICE = 2500;
 /** Ancien prix du clé en main, affiché barré à côté du prix actuel. */
 export const SETUP_PRICE_BEFORE = 3000;
-/** Budget IA mensuel retenu pour comparer le clé en main aux abonnements (usage courant d'un artisan). */
-export const SETUP_AI_MONTHLY = 5;
 
 export type MarketSubscription = { name: string; plan: string; monthly: number };
 

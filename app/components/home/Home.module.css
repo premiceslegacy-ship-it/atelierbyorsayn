@@ -49,12 +49,23 @@
 .heroCopy p { max-width: 600px; margin: 24px auto 30px; color: #3e3d44; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; text-wrap: pretty; }
 
 .onSite .heroCopy { color: #fff; }
-.onSite h1 { font-size: clamp(32px, 6vw, 72px); font-weight: 650; text-wrap: initial; }
+.onSite h1 { font-size: clamp(52px, 6vw, 72px); font-weight: 650; letter-spacing: -.06em; line-height: 1.04; text-wrap: initial; }
+.onSite h1 em { color: #ffac36; padding-bottom: .06em; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .onSite h1 em {
+      background: linear-gradient(100deg, #ffca70, #ff9f1c 52%, #ff823c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
 .onSite .heroCopy > p { max-width: 39ch; margin: 18px auto 28px; color: inherit; line-height: 1.42; text-wrap: balance; }
 .onSite .textLink { color: #ffe1ad; }
 .onSite :focus-visible { outline-color: #fff; }
 @media (max-width: 760px) {
-  .onSite h1 { font-size: min(9.75vw, 52px); }
+  .onSite h1 { font-size: min(7.6vw, 52px); }
   .onSite .heroCopy > p { font-size: clamp(16px, 4.5vw, 18px); margin-block: 16px 24px; }
   .onSite .actions { gap: 12px; }
   .onSite .actions > * { font-size: 15px; gap: 6px; }

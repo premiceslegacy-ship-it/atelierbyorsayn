@@ -45,7 +45,7 @@ function SentNotification({ className, dark, quote = MARTIN_QUOTE }: { className
   return <AppNotification dark={dark} className={className} title="Devis DEV-2026-001 envoyé" text={`${quote.client} - ${euro(quote.total)} ${suffix}`} time="à l’instant" />;
 }
 
-const HOME_TITLE = <>Et si vous gagniez <br />2&nbsp;h par semaine&nbsp;?</>;
+const HOME_TITLE = <>Et si vous gagniez <br /><em>au moins 2&nbsp;h par semaine&nbsp;?</em></>;
 const HOME_TEXT = "Dictez vos devis à Atelier au lieu de les retaper le soir. À 20 min gagnées par devis, 6 suffisent.";
 
 /** Le hero de l'accueil (photo de chantier) et celui des pages métier (fond uni, devis du métier). */

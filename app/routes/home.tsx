@@ -8,7 +8,7 @@ export const meta: MetaFunction = () => [
   { title: "Atelier : Le logiciel de gestion des artisans du BTP" },
   { name: "description", content: "Devis, factures, planning et marge : gardez le suivi de vos chantiers dans Atelier, au bureau comme sur le terrain. L’application des artisans du BTP." },
   { name: "robots", content: "index, follow" },
-  { property: "og:title", content: "Et si vous gagniez 2 h par semaine sur vos devis ? | Atelier" },
+  { property: "og:title", content: "Et si vous gagniez au moins 2 h par semaine sur vos devis ? | Atelier" },
   { property: "og:description", content: "Dictez vos devis à Atelier au lieu de les retaper le soir. À 20 min gagnées par devis, 6 suffisent." },
   { property: "og:type", content: "website" },
   { property: "og:url", content: `${SITE_URL}/` },

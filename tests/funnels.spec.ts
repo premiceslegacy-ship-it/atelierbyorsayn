@@ -49,7 +49,7 @@ for (const metier of metiers) {
     await page.goto(`/${metier.slug}`);
 
     await page.locator("#tarifs").scrollIntoViewIfNeeded();
-    if (process.env.VITE_SETUP_CHECKOUT_ENABLED === "true") {
+    if ((process.env.VITE_SETUP_CHECKOUT_ENABLED ?? "true") === "true") {
       const setup = page.getByRole("link", { name: "Choisir cette offre", exact: true });
       const checkout = "https://app.atelier-btp.fr/cle-en-main/commande";
       await context.route(checkout, route => route.fulfill({ contentType: "text/html", body: "<title>Commande isolée</title>" }));

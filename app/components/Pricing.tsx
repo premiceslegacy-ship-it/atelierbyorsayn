@@ -54,7 +54,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
           </div>
           <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className={styles.setupFoot}>
-            {import.meta.env.VITE_SETUP_CHECKOUT_ENABLED === "true" ? (
+            {(import.meta.env.VITE_SETUP_CHECKOUT_ENABLED ?? "true") === "true" ? (
               <ConversionLink href={`${APP_URL}/cle-en-main/commande`} className={styles.primary} source={setupSource} tier="setup" preserveUtm>
                 {setupLabel}
               </ConversionLink>

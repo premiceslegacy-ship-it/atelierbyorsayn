@@ -66,7 +66,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
             <details className={styles.aiExample}>
               <summary><span>Exemple sur un mois : <strong>0,78 € d’IA</strong></span><Plus aria-hidden="true" /></summary>
               <p>Dans cet exemple de septembre 2026, les 29 opérations incluent 20 traitements par Sarah, 3 dictées et 2 analyses de devis.</p>
-              <p>OpenRouter a compté environ 0,85 $ (1 $ = 0,92 €). Le coût varie selon votre usage et le modèle choisi.</p>
+              <p>Cela représente environ 0,85 $ (1 $ = 0,92 €). Le coût varie selon votre utilisation et le modèle choisi.</p>
             </details>
           </div>
         </article>

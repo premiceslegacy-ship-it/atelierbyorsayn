@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import {
   APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
@@ -63,7 +63,11 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
                 {setupLabel}
               </button>
             )}
-            <p>Vous payez l’IA uniquement quand vous l’utilisez.</p>
+            <details className={styles.aiExample}>
+              <summary><span>Exemple sur un mois : <strong>0,78 € d’IA</strong></span><Plus aria-hidden="true" /></summary>
+              <p>Dans cet exemple de septembre 2026, les 29 opérations incluent 20 traitements par Sarah, 3 dictées et 2 analyses de devis.</p>
+              <p>OpenRouter a compté environ 0,85 $ (1 $ = 0,92 €). Le coût varie selon votre usage et le modèle choisi.</p>
+            </details>
           </div>
         </article>
 

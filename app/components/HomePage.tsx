@@ -45,8 +45,8 @@ function SentNotification({ className, dark, quote = MARTIN_QUOTE }: { className
   return <AppNotification dark={dark} className={className} title="Devis DEV-2026-001 envoyé" text={`${quote.client} - ${euro(quote.total)} ${suffix}`} time="à l’instant" />;
 }
 
-const HOME_TITLE = <>Envoyez vos devis <br />depuis le chantier.</>;
-const HOME_TEXT = "Dictez les travaux, Sarah chiffre avec vos prix. Rien à retaper le soir.";
+const HOME_TITLE = <>Et si vous gagniez <br />2&nbsp;h par semaine&nbsp;?</>;
+const HOME_TEXT = "Dictez vos devis à Atelier au lieu de les retaper le soir. À 20 min gagnées par devis, 6 suffisent.";
 
 /** Le hero de l'accueil (photo de chantier) et celui des pages métier (fond uni, devis du métier). */
 export function Hero({ title = HOME_TITLE, text = HOME_TEXT, quote = MARTIN_QUOTE, photo = true, titleId = "home-title" }: { title?: ReactNode; text?: string; quote?: DemoQuote; photo?: boolean; titleId?: string }) {
@@ -396,8 +396,8 @@ export function Closing({ quote = MARTIN_QUOTE }: { quote?: DemoQuote }) {
     <section className={h.closing} aria-labelledby="closing-title">
       <div className={h.closingCard}>
         <SentNotification dark className={h.closingNotif} quote={quote} />
-        <h2 id="closing-title">Votre prochain devis peut partir ce soir.</h2>
-        <p>Samuel vous montre Atelier sur vos propres devis, en direct sur WhatsApp.</p>
+        <h2 id="closing-title">Combien de temps vous a pris votre dernier devis ?</h2>
+        <p>Refaites-le avec Samuel sur WhatsApp et comparez, montre en main.</p>
         <div className={h.actions}><DemoButton source="closing" /><TrialLink source="closing-trial" /></div>
       </div>
     </section>

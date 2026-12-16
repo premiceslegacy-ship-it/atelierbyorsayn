@@ -16,7 +16,17 @@
 .includes { display: grid; gap: 14px; padding: 24px 0 0; border-top: 1px solid #2c2c31; list-style: none; }
 .includes li { display: flex; gap: 12px; align-items: flex-start; color: #e8e8ec; font-size: 16px; line-height: 1.45; }
 .setupFoot { display: grid; justify-items: start; gap: 12px; margin-top: auto; }
-.setupFoot p { color: #a8a8b0; font-size: 14px; }
+.aiExample { max-width: 42ch; color: #c9c9cf; font-size: 15px; line-height: 1.45; }
+.aiExample summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; }
+.aiExample summary::-webkit-details-marker { display: none; }
+.aiExample summary:hover { color: #fff; }
+.setup .aiExample summary:focus-visible { outline-color: #ffb347; }
+.aiExample strong { color: #fff; font-weight: 600; white-space: nowrap; }
+.aiExample svg { flex: 0 0 18px; width: 18px; height: 18px; color: #ffb347; }
+.aiExample[open] svg { transform: rotate(45deg); }
+.aiExample[open] summary { margin-bottom: 12px; }
+.aiExample p + p { margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) { .aiExample svg { transition: transform .25s ease; } }
 .primary { composes: button--primary from global; gap: 12px; min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 600; }
 .primary svg, .secondary svg { width: 18px; height: 18px; }
 

@@ -73,7 +73,7 @@ export const HOME_LEAD_CONFIG: LeadFormConfig = {
   offer: "Home",
 };
 
-/** Config de capture pour l'offre clé en main (setup 3000€) : Offre dédiée pour isoler ces leads à forte valeur. */
+/** Config de capture pour l'offre clé en main (2 500 €). Le libellé envoyé est l'option Notion existante, figée à l'ancien prix. */
 export const SETUP_LEAD_CONFIG: LeadFormConfig = {
   key: "general",
   source: "Organique",

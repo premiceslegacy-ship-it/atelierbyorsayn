@@ -3,7 +3,7 @@ title: "Prix des logiciels de gestion BTP en 2026 : comparatif"
 slug: "prix-logiciel-gestion-btp-comparatif"
 description: "Batigest, Obat, Batappli, Sellsy, Atelier : ce que ces logiciels coûtent vraiment et ce qui compte pour un maçon ou un métallier."
 publishedAt: "2026-07-18"
-updatedAt: "2026-10-10"
+updatedAt: "2026-12-24"
 author: "Samuel Mbeboura"
 authorUrl: "https://fr.linkedin.com/in/samuel-mbeboura-b28796293"
 pillar: "Choisir son logiciel"
@@ -45,19 +45,19 @@ Les logiciels de gestion BTP se rangent dans deux familles de prix.
 | Batappli | Variable selon l'offre et les utilisateurs | Abonnement mensuel, conditions à vérifier | Non vérifié dans ce lot |
 | Sellsy | Variable selon l'offre et les utilisateurs | Abonnement mensuel, CRM généraliste | Non vérifié dans ce lot |
 | Batigest | Variable selon l'offre et le déploiement | Abonnement et déploiement à vérifier | Non vérifié dans ce lot |
-| Atelier, clé en main | 3 000 € HT une seule fois, puis paiement selon l'usage | On reprend vos clients, tarifs et anciens documents, on prépare Atelier, on ouvre les accès nécessaires à votre nom, puis 14 jours de support prioritaire | Sarah prépare, résume, alerte et propose ; vous validez les actions sensibles |
+| Atelier, clé en main | 2 500 € HT une seule fois, puis l'IA payée à l'usage | On reprend vos clients, tarifs et anciens documents, on prépare Atelier, on ouvre les accès nécessaires à votre nom, puis 14 jours de support prioritaire | Sarah prépare, résume, alerte et propose ; vous validez les actions sensibles |
 | Atelier, démarrage autonome | Pro 69 € ou Expert 169 € HT/mois, sans frais de départ | Pro offert 7 jours sans carte ; Expert sans essai gratuit automatique | Oui |
 
-Les conditions des autres logiciels varient selon l'offre, les utilisateurs, les modules et le déploiement. Elles ne sont pas auditées dans ce lot : vérifiez le tarif et le périmètre directement auprès de chaque éditeur avant de comparer. Les prix Atelier sont ceux publiés sur cette page au **11 octobre 2026**. Pour l'offre clé en main, le paiement selon l'usage reste distinct du prix de préparation.
+Les conditions des autres logiciels varient selon l'offre, les utilisateurs, les modules et le déploiement. Elles ne sont pas auditées dans ce lot : vérifiez le tarif et le périmètre directement auprès de chaque éditeur avant de comparer. Les prix Atelier sont ceux publiés sur cette page au **24 décembre 2026**. Pour l'offre clé en main, l'usage de l'IA se règle à part du prix de préparation.
 
 ### Avec abonnement ou sans abonnement : comment trancher
 
 Deux profils d'artisans se dessinent, et le bon choix dépend de votre rythme, pas d'une règle générale.
 
-- **On s'occupe de la préparation avec vous** convient à l'entreprise qui préfère faire reprendre ses clients, ses tarifs et ses anciens documents. Elle paie 3 000 € HT une fois, bénéficie d'une prise en main guidée puis de 14 jours de support prioritaire, puis garde la main sans abonnement Atelier mensuel obligatoire. L'usage reste facturé selon l'usage.
+- **On s'occupe de la préparation avec vous** convient à l'entreprise qui préfère faire reprendre ses clients, ses tarifs et ses anciens documents. Elle paie 2 500 € HT une fois, bénéficie d'une prise en main guidée puis de 14 jours de support prioritaire, puis garde la main sans abonnement Atelier mensuel obligatoire. L'IA se paie ensuite à l'usage, avec un accès ouvert à son nom.
 - **Je démarre maintenant** convient à l'entreprise qui veut ouvrir son espace elle-même, sans frais de départ. Elle essaie Pro pendant 7 jours sans carte bancaire, puis choisit volontairement Pro à 69 € ou Expert à 169 € HT/mois. Le checkout Expert est généré après l'onboarding, sans essai gratuit automatique.
 
-> **À retenir :** la différence n'est pas seulement le mode de paiement. L'offre à 3 000 € couvre la préparation d'Atelier avec vos éléments existants et l'ouverture des accès nécessaires à votre nom. L'abonnement permet de commencer seul avec ses propres conditions d'usage.
+> **À retenir :** la différence n'est pas seulement le mode de paiement. L'offre à 2 500 € couvre la préparation d'Atelier avec vos éléments existants et l'ouverture des accès nécessaires à votre nom. L'abonnement permet de commencer seul avec ses propres conditions d'usage.
 
 ## Ce qui compte vraiment pour un maçon en rénovation
 

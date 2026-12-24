@@ -3,7 +3,7 @@ title: "Setup ou abonnement logiciel BTP : ce que coûte d'attendre"
 slug: "setup-vs-abonnement-logiciel-btp-economie"
 description: "Chaque mois sans vrai logiciel de gestion BTP coûte en oublis de facturation et en marge non suivie. Comparer le setup clé en main et l'abonnement."
 publishedAt: "2026-09-10"
-updatedAt: "2026-09-10"
+updatedAt: "2026-12-24"
 author: "Samuel Mbeboura"
 authorUrl: "https://fr.linkedin.com/in/samuel-mbeboura-b28796293"
 pillar: "Choisir son logiciel"
@@ -31,13 +31,13 @@ Le calcul qui compte n'est pas "combien coûte le logiciel", c'est "combien coû
 
 > **À retenir :** le coût de l'inaction ne se voit pas sur une facture, il se voit à la fin de l'année sur la marge réelle de l'entreprise.
 
-## L'offre clé en main : un coût, puis plus rien à payer chaque mois
+## L'offre clé en main : un paiement, puis aucun abonnement
 
-Atelier propose une offre clé en main à **3 000 € HT en une fois** : une configuration adaptée au métier, la reprise du catalogue de prix existant, une prise en main guidée en direct, puis 14 jours de support prioritaire. Passé ce délai, l'accès reste actif **sans abonnement mensuel**.
+Atelier propose une offre clé en main à **2 500 € HT en une fois** : une configuration adaptée au métier, la reprise du catalogue de prix existant, une prise en main guidée en direct, puis 14 jours de support prioritaire. Passé ce délai, l'accès reste actif **sans abonnement mensuel**. L'IA se paie à part, à l'usage, avec un accès ouvert au nom de l'entreprise. Si vous ne l'utilisez pas, elle ne vous coûte rien.
 
-Ce modèle convient à l'entreprise qui préfère un coût fixe et connu d'avance plutôt qu'une ligne récurrente sur douze mois. Elle paie une fois, quelqu'un reprend son catalogue et configure l'outil à sa place, et elle avance ensuite sans facture logicielle qui revient chaque mois.
+Ce modèle convient à l'entreprise qui préfère un coût de départ fixe et connu d'avance plutôt qu'un abonnement sur douze mois. Elle paie une fois, quelqu'un reprend son catalogue et configure l'outil à sa place, et elle avance ensuite sans abonnement Atelier. Il lui reste l'IA, facturée selon ce qu'elle utilise.
 
-- **Un coût unique et prévisible**, sans surprise sur les mois suivants.
+- **Un prix de départ connu d'avance**, puis l'IA facturée selon ce que vous utilisez.
 - **La reprise du catalogue existant**, sans ressaisir des centaines de lignes de prix à la main.
 - **Une prise en main guidée puis 14 jours de support prioritaire**, pour que l'équipe soit autonome avant la fin du suivi.
 - **Aucun engagement mensuel après le déploiement**, l'accès reste actif tel quel.
@@ -50,7 +50,7 @@ Un abonnement mensuel a un avantage réel : il permet de commencer petit et d'ar
 
 Le paiement unique fonctionne à l'inverse : la dépense est actée une fois, elle ne dépend plus de la trésorerie du mois suivant. Pour une entreprise qui vient de sortir d'une période tendue ou qui préfère sanctuariser cette dépense en dehors de son suivi de trésorerie mensuel, ce choix simplifie le pilotage plutôt qu'il ne l'alourdit.
 
-> **À retenir :** un abonnement s'arrête si la trésorerie se tend un mois. Un accès payé une fois ne dépend d'aucun prélèvement à venir.
+> **À retenir :** un abonnement s'arrête si la trésorerie se tend un mois. Avec le clé en main, l'accès à Atelier ne dépend d'aucun abonnement à venir.
 
 ## Ce que la reprise du catalogue fait gagner dès le premier mois
 
@@ -68,9 +68,9 @@ Le suivi de marge par chantier, décrit en détail dans [le calcul de marge chan
 
 ## Foire aux questions
 
-### Le prix de 3 000 € HT couvre-t-il vraiment tout, ou faut-il payer autre chose ensuite ?
+### Le prix de 2 500 € HT couvre-t-il vraiment tout, ou faut-il payer autre chose ensuite ?
 
-Le prix couvre la configuration métier, la reprise du catalogue, une prise en main guidée en direct, puis 14 jours de support prioritaire. Sarah est incluse pour préparer les devis et les relances à l'écrit. Passé ce délai, l'accès reste actif sans abonnement mensuel. La connexion à la facturation électronique est incluse, sans surcoût.
+Le prix couvre la configuration métier, la reprise du catalogue, une prise en main guidée en direct, puis 14 jours de support prioritaire. Sarah est disponible pour préparer les devis et les relances à l'écrit. Passé ce délai, l'accès reste actif sans abonnement mensuel. L'IA se paie ensuite à l'usage, avec un accès ouvert à votre nom : si vous ne l'utilisez pas, elle ne vous coûte rien. La connexion à la facturation électronique est incluse, sans surcoût.
 
 ### Le setup inclut-il la conversation vocale avec Sarah ?
 
@@ -86,6 +86,6 @@ Elle convient surtout à une entreprise qui préfère déléguer la mise en plac
 
 ### Qui reste propriétaire du logiciel après le paiement du setup ?
 
-Le logiciel reste la propriété d'Orsayn dans les deux modèles, setup ou abonnement. Le paiement de 3 000 € HT achète le déploiement, la configuration et l'accompagnement, pas une licence transférable.
+Le logiciel reste la propriété d'Orsayn dans les deux modèles, setup ou abonnement. Le paiement de 2 500 € HT achète le déploiement, la configuration et l'accompagnement, pas une licence transférable.
 
 [Décrivez à Samuel votre catalogue de prix actuel](https://wa.me/33651664068?text=Bonjour%20Samuel%2C%20je%20veux%20un%20avis%20sur%20l%27offre%20cl%C3%A9%20en%20main%20Atelier%20pour%20mon%20entreprise.) : il vous dira si la reprise de vos données tient dans les 14 jours de support prioritaire.

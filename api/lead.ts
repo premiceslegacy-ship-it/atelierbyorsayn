@@ -116,7 +116,8 @@ export default async function handler(request: Request): Promise<Response> {
     try {
       const resultat = await fetch(destination, {
         method: "POST",
-        redirect: "error",
+        // Le runtime Edge de Vercel refuse redirect: "error" et ferait échouer chaque envoi.
+        redirect: "manual",
         signal: AbortSignal.timeout(5_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(demande),

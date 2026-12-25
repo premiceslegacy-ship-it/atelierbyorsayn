@@ -10,7 +10,7 @@ type LeadCaptureModalProps = {
   open: boolean;
   onClose: () => void;
   whatsappUrl: string;
-  /** Config de capture (base Notion, variante de champs, source Notion). */
+  /** Config des champs et de l'offre à enregistrer. */
   config: LeadFormConfig;
   /** Origine du clic pour le tracking interne (ex: "metier-hero-tolier", "navbar"). */
   trackingSource: string;

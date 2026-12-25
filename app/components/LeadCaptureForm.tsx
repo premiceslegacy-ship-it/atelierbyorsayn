@@ -15,8 +15,18 @@ export type LeadFormValues = {
   douleurs: string[];
 };
 
-/** Payload envoyé à /api/lead : les valeurs + la clé de routage, la source et l'offre de la config. */
-export type LeadSubmission = LeadFormValues & { key: string; source: string; offer: string };
+/** Payload envoyé à /api/lead : les valeurs, le canal, l'offre, la page et la campagne. */
+export type LeadSubmission = LeadFormValues & {
+  key: string;
+  source: string;
+  offer: string;
+  page: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  utm_content: string;
+  utm_term: string;
+};
 
 /** Tolère espaces, points, tirets, indicatif +33/0033 : bloque seulement le vide ou trop court, jamais un format FR valide mais inhabituel. */
 const PHONE_MIN_DIGITS = 9;
@@ -66,7 +76,19 @@ export function LeadCaptureForm({
         event.preventDefault();
         setTouched(true);
         if (!canSubmit) return;
-        onSubmit({ ...values, key: config.key, source: fromAds ? "Ads" : config.source, offer: config.offer });
+        const utm = new URLSearchParams(window.location.search);
+        onSubmit({
+          ...values,
+          key: config.key,
+          source: fromAds ? "Ads" : config.source,
+          offer: config.offer,
+          page: window.location.pathname,
+          utm_source: utm.get("utm_source")?.slice(0, 120) ?? "",
+          utm_medium: utm.get("utm_medium")?.slice(0, 120) ?? "",
+          utm_campaign: utm.get("utm_campaign")?.slice(0, 120) ?? "",
+          utm_content: utm.get("utm_content")?.slice(0, 120) ?? "",
+          utm_term: utm.get("utm_term")?.slice(0, 120) ?? "",
+        });
       }}
       noValidate
     >

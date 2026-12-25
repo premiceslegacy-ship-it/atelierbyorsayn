@@ -93,7 +93,7 @@ test("les champs obligatoires expliquent le blocage et les précisions restent f
     return route.fulfill({ contentType: "application/json", body: "{}" });
   });
   await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Brouillon isolé</title>" }));
-  await page.goto("/");
+  await page.goto("/?utm_source=atelier-test&utm_campaign=demande-verif");
   await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByLabel("Entreprise", { exact: true })).not.toBeVisible();
@@ -116,5 +116,6 @@ test("les champs obligatoires expliquent le blocage et les précisions restent f
   ]);
   await popup.waitForURL(/wa\.me\/33651664068/);
   expect(captured).toMatchObject({ prenom: "Julien", telephone: "06 12 34 56 78", entreprise: "Entreprise de démonstration", metier: "Électricien" });
+  expect(captured).toMatchObject({ page: "/", utm_source: "atelier-test", utm_campaign: "demande-verif" });
   await popup.close();
 });

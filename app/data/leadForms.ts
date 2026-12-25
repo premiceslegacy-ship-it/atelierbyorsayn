@@ -1,15 +1,13 @@
 /**
- * Toutes les captures passent par la base Notion "Website Leads Atelier".
- * "Source" distingue le canal (Ads, Organique, Home, Autre) ; "Offre" distingue
- * ce qui a motivé le clic (Clé en main, abonnement, page métier, blog, home).
- * Les deux ensemble qualifient la valeur du lead sans jamais isoler une base à part.
+ * Les captures du formulaire rejoignent directement l'app Orsayn.
+ * « Source » indique le canal ; « Offre » indique ce qui a motivé le clic.
  */
 export type LeadFormConfig = {
   /** Toujours "general" : conservé pour compat avec le payload envoyé au serveur. */
   key: "general";
-  /** Valeur écrite dans la propriété "Source" de la base Notion (le canal). */
+  /** Valeur du canal d'acquisition. */
   source: string;
-  /** Valeur écrite dans la propriété "Offre" de la base Notion (l'intention). */
+  /** Offre qui a motivé le clic. */
   offer: string;
   /**
    * Métier pré-sélectionné dans le champ "Métier".
@@ -21,9 +19,7 @@ export type LeadFormConfig = {
 };
 
 /**
- * Métiers du site, tels qu'affichés dans le champ "Métier" de la base générale.
- * Inclut les sous-métiers métallerie (ex-base Ads dédiée, désormais fusionnée ici).
- * L'ordre et les libellés doivent correspondre aux options de la base Notion.
+ * Métiers du formulaire Atelier. L'ordre et les libellés correspondent aux choix affichés.
  */
 export const SITE_METIERS = [
   "Électricien",
@@ -73,11 +69,11 @@ export const HOME_LEAD_CONFIG: LeadFormConfig = {
   offer: "Home",
 };
 
-/** Config de capture pour l'offre clé en main (2 500 €). Le libellé envoyé est l'option Notion existante, figée à l'ancien prix. */
+/** Config de l'offre clé en main, au prix actuel de 2 500 €. */
 export const SETUP_LEAD_CONFIG: LeadFormConfig = {
   key: "general",
   source: "Organique",
-  offer: "Clé en main (3 000 €)",
+  offer: "Clé en main (2 500 €)",
 };
 
 /** Variante de SETUP_LEAD_CONFIG avec le métier pré-sélectionné, pour une page métier. */

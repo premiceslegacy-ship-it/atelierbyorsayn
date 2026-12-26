@@ -1,10 +1,7 @@
-.page { --paper: #fbfaf8; --paper-deep: #ece7dc; --ink: #080807; --muted: #5f5e66; --orange: #ff9f1c; --orange-ink: #8d4800; background: #fbfaf8; color: var(--ink); font-size: 17px; line-height: 1.5; }
-.page :where(h1, h2, h3, p, figure, ol) { margin: 0; }
-.page h2 { font-size: clamp(32px, 3.8vw, 50px); font-weight: 550; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
-.page :focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 4px; }
-.noteRef { margin-left: 3px; font-size: .33em; font-weight: 500; letter-spacing: 0; vertical-align: super; line-height: 0; }
-.noteRef a { color: #5e5a52; }
-.notes { padding: 0 var(--site-gutter) 32px; background: #fbfaf8; }
-.notes ol { display: grid; gap: 8px; padding-left: 18px; color: #56534d; font-size: var(--site-small); line-height: 1.5; }
-.notes li:target { color: var(--ink); }
-@media (max-width: 600px) { .notes { padding: 24px var(--site-gutter) 28px; } }
+.page { background: var(--at-paper); color: var(--at-ink); font-size: 17px; line-height: 1.47; letter-spacing: -.011em; }
+:where(.page) :where(h1, h2, h3, p, figure, dl, dd) { margin: 0; }
+:where(.page) :where(ul) { margin: 0; padding: 0; list-style: none; }
+.page :focus-visible { outline: 3px solid var(--at-amber-ink); outline-offset: 3px; }
+.notes { width: var(--site-width); margin: 0 auto; padding: 32px 0 40px; }
+.notes ol { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--at-ink-3); font-size: 12px; line-height: 1.4; }
+.notes li:target { color: var(--at-ink); }

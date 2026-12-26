@@ -11,6 +11,7 @@ import { getMetierLeadConfig, getSetupLeadConfig } from "../data/leadForms";
 import { Closing } from "../components/home/Closing";
 import { Faq } from "../components/home/Faq";
 import { Hero } from "../components/home/Hero";
+import { LivingQuote } from "../components/home/LivingQuote";
 import { Features, Steps } from "../components/home/TradeSections";
 import { htQuote, tradeDemoJobs } from "../components/home/demo";
 import { METIER_COMMON_FAQ } from "../data/home";
@@ -78,16 +79,16 @@ export default function MetierRoute() {
   ];
   return (
     <OpenLeadModalContext.Provider value={setLeadModalSource}>
-      <SiteShell onWhatsAppClick={() => setLeadModalSource("navbar")}>
+      <SiteShell night onWhatsAppClick={() => setLeadModalSource("navbar")}>
         <StructuredData data={schema} />
         <main className={h.page}>
           <Hero
             titleId="trade-title"
             title={<>{metier.hero.headline} <em>{metier.hero.accent}</em></>}
             text={metier.hero.subheadline}
-            quote={quote}
-            jobs={tradeDemoJobs(metier.slug, metier.metier, quote)}
-          />
+          >
+            <div className={h.demo}><LivingQuote jobs={tradeDemoJobs(metier.slug, metier.metier, quote)} initialQuote={quote} /></div>
+          </Hero>
           <Features copy={metier.vignettes} quote={quote} />
           <Steps />
           <div className={h.pricingBand}><Pricing sourceSuffix={metier.slug} /></div>

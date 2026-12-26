@@ -1,10 +1,9 @@
-import { useState } from "react";
-import { Link } from "react-router";
-import { ArrowUp, Check, Mic } from "lucide-react";
-import { metiers } from "@legacy/data/metiers";
-import { MARTIN_QUOTE, euro } from "./demo";
+import { useState, type PointerEvent } from "react";
+import { ArrowUp, Check } from "lucide-react";
+import { MARTIN_QUOTE } from "./demo";
 import { Section } from "./Section";
-import { FolderIcon, PdfIcon } from "./FileIcons";
+import { SarahAvatar } from "./SarahAvatar";
+import { useDepth } from "./useDepth";
 import s from "./Follow.module.css";
 
 const BUDGET = MARTIN_QUOTE.section;
@@ -13,6 +12,42 @@ const LABOUR = 384;
 const TICKS = 48;
 const eur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const pct = new Intl.NumberFormat("fr-FR", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const WEEK = [
+  { day: "LUN.", date: "7", task: "Préparation", who: ["julien", "marc"], start: 0 },
+  { day: "MAR.", date: "8", task: "Réseaux d’eau", who: ["marc"], start: 1 },
+  { day: "MER.", date: "9", task: "Faïence", who: ["julien"], start: 0 },
+] as const;
+const HOURS = [{ id: "julien", name: "Julien" }, { id: "marc", name: "Marc" }] as const;
+/** Les initiales en rond, comme dans l'app : aucun portrait inventé. */
+const TEAM = { julien: "JD", marc: "MD" } as const;
+
+function Initials({ id }: { id: keyof typeof TEAM }) {
+  return <span className={s.initials} data-person={id} aria-label={id === "marc" ? "Marc" : "Julien"} role="img">{TEAM[id]}</span>;
+}
+
+/** Le liseré d’ambre suit le pointeur d’une carte à l’autre, sur ce bento seulement. */
+function light(event: PointerEvent<HTMLDivElement>) {
+  for (const card of event.currentTarget.children as HTMLCollectionOf<HTMLElement>) {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--x", `${event.clientX - box.left}px`);
+    card.style.setProperty("--y", `${event.clientY - box.top}px`);
+  }
+}
+
+/** Sur place : le chantier sur iPhone, l'heure et la météo à la montre (Atelier n'a pas d'app Watch). */
+function OnSite() {
+  return (
+    <article className={`${s.card} ${s.onsite}`}>
+      <h3>Le chantier dans la poche, <span>tâches, photos et heures.</span></h3>
+      <div className={s.devices}>
+        <img className={s.phone} src="/images/home/iphone-chantier-720.webp" width="720" height="1472" loading="lazy" decoding="async"
+          alt="Atelier sur iPhone : le chantier d'exemple Peinture du salon à Nantes, avancé à 33 %, avec son budget et ses travaux." />
+        <img className={s.watch} src="/images/home/watch-meteo-440.webp" width="440" height="667" loading="lazy" decoding="async"
+          alt="Apple Watch affichant 8:09 et la météo à Nantes : 8 degrés, éclaircies." />
+      </div>
+    </article>
+  );
+}
 
 /** La marge en cadran de traits : on tire les achats, les traits répondent. La cible de 30 % est marquée. */
 function Margin() {
@@ -22,75 +57,82 @@ function Margin() {
   const below = ratio < 0.3;
   return (
     <article className={`${s.card} ${s.margin}`} data-below={below || undefined}>
-      <h3>Marge</h3>
+      <h3>La marge, <span>avant la fin du chantier.</span></h3>
+      <img className={s.proof} src="/images/home/jours.webp" width="1200" height="723" loading="lazy" decoding="async" alt="Trois gobelets marqués mercredi, jeudi et vendredi à côté d’une étiquette de 1 080 € : exemple de temps passé oublié au devis." />
+      <div className={s.glass}>
       <div className={s.dial}>
         <svg viewBox="0 0 220 130" aria-hidden="true">
           {Array.from({ length: TICKS + 1 }, (_, i) => {
             const angle = Math.PI - (Math.PI * i) / TICKS;
             const target = i === Math.round(TICKS * 0.6);
             const inner = target ? 76 : 84;
-            return <line key={i} x1={110 + inner * Math.cos(angle)} y1={116 - inner * Math.sin(angle)} x2={110 + 104 * Math.cos(angle)} y2={116 - 104 * Math.sin(angle)} data-lit={i <= lit || undefined} data-target={target || undefined} />;
+            const [dx, dy] = [Math.cos(angle), Math.sin(angle)].map((v) => Math.round(v * 1000) / 1000);
+            return <line key={i} x1={110 + inner * dx} y1={116 - inner * dy} x2={110 + 104 * dx} y2={116 - 104 * dy} data-lit={i <= lit || undefined} data-target={target || undefined} />;
           })}
         </svg>
-        <p role="status">{pct.format(ratio)}<small>{below ? "sous 30 %" : "au-dessus de 30 %"}</small></p>
+        <p role="status">{pct.format(ratio)}<small>{below ? "sous la cible de 30 %" : "cible de 30 % tenue"}</small></p>
       </div>
       <label className={s.slider}>
         <span>Achats<output>{eur.format(bought)}</output></span>
         <input type="range" min={1800} max={3600} step={50} value={bought} onChange={(event) => setBought(Number(event.target.value))} />
       </label>
+      </div>
     </article>
   );
 }
 
-function Sarah() {
+function Relance() {
   const [sent, setSent] = useState(false);
   return (
-    <article className={`${s.card} ${s.sarah}`}>
-      <h3>Sarah</h3>
+    <article className={`${s.card} ${s.relance}`}>
+      <h3>Sarah prépare la relance, <span>vous l’envoyez.</span></h3>
+      <img className={s.queue} src="/images/home/plan-suivi.webp" width="1236" height="352" loading="lazy" decoding="async" alt="Suivi prioritaire dans Atelier : les devis D-003 de Studio Millet, 3 124 €, et D-004 d’Atelier Lenoir, 4 411 €, sont sans réponse." />
       <div className={s.draft}>
-        <p>Bonjour Sophie, avez-vous pu regarder le devis DEV-2026-001 ?</p>
-        <button type="button" onClick={() => setSent(!sent)} data-sent={sent || undefined}>
-          {sent ? <Check aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}{sent ? "Envoyée (exemple)" : "Envoyer la relance"}
-        </button>
+        <SarahAvatar state={sent ? "idle" : "thinking"} size={48} />
+        <p><small>À Studio Millet, devis D-003</small>Bonjour, avez-vous pu regarder le devis du 26 ?</p>
       </div>
-      <div className={s.composer}>
-        <span>Relance Sophie</span>
-        <i aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <b key={i} style={{ height: `${30 + ((i * 47) % 70)}%`, animationDelay: `${i * 70}ms` }} />)}</i>
-        <em aria-hidden="true"><Mic /></em>
-      </div>
+      <button type="button" onClick={() => setSent(!sent)} data-sent={sent || undefined}>
+        {sent ? <Check aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}{sent ? "Envoyée (exemple)" : "Envoyer la relance"}
+      </button>
     </article>
   );
 }
 
-function Supplier() {
-  return (
-    <article className={`${s.card} ${s.supplier}`}>
-      <h3>Factures fournisseurs</h3>
-      <div className={s.flow} role="img" aria-label="La facture plomberie-rhone.pdf est répartie : 600 € HT sur la cuisine Martin, 400 € HT sur la salle de bain Martin.">
-        <figure className={s.file}><PdfIcon /><figcaption>plomberie-rhone.pdf</figcaption></figure>
-        <div className={s.folders}>
-          <figure><FolderIcon /><figcaption>Cuisine<b>600 €</b></figcaption></figure>
-          <figure><FolderIcon /><figcaption>Salle de bain<b>400 €</b></figcaption></figure>
-        </div>
-      </div>
-    </article>
-  );
-}
-
+/** La semaine comme dans Calendrier : une colonne par jour, un bloc par tâche, les visages de l'équipe. */
 function Planning() {
-  const days = [
-    { day: "LUN.", date: "7", task: "Préparation et relevé" },
-    { day: "MAR.", date: "8", task: "Pose des réseaux" },
-    { day: "MER.", date: "9", task: "Faïence" },
-  ];
   return (
     <article className={`${s.card} ${s.planning}`}>
-      <h3>Planning</h3>
-      <ul>
-        {days.map((entry, index) => (
+      <h3>L’équipe sait où aller, <span>créneau par créneau.</span></h3>
+      <ol>
+        {WEEK.map((entry) => (
           <li key={entry.date}>
-            <span className={s.calendar} aria-hidden="true"><b>{entry.day}</b><strong>{entry.date}</strong></span>
-            <p><span>{entry.task}</span><small>{index === 1 ? "Marc, 8 h" : "Julien et Marc, 8 h"}</small></p>
+            <p className={s.day}><b>{entry.day}</b><strong>{entry.date}</strong></p>
+            <div className={s.lane}>
+              <p className={s.event} data-start={entry.start}>
+                <span>{entry.task}</span>
+                <small>8 h</small>
+                <span className={s.faces}>{entry.who.map((id) => <Initials key={id} id={id} />)}</span>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </article>
+  );
+}
+
+function Hours() {
+  return (
+    <article className={`${s.card} ${s.hours}`}>
+      <h3>Chaque heure pointée, <span>rangée sur son chantier.</span></h3>
+      <p className={s.total}>16 h<small>Maison Martin, cette semaine</small></p>
+      <ul>
+        {HOURS.map((person) => (
+          <li key={person.id}>
+            <Initials id={person.id} />
+            <span>{person.name}</span>
+            <i aria-hidden="true" />
+            <b>8 h</b>
           </li>
         ))}
       </ul>
@@ -98,46 +140,17 @@ function Planning() {
   );
 }
 
-function EInvoice() {
-  return (
-    <article className={`${s.card} ${s.einvoice}`}>
-      <h3>Factur-X</h3>
-      <div className={s.invoice}>
-        <PdfIcon large />
-        <span className={s.badge}>Factur-X</span>
-      </div>
-      <p className={s.amount}>FAC-2026-014<b>{euro(MARTIN_QUOTE.total)}</b></p>
-    </article>
-  );
-}
-
-/** Sur place : l'app sur iPhone avec un chantier d'exemple, l'heure et la météo à la montre (Atelier n'a pas d'app Watch). */
-function OnSite() {
-  return (
-    <article className={`${s.card} ${s.onsite}`}>
-      <h3>Chantier</h3>
-      <img className={s.phone} src="/images/home/iphone-chantier-720.webp" width="720" height="1472" loading="lazy" decoding="async"
-        alt="Atelier sur iPhone : le chantier d'exemple Peinture du salon à Nantes, avancé à 33 %, avec son budget et ses travaux." />
-      <img className={s.watch} src="/images/home/watch-meteo-440.webp" width="440" height="667" loading="lazy" decoding="async"
-        alt="Apple Watch affichant 8:09 et la météo à Nantes : 8 degrés, éclaircies." />
-    </article>
-  );
-}
-
 export function Follow() {
+  const depth = useDepth<HTMLDivElement>();
   return (
-    <Section name="Suivre" title={<>La marge, les heures, <span>les factures.</span></>}>
-      <div className={s.grid}>
-        <Margin />
-        <Sarah />
+    <Section id="suivre" title={<>Après la signature, <span>chaque chantier reste sous vos yeux.</span></>}>
+      <div ref={depth} className={s.grid} onPointerMove={light}>
         <OnSite />
-        <Supplier />
+        <Margin />
+        <Relance />
         <Planning />
-        <EInvoice />
+        <Hours />
       </div>
-      <nav className={s.trades} aria-label="Atelier par métier">
-        {metiers.map((metier) => <Link key={metier.slug} to={`/${metier.slug}`}>{metier.metier}</Link>)}
-      </nav>
     </Section>
   );
 }

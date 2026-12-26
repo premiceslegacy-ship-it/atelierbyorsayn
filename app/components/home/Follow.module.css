@@ -1,82 +1,99 @@
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
-.card { display: flex; flex-direction: column; min-height: 400px; padding: 28px; border-radius: 22px; background: #f3f0ea; overflow: hidden; }
-.card h3 { margin: 0; font-size: 17px; font-weight: 550; letter-spacing: -.01em; }
+/* Bento à la manière d'apple.com : une carte pleine largeur, puis des moitiés. Le texte en haut, l'objet ancré en bas. */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--at-gap); }
+.card { composes: card from "./Section.module.css"; display: flex; flex-direction: column; min-width: 0; padding: 36px; }
+/* Jeu de bordure : un filet d'ambre qui éclaire le contour près du pointeur. */
+@media (hover: hover) {
+  .card::before { content: ""; position: absolute; inset: -1px; z-index: 2; padding: 1.5px; border-radius: inherit; background: radial-gradient(240px circle at var(--x, -400px) var(--y, -400px), var(--at-amber), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: 0; transition: opacity .32s ease; pointer-events: none; }
+  .grid:hover .card::before { opacity: 1; }
+}
 
-.margin { grid-column: span 7; }
-.dial { position: relative; width: min(440px, 100%); margin: auto auto 16px; }
+/* L'aube d'un jour de chantier, les appareils entiers posés au bord bas. */
+.card.onsite { grid-column: span 12; flex-direction: row; gap: 24px; min-height: 640px; color: var(--at-chalk); --inner: rgb(248 242 234 / .1); --edge: linear-gradient(165deg, rgb(248 242 234 / .3), rgb(248 242 234 / .04) 45%, rgb(255 159 28 / .6)); --face: radial-gradient(60% 80% at 72% 108%, rgb(255 170 60 / .95), rgb(160 60 8 / .7) 45%, transparent 75%), linear-gradient(170deg, var(--at-night), #2a1406 70%); }
+.onsite h3 { max-width: 10em; align-self: flex-start; }
+.card.onsite h3 span { color: var(--at-soft-night); }
+.devices { position: relative; flex: 1; align-self: stretch; min-height: 568px; }
+.phone { position: absolute; bottom: 0; left: 50%; width: auto; height: 100%; transform: perspective(1400px) translate3d(calc(-64% + var(--mx, 0) * -8px), calc(var(--sc, 0) * 26px), 0) rotateY(calc(8deg + var(--mx, 0) * 5deg)); filter: drop-shadow(0 36px 34px rgb(20 8 0 / .5)); }
+.watch { position: absolute; bottom: 8%; left: 50%; width: auto; height: 46%; transform: perspective(900px) translate3d(calc(22% + var(--mx, 0) * -28px), calc(var(--sc, 0) * 64px), 0) rotateY(calc(-14deg + var(--mx, 0) * 8deg)); filter: drop-shadow(0 26px 24px rgb(20 8 0 / .5)); }
+
+/* La marge, de nuit : le cadran s'allume comme un tableau de bord. */
+.card.margin { grid-column: span 6; color: var(--at-chalk); --inner: rgb(248 242 234 / .08); --edge: linear-gradient(165deg, rgb(248 242 234 / .28), rgb(248 242 234 / .04) 45%, rgb(255 159 28 / .45)); --face: linear-gradient(#0f0c0a, #0f0c0a); }
+.card.margin h3 { position: relative; z-index: 1; }
+.card.margin h3 span { color: var(--at-soft-night); }
+/* La preuve en volume derrière, le cadran sur une plaque de verre devant. */
+.proof { display: block; width: calc(100% + 72px); max-width: none; margin: 4px -36px 0; transform: scale(1.04) translate3d(calc(var(--mx, 0) * -10px), calc(var(--sc, 0) * 14px), 0); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); }
+.glass { position: relative; z-index: 1; margin: -72px -12px -12px; padding: 4px 24px 16px; border-radius: 24px; background: rgb(28 22 16 / .66); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: 0 0 0 1px rgb(248 242 234 / .14), 0 -20px 40px -30px rgb(0 0 0 / .8); transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--sc, 0) * -10px), 0); }
+.dial { position: relative; width: min(280px, 100%); margin: 0 auto 8px; padding-top: 12px; }
 .dial svg { display: block; width: 100%; }
-.dial line { stroke: #d9d3c9; stroke-width: 3; stroke-linecap: round; transition: stroke .2s; }
-.dial line[data-lit] { stroke: #151311; }
-.margin[data-below] .dial line[data-lit] { stroke: #e0542a; }
-.dial line[data-target] { stroke: #ff9f1c; stroke-width: 4; }
-.dial p { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; font-size: clamp(36px, 4vw, 56px); font-weight: 450; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.dial p small { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #13703a; }
-.margin[data-below] .dial p small { color: #b42318; }
+.dial line { stroke: rgb(248 242 234 / .16); stroke-width: 3; stroke-linecap: round; transition: stroke .2s; }
+.dial line[data-lit] { stroke: var(--at-amber); }
+.margin[data-below] .dial line[data-lit] { stroke: #ff6a3d; }
+.dial line[data-target] { stroke: var(--at-chalk); stroke-width: 4; }
+.dial p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; font-size: 40px; font-weight: 500; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.dial p small { display: block; margin-top: 8px; color: #7ad99a; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.margin[data-below] .dial p small { color: #ff9d80; }
 .slider { display: block; }
-.slider span { display: flex; justify-content: space-between; font-size: 13.5px; color: #6b645b; }
-.slider output { font-weight: 600; color: #151311; font-variant-numeric: tabular-nums; }
-.slider input { width: 100%; height: 44px; accent-color: #151311; cursor: ew-resize; }
+.slider span { display: flex; justify-content: space-between; color: var(--at-chalk-2); font-size: 14px; }
+.slider output { color: var(--at-chalk); font-weight: 500; font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; height: 44px; margin: 0; accent-color: var(--at-amber); cursor: ew-resize; }
+.margin :focus-visible { outline-color: var(--at-amber-light); }
 
-/* Sarah : la demande, la relance prête, et le champ qui écoute, halo d'ambre autour. */
-.sarah { grid-column: span 5; background: #151311; color: #fff; }
-.draft { margin: auto 0 16px; padding: 20px; border-radius: 18px; background: #fffdfa; color: #151311; }
-.draft p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
-.draft button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #151311; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
-.draft button[data-sent] { background: #e5f6ea; color: #13703a; }
-.draft button svg { width: 16px; height: 16px; }
-.composer { position: relative; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 8px 8px 20px; border-radius: 999px; background: #241f1a; }
-.composer::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; background: conic-gradient(from 90deg, #ff9f1c, #ffd28a, #c2560b, #ff9f1c); filter: blur(14px); opacity: .7; animation: breathe 3s ease-in-out infinite; }
-.sarah { isolation: isolate; }
-@keyframes breathe { 50% { opacity: .35; } }
-.composer span { flex: 1; font-size: 15px; }
-.composer i { display: flex; align-items: center; gap: 2px; height: 22px; }
-.composer b { width: 2.5px; border-radius: 2px; background: #ffc77d; animation: voice 1s ease-in-out infinite alternate; }
-@keyframes voice { from { transform: scaleY(.35); } }
-.composer em { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ff9f1c; color: #1c0f00; }
-.composer svg { width: 20px; height: 20px; }
+/* La relance : le brouillon de Sarah, avec son visage, un seul geste. */
+.card.relance { grid-column: span 6; align-items: flex-start; --face: linear-gradient(175deg, #fffaf2, #fff0da); }
+/* La liste réelle de l'app, penchée : le brouillon de Sarah vient devant. */
+.queue { display: block; width: 100%; height: auto; margin: auto 0 0; flex: none; border-radius: 3% / 10%; box-shadow: 0 30px 44px -28px rgb(90 50 0 / .5), 0 0 0 1px rgb(31 30 27 / .05); transform: perspective(900px) rotateX(calc(22deg + var(--sc, 0) * 8deg)) rotateY(calc(var(--mx, 0) * 5deg)); transform-origin: 50% 100%; }
+.draft { position: relative; display: flex; align-items: flex-start; gap: 16px; align-self: stretch; margin: 0 0 24px; padding-top: 16px; transform: translate3d(calc(var(--mx, 0) * -8px), calc(var(--sc, 0) * -10px), 0); }
+.draft p { flex: 1; margin: 0; padding: 16px 20px; border-radius: 6px 22px 22px 22px; background: #fff; box-shadow: 0 18px 40px -28px rgb(90 50 0 / .45); font-size: 17px; line-height: 1.47; }
+.draft small { display: block; margin-bottom: 4px; color: var(--at-ink-3); font-size: 12px; }
+.relance button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: auto; margin-left: 64px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--at-ink); color: #fff; font: 500 17px/1 "Geist", sans-serif; cursor: pointer; transition: background-color .32s ease, transform .1s linear; }
+.relance button:active { transform: scale(.97); }
+.relance button[data-sent] { background: #e4f4e9; color: var(--at-green); }
+.relance button svg { width: 18px; height: 18px; }
 
-.supplier { grid-column: span 4; }
-.flow { display: flex; flex-direction: column; align-items: center; gap: 28px; margin: auto 0 0; }
-.flow figure { margin: 0; text-align: center; }
-.file figcaption { margin-top: 10px; font-size: 13px; color: #6b645b; }
-.folders { display: flex; justify-content: center; gap: 28px; }
-.folders figcaption { margin-top: 8px; font-size: 13px; color: #6b645b; }
-.folders b { display: block; margin-top: 2px; font-size: 16px; color: #151311; font-variant-numeric: tabular-nums; }
+.card.planning { grid-column: span 7; }
+.planning ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid #ece8df; }
+.planning li { min-width: 0; padding: 12px 6px 0; }
+.planning li + li { border-left: 1px solid #ece8df; }
+.day { display: flex; align-items: baseline; gap: 6px; margin: 0 0 10px; }
+.day b { color: #c2281c; font-size: 12px; font-weight: 600; }
+.day strong { font-size: 24px; font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+.lane { display: grid; grid-template-rows: 28px 1fr; height: 176px; background: repeating-linear-gradient(180deg, transparent 0 27px, #f1ede5 27px 28px); }
+.event { grid-row: 1 / -1; display: flex; flex-direction: column; margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: #fff0da; color: #5a2e00; font-size: 14px; font-weight: 500; line-height: 1.29; }
+.event[data-start="1"] { grid-row: 2; background: #ffe2b4; }
+.event small { font-size: 12px; font-weight: 400; }
+.faces { display: flex; margin-top: auto; }
+.initials { display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e9e5dd; color: #55524b; font-size: 12px; font-weight: 600; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+.initials[data-person="marc"] { background: #ffe0b0; color: #6b3a00; }
+.faces .initials + .initials { margin-left: -6px; }
 
-.planning { grid-column: span 4; background: #fff; box-shadow: inset 0 0 0 1px #ece7df; }
-.planning ul { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-.planning li { display: flex; align-items: center; gap: 16px; }
-.calendar { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 6px 16px -8px rgba(0, 0, 0, .25); }
-.calendar b { font-size: 11px; font-weight: 700; color: #ff3b30; }
-.calendar strong { font-size: 27px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
-.planning p { margin: 0; font-size: 15px; font-weight: 550; }
-.planning small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #8b857d; }
+.card.hours { grid-column: span 5; --face: linear-gradient(180deg, #fff, #fff6e8); }
+.total { margin: auto 0 0; padding-top: 32px; font-size: 80px; font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
+.total small { display: block; color: var(--at-ink-2); font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.29; }
+.hours ul { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.hours li { display: grid; grid-template-columns: 36px 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 14px; }
+.hours li .initials { width: 36px; height: 36px; font-size: 14px; }
+.hours li i { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--at-amber) 50%, #f1e6d3 50%); }
+.hours li b { font-weight: 500; }
 
-.einvoice { grid-column: span 4; background: linear-gradient(180deg, #2a1a0c, #120b05); color: #fff; }
-.invoice { position: relative; align-self: center; margin: auto 0 0; }
-.badge { position: absolute; right: -34px; top: 56px; padding: 7px 14px; border-radius: 999px; background: #151311; color: #ffc77d; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 1.5px rgba(255, 199, 125, .6), 0 12px 24px -10px rgba(0, 0, 0, .6); }
-.amount { display: flex; justify-content: space-between; align-items: baseline; margin: auto 0 0; padding-top: 20px; font-size: 13px; color: #c9bfb4; }
-.amount b { font-size: 18px; color: #fff; font-variant-numeric: tabular-nums; }
-
-/* Sur place : les appareils montent du bas de la carte, la montre passe devant le téléphone. */
-.onsite { grid-column: span 12; position: relative; height: 600px; background: linear-gradient(180deg, #fbf9f5, #efe8dc); }
-.phone { position: absolute; top: 40px; left: calc(50% - 250px); width: 340px; height: auto; }
-.watch { position: absolute; top: 160px; left: calc(50% + 56px); width: 240px; height: auto; filter: drop-shadow(0 28px 28px rgba(40, 24, 8, .28)); }
-
-.trades { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 32px; }
-.trades a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: #6b645b; }
-.trades a:hover { background: #f1eee8; color: #151311; }
-
-@media (max-width: 1040px) {
-  .margin, .sarah { grid-column: span 12; }
-  .supplier, .planning, .einvoice { grid-column: span 6; }
-  .einvoice { grid-column: span 12; }
+@media (max-width: 1068px) {
+  .card.margin, .card.relance { grid-column: span 6; }
+  .card.planning, .card.hours { grid-column: span 12; }
+  .card.onsite { min-height: 0; }
 }
-@media (max-width: 700px) {
-  .card { padding: 22px; min-height: 360px; }
-  .supplier, .planning { grid-column: span 12; }
-  .onsite { height: 500px; }
-  .phone { top: 60px; left: 12px; width: 242px; }
-  .watch { top: auto; left: auto; right: 2px; bottom: 18px; width: 148px; }
+@media (max-width: 760px) {
+  .card { padding: 24px; }
+  .card.onsite { flex-direction: column; }
+  .devices { flex: none; min-height: 470px; }
+  .phone { left: 0; transform: perspective(900px) translateY(calc(var(--sc, 0) * 14px)) rotateY(8deg); }
+  .watch { left: auto; right: -12px; bottom: 6%; height: 40%; transform: perspective(700px) translateY(calc(var(--sc, 0) * 36px)) rotateY(-12deg); }
+  .proof { width: calc(100% + 48px); margin: 4px -24px 0; }
+  .glass { margin: -40px -12px -12px; padding: 4px 16px 12px; }
+  .card.margin, .card.relance { grid-column: span 12; }
+  .draft { padding-top: 24px; gap: 12px; }
+  .relance button { margin-left: 0; align-self: stretch; justify-content: center; }
+  .planning ol { margin-inline: -10px; }
+  .planning li { padding: 10px 4px 0; }
+  .event { padding: 8px; font-size: 12px; }
+  .total { font-size: 56px; }
 }
-@media (prefers-reduced-motion: reduce) { .composer::before, .composer b { animation: none; } .dial line { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dial line, .relance button, .card::before { transition: none; } .proof, .glass, .draft { transform: none; } .queue { transform: perspective(900px) rotateX(16deg); } }
+@media (prefers-reduced-transparency: reduce) { .glass { background: #1c1610; -webkit-backdrop-filter: none; backdrop-filter: none; } }

@@ -50,13 +50,14 @@ test("la démo du devis se rejoue en local, sans appel API", async ({ page }) =>
   await page.goto("/");
   const demo = page.getByRole("group", { name: "Démonstration locale du devis" });
   const status = demo.getByRole("status");
-  await demo.getByRole("group", { name: "Exemples de chantier" }).getByRole("button", { name: "Peinture", exact: true }).click();
+  const next = demo.getByRole("button", { name: "Un autre chantier" });
+  await next.click();
   await expect(status).toContainText("Vous parlez");
   await expect(status).toContainText("Total 1 972,00 €", { timeout: 8000 });
   await expect(status).toContainText("Devis signé, sans envoi réel", { timeout: 12000 });
   expect(apiCalls).toEqual([]);
-  // Le même chantier rejoue la dictée, au clavier aussi.
-  await demo.getByRole("button", { name: "Peinture", exact: true }).focus();
+  // Le chantier suivant redicte, au clavier aussi.
+  await next.focus();
   await page.keyboard.press("Enter");
   await expect(status).toContainText("Vous parlez");
 });

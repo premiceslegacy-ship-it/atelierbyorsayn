@@ -1,13 +1,17 @@
-.hero { padding: 140px var(--site-gutter) 40px; }
-.copy { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 56px; }
-.copy h1 { margin: 0; max-width: 18ch; font-size: clamp(36px, 4.2vw, 56px); font-weight: 550; letter-spacing: -.038em; line-height: 1.06; color: #151311; text-wrap: balance; }
-.copy h1 em { font-style: normal; color: #a19a91; }
-.copy p { margin: 22px 0 0; font-size: 18px; line-height: 1.5; color: #6b645b; }
-.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 30px; }
-.actions > a:last-child { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; font-size: 15px; font-weight: 550; color: #151311; }
-.actions > a:last-child svg { width: 17px; height: 17px; color: #b45309; }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 120px var(--site-gutter) 0; color: var(--at-chalk); }
+.hero .sky { z-index: -1; --vf-a: #100b07; --vf-b: #8a3303; --vf-c: #ffa42a; --vf-d: #f8f7f3; }
+.copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero .copy h1 { max-width: 16em; margin: 0; font-size: var(--at-display); font-weight: 500; letter-spacing: -.032em; line-height: 1.08; text-wrap: balance; }
+.copy h1 em { display: block; color: var(--at-amber-light); font-style: normal; }
+.hero .copy p { max-width: 27em; margin: 20px 0 0; color: rgb(248 242 234 / .8); font-size: 19px; line-height: 1.47; letter-spacing: -.008em; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; margin-top: 28px; }
+.actions > a:last-child { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; color: var(--at-chalk); font-size: 17px; font-weight: 500; }
+.actions > a:last-child:hover { color: var(--at-amber-light); }
+.actions > a:last-child svg { width: 18px; height: 18px; }
+.hero :focus-visible { outline: 3px solid var(--at-amber-light); outline-offset: 3px; }
+
 @media (max-width: 760px) {
-  .hero { padding-top: 104px; }
-  .copy { margin-bottom: 36px; }
-  .actions { flex-direction: column; }
+  .hero { padding-top: 84px; }
+  .hero .copy p { margin-top: 14px; font-size: 17px; }
+  .actions { flex-direction: column; margin-top: 20px; }
 }

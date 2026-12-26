@@ -1,0 +1,22 @@
+/* La fenêtre sort de l'aube : halo d'ambre derrière, perspective, verre et blocs à des profondeurs différentes. */
+.stage { position: relative; width: min(1120px, 100%); margin: 64px auto 0; isolation: isolate; perspective: 1700px; perspective-origin: 50% 30%; }
+.stage::before { content: ""; position: absolute; inset: -12% -8% 30%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 190 92 / .55), transparent); filter: blur(30px); }
+.stage::after { content: ""; position: absolute; right: -160px; bottom: -40px; left: -160px; z-index: 2; height: 40%; background: linear-gradient(180deg, rgb(248 247 243 / 0), rgb(248 247 243 / .75) 55%, var(--at-paper) 88%); pointer-events: none; }
+.window { position: relative; transform-origin: 50% 0; transform-style: preserve-3d; transform: rotateX(calc(var(--sc, .4) * 16deg + 2deg)) rotateY(calc(var(--mx, 0) * 3.5deg)); }
+.glass { position: absolute; inset: -14px; border-radius: 30px; background: rgb(248 242 234 / .16); box-shadow: 0 0 0 1px rgb(248 242 234 / .28), inset 0 0 0 1px rgb(255 255 255 / .2), 0 90px 150px -50px rgb(40 14 0 / .75); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transform: translateZ(-60px); }
+.screen { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgb(248 242 234 / .5), 0 40px 70px -40px rgb(16 11 7 / .6); }
+.lift { position: absolute; display: block; height: auto; box-shadow: 0 34px 50px -20px rgb(40 16 0 / .5), 0 0 0 1px rgb(255 255 255 / .55); }
+.dictation { top: 23.89%; left: 22.5%; width: 72.22%; border-radius: 1.73% / 26%; transform: translate3d(calc(var(--mx, 0) * -8px), calc(var(--sc, .4) * 10px), 44px); }
+.invoiced { top: 40.33%; left: 67.08%; width: 27.64%; border-radius: 6% / 7.8%; transform: translate3d(calc(var(--mx, 0) * -18px), calc(var(--sc, .4) * 26px), 92px); box-shadow: 0 46px 60px -22px rgb(40 16 0 / .6), 0 0 0 1px rgb(248 242 234 / .22); }
+.handheld { display: none; }
+.screenshot { display: block; width: 100%; height: auto; }
+
+@media (max-width: 760px) {
+  .stage { width: min(300px, 82%); margin-top: 36px; perspective: 1100px; }
+  .stage::after { right: -60px; bottom: -20px; left: -60px; height: 30%; }
+  .window { display: none; }
+  .handheld { display: block; position: relative; transform-origin: 50% 0; transform-style: preserve-3d; transform: rotateX(calc(var(--sc, .3) * 18deg)) rotateY(-4deg); }
+  .phone { filter: drop-shadow(0 40px 40px rgb(30 10 0 / .5)); }
+  .dictationPhone { top: 32.6%; left: 8.9%; width: 82.2%; border-radius: 4.9% / 26%; transform: translate3d(0, calc(var(--sc, .3) * 8px), 38px) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .window { transform: rotateX(5deg); } .handheld { transform: none; } }

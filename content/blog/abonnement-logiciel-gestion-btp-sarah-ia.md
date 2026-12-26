@@ -59,7 +59,7 @@ Cette continuité change concrètement la façon de répondre à un client. [Ré
 
 Le choix entre Pro et Expert dépend surtout du volume d'échanges avec Sarah.
 
-- **Pro** convient à une entreprise avec un volume de devis et de relances modéré, où 120 échanges et 60 minutes de vocal par mois couvrent le rythme habituel.
+- **Pro** convient à une entreprise avec un volume de devis et de relances modéré, où 120 échanges et 120 minutes de dictée par mois couvrent le rythme habituel.
 - **Expert** convient à une entreprise avec un flux de devis plus soutenu, plusieurs chantiers en parallèle, ou qui veut garder une marge de manœuvre sans compter les échanges.
 
 Rien n'empêche de commencer par l'essai Pro, de mesurer l'usage réel pendant 7 jours, puis de passer à Expert si le volume constaté dépasse ce que Pro couvre.

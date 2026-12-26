@@ -2,13 +2,20 @@ import { useState, type ReactNode } from "react";
 import { buildWhatsAppUrl } from "../data/site";
 import { HOME_NOTES } from "../data/home";
 import { HOME_LEAD_CONFIG, SETUP_LEAD_CONFIG } from "../data/leadForms";
+import { useLiquidGlass } from "../lib/useLiquidGlass";
 import { SiteShell } from "./Shell";
 import { LeadCaptureModal } from "./LeadCaptureModal";
 import { Pricing } from "./Pricing";
 import { Hero } from "./home/Hero";
+import { AppHome } from "./home/AppHome";
+import { LivingQuote } from "./home/LivingQuote";
+import { Section } from "./home/Section";
+import { HOME_DEMO_JOBS } from "./home/demo";
+import { Trades } from "./home/Trades";
 import { Measure } from "./home/Measure";
 import { Send } from "./home/Send";
 import { Follow } from "./home/Follow";
+import { Invoices } from "./home/Invoices";
 import { Faq } from "./home/Faq";
 import { Closing } from "./home/Closing";
 import h from "./home/Landing.module.css";
@@ -24,14 +31,20 @@ function Notes() {
 export default function HomePage({ structuredData }: { structuredData?: ReactNode }) {
   const [leadModalSource, setLeadModalSource] = useState<string | null>(null);
   const isSetupLead = leadModalSource?.endsWith("-done-for-you") ?? false;
+  useLiquidGlass();
   return (
-    <SiteShell onWhatsAppClick={() => setLeadModalSource("navbar")}>
+    <SiteShell night onWhatsAppClick={() => setLeadModalSource("navbar")}>
       {structuredData}
       <main className={h.page}>
-        <Hero />
+        <Hero><AppHome /></Hero>
+        <Section id="produit" title={<>Dictez comme sur le chantier, <span>Sarah écrit le devis.</span></>}>
+          <LivingQuote jobs={HOME_DEMO_JOBS} initialQuote={HOME_DEMO_JOBS[0].quote} />
+        </Section>
+        <Trades />
         <Measure />
         <Send />
         <Follow />
+        <Invoices />
         <Pricing sourceNote={1} />
         <Faq />
         <Closing />

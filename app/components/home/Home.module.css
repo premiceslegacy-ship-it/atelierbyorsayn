@@ -39,3 +39,5 @@
   .vignetteCopy { padding: 18px 20px 22px; }
   .stepList { gap: 14px; }
 }
+/* La démo du métier, posée dans l'aube du hero. */
+.demo { width: min(1040px, 100%); margin: 56px auto 0; padding-bottom: 56px; }

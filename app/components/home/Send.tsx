@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from "react";
 import { MARTIN_QUOTE, euro } from "./demo";
 import { Section } from "./Section";
+import { SignPhone } from "./SignPhone";
+import { IPhone } from "./IPhone";
+import { TrialLink } from "./CTA";
+import { useSeen } from "./useSeen";
+import { useDepth } from "./useDepth";
 import s from "./Send.module.css";
 
 const NOTICES = [
@@ -9,48 +13,35 @@ const NOTICES = [
   { time: "18:33", title: "Chantier planifié", text: "Lundi 7, 8 h, Marc" },
 ] as const;
 
-const SIGNATURE = "M6 34c9-18 17-27 22-25 6 3-9 30-3 31 7 2 18-25 25-23 5 2-6 19 0 20 6 0 12-13 18-13 5 0-1 11 4 12 6 1 12-9 18-10 5 0 3 8 9 7 9-1 17-12 27-12 7 0 7 6 17 4 8-1 15-6 25-9";
-
-/** Vrai quand la scène est regardée : les nouvelles arrivent et la signature se trace. */
-function useSeen() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setSeen(true); observer.disconnect(); } }, { threshold: 0.35 });
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-  return { ref, seen };
-}
-
+/** Deux téléphones face à face : le vôtre envoie, celui du client signe ; la nouvelle passe entre les deux. */
 export function Send() {
-  const { ref, seen } = useSeen();
+  const { ref: seenRef, seen } = useSeen<HTMLDivElement>();
+  const depth = useDepth<HTMLDivElement>();
   return (
-    <Section id="produit" name="Envoyer" title={<>Parti du chantier. <span>Signé le soir.</span></>}>
-      <div ref={ref} className={s.grid} data-seen={seen || undefined}>
-        <figure className={s.photo}>
-          <img src="/images/hero-chantier-v2.webp" alt="Un artisan regarde son téléphone sur un chantier." loading="lazy" decoding="async" />
-          <ul>
+    <Section id="envoyer" title={<>Parti du chantier, <span>signé le soir sur le téléphone de votre client.</span></>}>
+      <div ref={depth} className={s.stage}>
+        <div ref={seenRef} className={s.scene} data-seen={seen || undefined}>
+          <div className={s.mine}>
+            <IPhone time="12:14" background="#f2f1f6" label="L’app Atelier sur votre iPhone : le devis DEV-2026-001 de Sophie Martin, 4 675,00 €, avec le bouton « Envoyer le devis ».">
+              <img src="/images/home/devis-mobile.webp" width="390" height="788" alt="" loading="lazy" decoding="async" />
+            </IPhone>
+          </div>
+          <ul className={s.notices}>
             {NOTICES.map((notice) => (
               <li key={notice.title}>
-                <img src="/logo-atelier-mark-blanc.svg" alt="" width="40" height="40" />
+                <i className={s.lens} data-liquid="" data-vl-flou="10" data-vl-teinte="rgba(248,247,243,.9)" aria-hidden="true" />
+                <img src="/icon_meta-48.png" alt="" width="40" height="40" />
                 <p><b>{notice.title}</b><span>{notice.text}</span></p>
                 <time>{notice.time}</time>
               </li>
             ))}
           </ul>
-        </figure>
-        <div className={s.signed}>
-          <article className={s.sheet} aria-label="Devis signé, exemple">
-            <p className={s.client}>Sophie Martin<small>Devis DEV-2026-001</small></p>
-            <p className={s.total}>{euro(MARTIN_QUOTE.total)}</p>
-            <div className={s.sign}>
-              <svg viewBox="0 0 172 46" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d={SIGNATURE} pathLength={1} /></svg>
-            </div>
-            <p className={s.stamp}>Signé</p>
-          </article>
+          <div className={s.theirs}>
+            <SignPhone />
+          </div>
         </div>
       </div>
+      <p className={s.action}><TrialLink source="send-trial" primary /></p>
     </Section>
   );
 }

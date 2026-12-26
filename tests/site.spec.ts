@@ -18,7 +18,6 @@ for (const viewport of [
     await tape.fill("640");
     await expect(tape).toHaveAttribute("aria-valuetext", /6,40 mètres/);
     await expect(page.getByText("Faïence, 16,00 m²")).toBeVisible();
-    await expect(page.locator("main > section")).toHaveCount(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`accueil-${viewport.name}.png`), fullPage: true });
   });

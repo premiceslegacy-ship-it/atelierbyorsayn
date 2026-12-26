@@ -38,8 +38,7 @@ export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false
   return (
     <section id="tarifs" className={styles.section} aria-labelledby="pricing-title">
       <div className={styles.intro}>
-        <h2 id="pricing-title">Payez une fois.<br />Gardez Atelier.</h2>
-        <p>Ou au mois, {TRIAL_DAYS} jours offerts.</p>
+        <h2 id="pricing-title">Payez une fois, gardez Atelier, <span>ou prenez-le au mois avec {TRIAL_DAYS} jours offerts.</span></h2>
       </div>
       {showSetupSteps && (
         <ol className={styles.setupSteps} aria-label="Mise en place du clé en main">

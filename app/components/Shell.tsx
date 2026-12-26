@@ -7,8 +7,9 @@ import { ConversionLink } from "./ConversionLink";
 import { openMarketingPreferences } from "../lib/marketingConsent";
 import styles from "./Shell.module.css";
 
-export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {}) {
+export function Navbar({ onWhatsAppClick, night = false }: { onWhatsAppClick?: () => void; night?: boolean } = {}) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
   const path = location.pathname.replace(/\/$/, "");
@@ -16,6 +17,14 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
   const pricingHref = isTradePage ? `${path}#tarifs` : "/#tarifs";
   const productHref = isTradePage ? `${path}#produit` : "/#produit";
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  // Sur une page qui s'ouvre de nuit, la barre reste nue et claire tant que rien n'a défilé.
+  useEffect(() => {
+    if (!night) return;
+    const read = () => setScrolled(window.scrollY > 8);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, [night]);
 
   const contact = onWhatsAppClick ? (
     <button type="button" className={styles.cta} onClick={() => { setOpen(false); onWhatsAppClick(); }}>Parler à Samuel</button>
@@ -24,7 +33,7 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
   );
 
   return (
-    <header className={styles.header} onKeyDown={(event) => {
+    <header className={styles.header} data-night={night && !scrolled && !open ? "" : undefined} onKeyDown={(event) => {
       if (event.key === "Escape" && open) { setOpen(false); menuButton.current?.focus(); }
     }}>
       <nav className={styles.nav} aria-label="Navigation principale">
@@ -41,7 +50,7 @@ export function Navbar({ onWhatsAppClick }: { onWhatsAppClick?: () => void } = {
           {contact}
           <button ref={menuButton} type="button" className={styles.toggle} aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-            <span className="sr-only">Menu</span>
+            <span className="sr-only" data-lire>Menu</span>
           </button>
         </div>
       </nav>
@@ -94,15 +103,16 @@ export function Footer() {
   );
 }
 
-export function SiteShell({ children, onWhatsAppClick }: {
+export function SiteShell({ children, onWhatsAppClick, night = false }: {
   children: React.ReactNode;
   onWhatsAppClick?: () => void;
+  night?: boolean;
 }) {
 
   return (
     <>
       <a className={styles.skip} href="#site-content">Aller au contenu</a>
-      <Navbar onWhatsAppClick={onWhatsAppClick} />
+      <Navbar onWhatsAppClick={onWhatsAppClick} night={night} />
       <div className="site-shell">
         <div id="site-content" tabIndex={-1}>{children}</div>
         <Footer />

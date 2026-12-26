@@ -19,8 +19,10 @@
 .pad svg { width: 78%; height: 60%; }
 .pad path { fill: none; stroke: #0a0a0a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .pad svg[data-drawn] path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.4, .1, .3, 1); }
+.pad svg[data-signed] path { transition: none; }
 .page .note { margin: calc(var(--pt) * 14) calc(var(--pt) * 16) 0; color: #5e5c57; font-size: calc(var(--pt) * 15); }
-.button { display: grid; place-items: center; height: calc(var(--pt) * 50); margin-top: calc(var(--pt) * 18); border-radius: 999px; background: #ebe9e3; color: #8d8a83; font-size: calc(var(--pt) * 17); font-weight: 500; transition: background-color .3s ease, color .3s ease; }
+.button { display: grid; place-items: center; height: calc(var(--pt) * 50); margin-top: calc(var(--pt) * 18); border-radius: 999px; background: #ebe9e3; color: var(--at-ink-2); font-size: calc(var(--pt) * 17); font-weight: 500; transition: background-color .3s ease, color .3s ease; }
 .button[data-ready] { background: #ff9f1c; color: #1f1e1b; }
+.button[data-signed] { background: #e4f4e9; color: var(--at-green); }
 .page .proof { margin: calc(var(--pt) * 12) calc(var(--pt) * 20) 0; color: #6f6c66; font-size: calc(var(--pt) * 13); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .pad path, .button { transition: none !important; } }

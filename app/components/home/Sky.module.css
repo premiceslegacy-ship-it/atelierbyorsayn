@@ -1,4 +1,4 @@
 /* Couleurs lues par la scène : nuit, teinte du chantier, lumière, jour clair. */
 .sky { --vf-a: #0e0906; --vf-b: #a23f08; --vf-c: #ffab3d; --vf-d: #fbf5ec; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.sky { background: linear-gradient(180deg, var(--vf-a) 0%, #2a1205 calc(var(--h) - 26%), var(--vf-b) calc(var(--h) - 10%), var(--vf-c) var(--h), var(--vf-d) calc(var(--h) + 18%)); transition: background 1.1s ease; }
+.sky { background: linear-gradient(180deg, var(--vf-a), #2a1205 28%, #562208 43%, var(--vf-c) calc(var(--h) + 21%), var(--vf-d) calc(var(--h) + 38%)); }
 .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -45,6 +45,7 @@
 .tierHead strong { color: var(--at-ink); font-size: 32px; font-weight: 500; letter-spacing: -.03em; }
 .section .who { font-size: 17px; font-weight: 500; }
 .section .tier ul { display: grid; gap: 4px; padding: 0; list-style: none; color: var(--at-ink-2); font-size: 14px; line-height: 1.43; }
+.section .trial { font-size: 14px; line-height: 1.43; font-weight: 500; text-wrap: pretty; }
 .secondary { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0 20px; border-radius: 999px; background: #efece6; color: var(--at-ink); font-size: 17px; font-weight: 500; transition: background-color .3s ease, transform .1s linear; }
 .tier:first-child .secondary { background: var(--at-ink); color: #fff; }
 .secondary:active { transform: scale(.97); }

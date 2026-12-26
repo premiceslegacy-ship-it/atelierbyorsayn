@@ -22,7 +22,7 @@ export function Hero({ title = HOME_TITLE, text = HOME_TEXT, titleId = "home-tit
         <p data-utile="suite">{text}</p>
         <div className={styles.actions}>
           <TrialLink source="hero-trial" primary night />
-          <a href="#tarifs">Le clé en main<ChevronRight aria-hidden="true" /></a>
+          <a href="#tarifs">Voir l’offre clé en main<ChevronRight aria-hidden="true" /></a>
         </div>
       </div>
       {children}

@@ -3,7 +3,6 @@
 .trades a { display: inline-block; white-space: nowrap; border-radius: 6px; background: linear-gradient(var(--at-amber), var(--at-amber)) 0 100% / 0 2px no-repeat; transition: color .32s ease, background-size .4s cubic-bezier(.22, 1, .36, 1); }
 .trades a:hover, .trades a:focus-visible { color: var(--at-amber-ink); background-size: 100% 2px; }
 .word { white-space: nowrap; }
-.soft { color: var(--at-soft); }
 
 @media (max-width: 760px) {
   .trades p { line-height: 1.55; }

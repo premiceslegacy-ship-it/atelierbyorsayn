@@ -9,19 +9,21 @@ export function Trades() {
     <section className={s.trades} aria-labelledby="metiers-title">
       <h2 id="metiers-title" className="sr-only" data-lire>Votre métier</h2>
       <p>
+        Choisissez votre métier :{" "}
         {metiers.map((metier, index) => {
-          const name = metier.metier.split(" / ")[0].replace(/ bois$/, "");
+          const name = metier.metier.split(" / ")[0].replace(/ bois$/, "").toLocaleLowerCase("fr");
+          const last = index === metiers.length - 1;
+          const beforeLast = index === metiers.length - 2;
           return (
             <Fragment key={metier.slug}>
               <span className={s.word}>
-                <Link to={`/${metier.slug}`}>{index ? name.toLocaleLowerCase("fr") : name}</Link>
-                {index === metiers.length - 2 ? "" : ","}
+                <Link to={`/${metier.slug}`}>{name}</Link>
+                {last ? "." : beforeLast ? "" : ","}
               </span>
-              {index === metiers.length - 2 ? " ou " : " "}
+              {last ? "" : beforeLast ? " ou " : " "}
             </Fragment>
           );
         })}
-        <span className={s.soft}>Sarah chiffre avec les mots de votre métier.</span>
       </p>
     </section>
   );

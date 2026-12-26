@@ -65,3 +65,10 @@ export function applyLiquidGlass(root: ParentNode = document, selector = "[data-
   }
   [].forEach.call(root.querySelectorAll(selector), un);
 }
+
+/** Une notification peut apparaître après le premier passage ou disparaître au rejeu. */
+export function mountLiquidLens(lens: HTMLElement | null) {
+  if (!lens || window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return;
+  applyLiquidGlass(lens.parentElement);
+  return () => lens.__vliq?.remove();
+}

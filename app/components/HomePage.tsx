@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
 import { buildWhatsAppUrl } from "../data/site";
-import { HOME_NOTES } from "../data/home";
 import { HOME_LEAD_CONFIG, SETUP_LEAD_CONFIG } from "../data/leadForms";
 import { useLiquidGlass } from "../lib/useLiquidGlass";
 import { SiteShell } from "./Shell";
@@ -10,7 +9,8 @@ import { Hero } from "./home/Hero";
 import { AppHome } from "./home/AppHome";
 import { LivingQuote } from "./home/LivingQuote";
 import { Section } from "./home/Section";
-import { HOME_DEMO_JOBS } from "./home/demo";
+import { HOME_DEMO_JOBS, INITIAL_LENGTH, martinQuote } from "./home/demo";
+import { Notes } from "./home/Notes";
 import { Trades } from "./home/Trades";
 import { Measure } from "./home/Measure";
 import { Send } from "./home/Send";
@@ -20,11 +20,20 @@ import { Faq } from "./home/Faq";
 import { Closing } from "./home/Closing";
 import h from "./home/Landing.module.css";
 
-function Notes() {
+function QuoteStory() {
+  const [length, setLength] = useState(INITIAL_LENGTH);
+  const quote = martinQuote(length);
   return (
-    <aside className={h.notes} aria-label="Sources" data-utile="fait">
-      <ol>{HOME_NOTES.map((note, index) => <li key={note} id={`note-${index + 1}`}>{note}</li>)}</ol>
-    </aside>
+    <>
+      <Section id="produit" title={<>Dictez comme sur le chantier, <span>Sarah écrit le devis.</span></>}>
+        <LivingQuote jobs={HOME_DEMO_JOBS} measuredQuote={quote} />
+      </Section>
+      <Trades />
+      <Measure length={length} setLength={setLength} quote={quote} />
+      <Send key={length} quote={quote} />
+      <Follow budget={quote.section} />
+      <Invoices quote={quote} />
+    </>
   );
 }
 
@@ -37,14 +46,7 @@ export default function HomePage({ structuredData }: { structuredData?: ReactNod
       {structuredData}
       <main className={h.page}>
         <Hero><AppHome /></Hero>
-        <Section id="produit" title={<>Dictez comme sur le chantier, <span>Sarah écrit le devis.</span></>}>
-          <LivingQuote jobs={HOME_DEMO_JOBS} initialQuote={HOME_DEMO_JOBS[0].quote} />
-        </Section>
-        <Trades />
-        <Measure />
-        <Send />
-        <Follow />
-        <Invoices />
+        <QuoteStory />
         <Pricing sourceNote={1} />
         <Faq />
         <Closing />

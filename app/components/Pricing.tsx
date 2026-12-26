@@ -1,7 +1,7 @@
 import { useContext, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import {
-  APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS,
+  APP_URL, MARKET_SUBSCRIPTIONS, PRICING_TIERS, SETUP_PRICE, SETUP_PRICE_BEFORE, TRIAL_DAYS, TRIAL_LIMITS,
   buildPricingSignupUrl, type TradeSimulatorProfile,
 } from "../data/site";
 import { OpenLeadModalContext } from "../lib/leadModal";
@@ -25,10 +25,6 @@ const SETUP_INCLUDES = [
   "Vous vérifiez chaque fiche avant l’ajout",
   "30 jours d’aide, dont 14 en priorité",
 ];
-const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
-  pro: { who: "Pour l’artisan en solo.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "Messages vocaux, photos et fichiers"] },
-  expert: { who: "Pour les équipes qui chiffrent.", lines: ["Sarah sans limite de demandes", "Devis analysés sans limite", "Imports de catalogue illimités"] },
-};
 
 export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false }: PricingProps) {
   const source = sourceSuffix ? `pricing-${sourceSuffix}` : "pricing";
@@ -38,10 +34,10 @@ export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false
   return (
     <section id="tarifs" className={styles.section} aria-labelledby="pricing-title">
       <div className={styles.intro}>
-        <h2 id="pricing-title">Payez une fois, gardez Atelier, <span>ou prenez-le au mois avec {TRIAL_DAYS} jours offerts.</span></h2>
+        <h2 id="pricing-title">Atelier clé en main, <span>ou au mois avec Pro ou Expert.</span></h2>
       </div>
       {showSetupSteps && (
-        <ol className={styles.setupSteps} aria-label="Mise en place du clé en main">
+        <ol className={styles.setupSteps} aria-label="Mise en place de l’offre clé en main">
           <li><span>01</span><strong>On reprend vos prix</strong></li>
           <li><span>02</span><strong>On règle Atelier avec vous</strong></li>
           <li><span>03</span><strong>Vous relisez le premier devis</strong></li>
@@ -78,22 +74,20 @@ export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false
         </article>
 
         <div className={styles.tiers}>
-          {PRICING_TIERS.map((tier) => {
-            const copy = TIER_LINES[tier.id];
-            return (
+          {PRICING_TIERS.map((tier) => (
               <article key={tier.id} className={styles.tier} aria-labelledby={`tier-${tier.id}`} data-utile="cout">
                 <div className={styles.tierHead}>
                   <h3 id={`tier-${tier.id}`}>{tier.name}</h3>
                   <p><strong>{tier.price} €</strong> HT / mois</p>
                 </div>
-                <p className={styles.who}>{copy.who}</p>
-                <ul>{copy.lines.map((line) => <li key={line}>{line}</li>)}</ul>
+                <p className={styles.who}>{tier.audience}</p>
+                <ul>{tier.quotas.map((line) => <li key={line}>{line}</li>)}</ul>
+                {tier.trial && <p className={styles.trial}>Essai : {TRIAL_LIMITS}.</p>}
                 <ConversionLink className={styles.secondary} href={buildPricingSignupUrl(tier.id)} source={`${source}-signup`} tier={tier.id} preserveUtm>
                   {tier.trial ? `Essayer ${TRIAL_DAYS} jours, sans carte` : "Choisir Expert"}<ArrowRight aria-hidden="true" />
                 </ConversionLink>
               </article>
-            );
-          })}
+          ))}
         </div>
       </div>
       {note && <p className={styles.note}>{note}</p>}
@@ -122,7 +116,7 @@ export function CostComparison({ sourceNote }: { sourceNote?: number }) {
       <div className={styles.compareHead}>
         <div>
           <h3>Prix du logiciel sur {years} ans{sourceNote ? <sup><a href={`#note-${sourceNote}`} aria-label={`Source ${sourceNote}`}>{sourceNote}</a></sup> : null}</h3>
-          <p role="status" aria-live="polite">{gap > 0 ? <>Avec le clé en main, <strong>{EUR.format(gap)} € de moins</strong> qu’avec {priciest.name}, hors IA.</> : <>Sur {years} ans, l’abonnement reste le plus léger.</>}</p>
+          <p role="status" aria-live="polite">{gap > 0 ? <>Avec l’offre clé en main, <strong>{EUR.format(gap)} € de moins</strong> qu’avec {priciest.name}, hors IA.</> : <>Sur {years} ans, l’abonnement reste le plus léger.</>}</p>
         </div>
         <div className={styles.years} role="group" aria-label="Durée">
           {YEARS.map((value) => <button key={value} type="button" aria-pressed={years === value} onClick={() => setYears(value)}>{value} ans</button>)}

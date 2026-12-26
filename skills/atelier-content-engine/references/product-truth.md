@@ -1,6 +1,6 @@
 # Vérité produit Atelier
 
-Synchronisé le 10 septembre 2026 depuis `app/data/site.ts` (source de vérité produit/prix du code) et les documents produit et commerciaux Atelier fournis par Orsayn.
+Mise à jour du 26 décembre 2026 d’après les tarifs d’Atelier, `app/data/site.ts` et les conditions publiées dans `src/pages/CGV.tsx`.
 
 ## Positionnement
 
@@ -12,12 +12,13 @@ Ne jamais présenter Sarah comme une salariée, une experte juridique, une compt
 
 ## Prix publics
 
-- Offre clé en main : 2 500 € HT en une fois (ancien prix : 3 000 €) ; reprise du catalogue ; préparation d'Atelier avec l'entreprise ; ouverture des accès techniques nécessaires à son nom, dont la clé API ; prise en main guidée en direct ; puis 14 jours de support prioritaire ; pas d'abonnement Atelier mensuel obligatoire ensuite, l'IA se paie à l'usage avec la clé de l'entreprise. Tous les clients, clé en main compris, utilisent la même application et la même base partagée : ne jamais promettre une instance ou un serveur dédié. Les accès et clés sont rattachés à l'entreprise et ne doivent jamais être copiés dans les contenus marketing ou les dossiers Social Growth. Le logiciel reste la propriété d'Orsayn. Sarah est incluse (texte : devis, relances, alertes marge), mais sans le live IA vocal (conversation en direct), réservé aux abonnements Pro/Expert.
+- Offre clé en main : 2 500 € HT en une fois (ancien prix : 3 000 €). Reprise du catalogue, configuration avec l’entreprise, ouverture des accès techniques à son nom, dont la clé API, prise en main guidée et 30 jours d’accompagnement, dont les 14 premiers avec support prioritaire. Pas d’abonnement Atelier mensuel obligatoire ensuite. Sarah est incluse, l’IA se paie à l’usage avec la clé de l’entreprise. L’application et la base sont partagées : ne jamais promettre une instance ou un serveur dédié. Ne jamais copier les accès ou les clés de l’entreprise dans les contenus marketing ou les dossiers Social Growth. Le logiciel reste la propriété d’Orsayn.
 - Application avec abonnement : aucun frais de setup.
-- Pro : 69 € HT/mois ; Sarah (texte et voix) ; 120 échanges IA/mois ; 60 analyses de devis (dont pré-métré sur plan)/mois ; 120 minutes de dictée (saisie vocale transcrite)/mois ; aucun appel vocal en direct (retiré). **C'est Pro, pas Expert, qui est offert 7 jours sans carte bancaire.**
-- Expert : 169 € HT/mois ; échanges, analyses de devis et dictée illimités ; extraction catalogue et imports illimités ; aucun appel vocal en direct. Pas d'essai gratuit automatique : le checkout Stripe est généré après l'onboarding.
-- Ne jamais écrire que l'essai gratuit ouvre Expert : c'est Pro qui est offert 7 jours sans carte bancaire (voir `TRIAL_DAYS` et `trial: true` sur le tier Pro dans `app/data/site.ts`).
-- Connexion facturation électronique : incluse, sans surcoût, dans le setup et dans Pro/Expert.
+- Pro : 69 € HT/mois, 120 demandes à Sarah, 60 analyses de devis et 120 dictées par mois. On compte les dictées, pas les minutes.
+- Expert : 169 € HT/mois, demandes à Sarah, analyses de devis, dictées et imports de catalogue illimités. Pas d’essai gratuit automatique.
+- Seul Pro propose un essai sans carte bancaire : 15 aperçus de devis et 30 dictées au total sur 7 jours. Aucun prélèvement automatique à l’expiration.
+- Toutes les offres permettent d’écrire à Sarah, de dicter un message et de joindre des fichiers. Aucune ne propose d’appel vocal en direct.
+- La connexion à Super PDP est incluse sans supplément dans toutes les offres. Si le client choisit une autre plateforme, il gère lui-même la transmission et règle les éventuels frais de cette plateforme séparément.
 
 Ne jamais inventer une remise, un prix barré, une économie ou un quota.
 

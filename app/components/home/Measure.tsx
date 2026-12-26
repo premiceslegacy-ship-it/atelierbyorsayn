@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { MARTIN_QUOTE, euro } from "./demo";
+import { useEffect, useRef, type CSSProperties } from "react";
+import { euro, type MartinQuote } from "./demo";
 import { Section } from "./Section";
 import { useDepth } from "./useDepth";
 import s from "./Measure.module.css";
 
-const [REMOVAL, SHOWER] = MARTIN_QUOTE.lines;
-/** Mur de 2,50 m de haut, faïence à 110 € le m², TVA à 10 % : à 4,80 m le devis est celui de la démonstration. */
-const HEIGHT = 2.5;
-const TILE = 110;
 /** Le plan montre jusqu'à 6,40 m de mur. */
 const MIN = 200;
 const MAX = 640;
@@ -16,16 +12,12 @@ const metres = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximu
 /** Moment de la prise (rendu 3D maison) : le carrelage avance de gauche à droite avec le mètre. */
 const moment = (length: number) => 0.3 + ((length - MIN) / (MAX - MIN)) * 1.02;
 
-export function Measure() {
-  const [length, setLength] = useState(480);
+export function Measure({ length, setLength, quote }: { length: number; setLength: (value: number) => void; quote: MartinQuote }) {
+  const [removal, shower, tiling] = quote.lines;
   const tape = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const drag = useRef<{ x: number; from: number } | null>(null);
   const depth = useDepth<HTMLDivElement>();
-
-  const area = (length / 100) * HEIGHT;
-  const tiling = Math.round(area * TILE * 100) / 100;
-  const total = Math.round((REMOVAL.amount + SHOWER.amount + tiling) * 1.1 * 100) / 100;
 
   // La prise ne se charge qu'à l'approche, puis suit le mètre image par image.
   useEffect(() => {
@@ -73,16 +65,16 @@ export function Measure() {
             <div className={s.ribbon}>{METRES.map((m) => <span key={m} style={{ left: `${(m * 100 / MAX) * 100}%` }}>{m} m</span>)}</div>
             <img src="/kit/metre.webp" alt="" width="560" height="560" loading="lazy" draggable={false} />
           </div>
-          <input type="range" min={MIN} max={MAX} value={length} onChange={(event) => setLength(Number(event.target.value))} aria-label="Longueur du mur, en centimètres" aria-valuetext={`${metres.format(length / 100)} mètres, total ${euro(total)}`} />
+          <input type="range" min={MIN} max={MAX} value={length} onChange={(event) => setLength(Number(event.target.value))} aria-label="Longueur du mur, en centimètres" aria-valuetext={`${metres.format(length / 100)} mètres, ${quote.area}, total TTC ${euro(quote.total)}`} />
         </div>
         <div className={s.sheet}>
-          <p className={s.source}><img src="/images/home/ico-xlsx-ambre.webp" alt="" width="249" height="320" loading="lazy" /><span>Vos prix<small>Tarifs.xlsx, exemple</small></span></p>
+          <p className={s.source}><img src="/images/home/ico-xlsx-ambre.webp" alt="" width="249" height="320" loading="lazy" /><span>{quote.client}<small>DEV-2026-001 · Tarifs.xlsx</small></span></p>
           <dl>
-            <div><dt>{REMOVAL.short}</dt><dd>{euro(REMOVAL.amount)}</dd></div>
-            <div><dt>Receveur et paroi</dt><dd>{euro(SHOWER.amount)}</dd></div>
-            <div data-live><dt>Faïence, {metres.format(area)} m²</dt><dd>{euro(tiling)}</dd></div>
-            <div><dt>TVA 10 %</dt><dd>{euro(Math.round((total - total / 1.1) * 100) / 100)}</dd></div>
-            <div data-total><dt>Total TTC</dt><dd>{euro(total)}</dd></div>
+            <div><dt>{removal.short}</dt><dd>{euro(removal.amount)}</dd></div>
+            <div><dt>Receveur et paroi</dt><dd>{euro(shower.amount)}</dd></div>
+            <div data-live><dt>Faïence, {quote.area}</dt><dd>{euro(tiling.amount)}</dd></div>
+            <div><dt>TVA 10 %</dt><dd>{euro(quote.tax)}</dd></div>
+            <div data-total><dt>Total TTC</dt><dd>{euro(quote.total)}</dd></div>
           </dl>
         </div>
       </div>

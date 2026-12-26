@@ -55,7 +55,7 @@ Les conditions des autres logiciels varient selon l'offre, les utilisateurs, les
 Deux profils d'artisans se dessinent, et le bon choix dépend de votre rythme, pas d'une règle générale.
 
 - **On s'occupe de la préparation avec vous** convient à l'entreprise qui préfère faire reprendre ses clients, ses tarifs et ses anciens documents. Elle paie 2 500 € HT une fois, bénéficie d'une prise en main guidée puis de 14 jours de support prioritaire, puis garde la main sans abonnement Atelier mensuel obligatoire. L'IA se paie ensuite à l'usage, avec un accès ouvert à son nom.
-- **Je démarre maintenant** convient à l'entreprise qui veut ouvrir son espace elle-même, sans frais de départ. Elle essaie Pro pendant 7 jours sans carte bancaire, puis choisit volontairement Pro à 69 € ou Expert à 169 € HT/mois. Le checkout Expert est généré après l'onboarding, sans essai gratuit automatique.
+- **Je démarre maintenant** : vous ouvrez votre espace sans frais de départ. L’essai Pro inclut 15 aperçus de devis et 30 dictées sur 7 jours, sans carte bancaire. Ensuite, Pro à 69 € HT/mois inclut 120 dictées par mois. Avec Expert à 169 € HT/mois, les dictées sont illimitées.
 
 > **À retenir :** la différence n'est pas seulement le mode de paiement. L'offre à 2 500 € couvre la préparation d'Atelier avec vos éléments existants et l'ouverture des accès nécessaires à votre nom. L'abonnement permet de commencer seul avec ses propres conditions d'usage.
 

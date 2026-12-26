@@ -69,9 +69,9 @@ Pour comparer les abonnements eux-mêmes, consultez [le comparatif des prix des 
 
 Atelier est un logiciel de gestion BTP conçu pour les artisans. Il centralise clients, devis, factures, relances, chantiers, planning, équipe, dépenses et marge. Sarah, l'assistante IA intégrée, prépare les devis à partir d'un texte, d'un plan ou d'une photo, résume et alerte, et vous validez chaque action sensible.
 
-Chaque facture est exportée en PDF et en XML Factur-X, et la transmission passe par une plateforme agréée. Atelier ne fait ni la paie ni la comptabilité générale, ce qui le sépare d'un ERP : votre logiciel de paie et votre expert-comptable gardent ce rôle.
+Atelier exporte vos factures en PDF et en XML Factur-X. La connexion à Super PDP, plateforme agréée, est incluse. Si vous choisissez une autre plateforme, vous gérez la transmission et réglez ses frais éventuels à part. La paie et la comptabilité générale restent dans vos outils habituels.
 
-Côté prix, l'abonnement Pro coûte **69 € HT par mois** et l'abonnement Expert **169 € HT par mois**, sans frais de mise en place, et Pro est offert 7 jours sans carte bancaire. L'offre clé en main coûte **2 500 € HT** une seule fois. Le détail est sur [la page des tarifs](/#tarifs).
+Pro coûte **69 € HT par mois** pour 120 dictées par mois. Expert coûte **169 € HT par mois** avec dictées illimitées. Vous pouvez essayer Pro sans carte bancaire : 15 aperçus de devis et 30 dictées sur 7 jours. L’offre clé en main coûte **2 500 € HT** en une fois, puis vous payez l’IA à l’usage. Retrouvez [les tarifs en détail](/#tarifs).
 
 ## Foire aux questions
 

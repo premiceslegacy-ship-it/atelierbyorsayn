@@ -8,7 +8,7 @@ const NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAAB
 
 /**
  * Un seul visuel : l'accueil réel de l'app, capturé tel quel. Il est posé en perspective devant une plaque de
- * verre, deux de ses blocs se détachent du plan (découpes de la même capture), et le bas fond dans le papier.
+ * verre. Seule la dictée se détache du plan et le bas fond dans le papier.
  */
 export function AppHome() {
   const ref = useDepth<HTMLDivElement>();
@@ -22,7 +22,6 @@ export function AppHome() {
           <img className={s.screen} src="/images/home/app-accueil-1600.webp" srcSet="/images/home/app-accueil-1200.webp 1200w, /images/home/app-accueil-1600.webp 1600w, /images/home/app-accueil-2400.webp 2400w" sizes="(max-width: 1244px) 92vw, 1120px" width="1440" height="900" alt={ALT} fetchPriority="high" />
         </picture>
         <img className={`${s.lift} ${s.dictation}`} src="/images/home/plan-dictee.webp" width="2080" height="136" alt="" loading="lazy" decoding="async" />
-        <img className={`${s.lift} ${s.invoiced}`} src="/images/home/plan-facture.webp" width="796" height="612" alt="" loading="lazy" decoding="async" />
       </div>
       <div className={s.handheld}>
         <IPhone time="9:41" className={s.phone}>

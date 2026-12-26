@@ -53,13 +53,31 @@ test("la démo du devis se rejoue en local, sans appel API", async ({ page }) =>
   const next = demo.getByRole("button", { name: "Un autre chantier" });
   await next.click();
   await expect(status).toContainText("Vous parlez");
-  await expect(status).toContainText("Total 1 972,00 €", { timeout: 8000 });
-  await expect(status).toContainText("Devis signé, sans envoi réel", { timeout: 12000 });
+  await expect(status).toContainText("Brouillon. Total HT : 1 972,00 €", { timeout: 8000 });
+  await demo.getByRole("button", { name: "Vérifier et envoyer" }).click();
+  await expect(status).toContainText("Envoi simulé. Aucun devis envoyé.");
   expect(apiCalls).toEqual([]);
   // Le chantier suivant redicte, au clavier aussi.
   await next.focus();
   await page.keyboard.press("Enter");
   await expect(status).toContainText("Vous parlez");
+});
+
+test("changer la mesure après signature exige une nouvelle validation, même en mouvement réduit", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Refuser", exact: true }).click();
+  const scene = page.locator("#envoyer");
+  const send = scene.getByRole("button", { name: "Vérifier et envoyer" });
+  await send.click();
+  await expect(scene.getByText("Sophie Martin a signé")).toBeVisible();
+  await page.getByRole("slider", { name: "Longueur du mur, en centimètres" }).press("ArrowLeft");
+  await expect(scene.getByText("Sophie Martin a signé")).not.toBeVisible();
+  await expect(send).toBeEnabled();
+  await expect(page.locator("#chiffrer")).toContainText("424,73 €");
+  await send.click();
+  await expect(scene.getByRole("img", { name: /Devis signé/ })).toHaveAccessibleName(/4 671,98 € TTC/);
+  await expect(page.locator("#factures article").first()).toContainText("4 671,98 €");
 });
 
 

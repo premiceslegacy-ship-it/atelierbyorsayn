@@ -45,8 +45,8 @@
   --at-display: 56px;
   --at-h2: 44px;
   --at-h3: 24px;
-  --at-soft: #86827a;
-  --at-soft-night: rgb(248 242 234 / .54);
+  --at-soft: var(--at-ink-3);
+  --at-soft-night: var(--at-chalk-2);
   --paper: #ffffff;
   --ink: #1a1a1a;
   --surface: #f3f3f6;
@@ -1796,5 +1796,6 @@ body[data-privacy-notice="open"] .mobile-whatsapp { visibility: hidden; pointer-
 }
 @media (max-width: 760px) {
   .privacy-consent { bottom: 0; left: 0; width: 100%; padding: 12px var(--site-gutter) max(10px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
-  .privacy-consent h2 { font-size: 15px; }
+  .privacy-consent h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .privacy-consent p { margin: 0 0 8px; font-size: 14px; line-height: 1.3; }
 }

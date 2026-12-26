@@ -11,7 +11,7 @@ div.scene { --face: linear-gradient(#cbc3b7, #cbc3b7); --inner: rgb(255 255 255 
 .reading small { display: block; margin-top: 10px; color: #4a4640; font-size: 17px; font-weight: 400; letter-spacing: -.011em; line-height: 1.29; }
 
 /* Le ruban sort du boîtier : un trait tous les 10 cm, un nombre par mètre. */
-.tape { position: absolute; bottom: 56px; left: 40px; width: calc(100% - 476px); height: 30px; transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--sc, 0) * -8px), 0); }
+.tape { position: absolute; bottom: 56px; left: 40px; width: calc(100% - 600px); height: 30px; transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--sc, 0) * -8px), 0); }
 .ribbon { position: absolute; inset: 0; clip-path: inset(-10px calc(100% - var(--p)) -10px 0); background:
   repeating-linear-gradient(90deg, rgb(26 23 16 / .9) 0 1.5px, transparent 1.5px calc(100% / 6.4)) left top / 100% 12px no-repeat,
   repeating-linear-gradient(90deg, rgb(26 23 16 / .55) 0 1px, transparent 1px calc(100% / 64)) left top / 100% 7px no-repeat,
@@ -33,7 +33,7 @@ div.scene { --face: linear-gradient(#cbc3b7, #cbc3b7); --inner: rgb(255 255 255 
 
 @media (max-width: 1068px) {
   .sheet { width: 320px; padding: 22px; }
-  .tape { width: calc(100% - 420px); }
+  .tape { width: calc(100% - 548px); }
   .reading { font-size: 56px; }
   .ribbon span:nth-child(even) { display: none; }
 }
@@ -44,7 +44,7 @@ div.scene { --face: linear-gradient(#cbc3b7, #cbc3b7); --inner: rgb(255 255 255 
   .wall { object-position: 24% 50%; transform: none; }
   .reading { top: 24px; left: 22px; font-size: 48px; }
   .reading small { font-size: 14px; }
-  .tape { bottom: 56px; left: 22px; width: calc(100% - 80px); height: 24px; }
+  .tape { bottom: 56px; left: 22px; width: calc(100% - 104px); height: 24px; }
   .ribbon span { font-size: 12px; }
   .tape img { top: -66px; left: calc(var(--p) - 10px); width: 88px; height: 88px; }
   .sheet { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: -36px 12px 12px; gap: 16px; padding: 20px 18px 18px; background: rgb(255 253 249 / .86); transform: none; }

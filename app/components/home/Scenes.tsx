@@ -169,7 +169,7 @@ export function SentScene() {
         <path className={s.wire} d="M50 32 L 50 50" />
       </svg>
       <span className={`${s.pill} ${s.readPill}`}><Eye />Relu par vous</span>
-      <Notif className={s.sent} icon={APP_ICON} title="Devis DEV-2026-001 envoyé" text="Sophie Martin - 4 675,00 € TTC" />
+      <Notif className={s.sent} icon={APP_ICON} title="Devis envoyé · autre exemple" text={`${MARTIN_QUOTE.client} · ${euro(MARTIN_QUOTE.total)} TTC`} />
     </div>
   );
 }

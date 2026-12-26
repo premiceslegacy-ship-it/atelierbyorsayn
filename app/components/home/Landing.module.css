@@ -2,6 +2,3 @@
 :where(.page) :where(h1, h2, h3, p, figure, dl, dd) { margin: 0; }
 :where(.page) :where(ul) { margin: 0; padding: 0; list-style: none; }
 .page :focus-visible { outline: 3px solid var(--at-amber-ink); outline-offset: 3px; }
-.notes { width: var(--site-width); margin: 0 auto; padding: 32px 0 40px; }
-.notes ol { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--at-ink-3); font-size: 12px; line-height: 1.4; }
-.notes li:target { color: var(--at-ink); }

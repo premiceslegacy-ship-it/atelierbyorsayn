@@ -8,7 +8,7 @@ export interface DemoQuote {
   /** Version longue de la dictée, lue dans la scène vocale. */
   spoken?: string;
   lines: DemoQuoteLine[];
-  /** Montant de la section et total affichés, dans la même unité que `totalLabel`. */
+  /** Somme HT des lignes, avant application de la TVA éventuelle. */
   section: number;
   total: number;
   totalLabel: "Total TTC" | "Total HT";
@@ -17,23 +17,45 @@ export interface DemoQuote {
 export type DemoJobOption = { id: string; label: string; quote: DemoQuote };
 
 /** 1 234,5 → « 1 234,50 € » (espaces simples, comme dans l'app). */
-export const euro = (value: number) =>
-  `${value.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[  ]/g, " ")} €`;
+const currency = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const euro = (value: number) => `${currency.format(value).replace(/[  ]/g, " ")} €`;
 
-export const MARTIN_QUOTE: DemoQuote = {
-  client: "Sophie Martin",
-  title: "Rénovation complète de salle de bain",
-  prompt: "Devis salle de bain pour Sophie Martin, faïence sur 12 m².",
-  spoken: "Devis salle de bain pour Sophie Martin : dépose de la douche, receveur extra-plat avec paroi, faïence sur 12 m².",
-  lines: [
-    { label: "Dépose de l’ancienne douche et évacuation", short: "Dépose de l’ancienne douche", detail: "1 forfait × 480,00 €", amount: 480 },
-    { label: "Receveur extra-plat, paroi et robinetterie", detail: "1 forfait × 2 450,00 €", amount: 2450 },
-    { label: "Étanchéité et faïence murale", detail: "12 m² × 110,00 €", amount: 1320 },
-  ],
-  section: 4250,
-  total: 4675,
-  totalLabel: "Total TTC",
-};
+export const INITIAL_LENGTH = 480;
+const removal = { label: "Dépose de l’ancienne douche et évacuation", short: "Dépose de l’ancienne douche", detail: "1 forfait × 480,00 €", amount: 480 };
+const shower = { label: "Receveur extra-plat, paroi et robinetterie", detail: "1 forfait × 2 450,00 €", amount: 2450 };
+const surface = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+
+export interface MartinQuote extends DemoQuote {
+  area: string;
+  tax: number;
+  totalLabel: "Total TTC";
+}
+
+/** Un centimètre de mur de 2,50 m de haut à 110 €/m² vaut 275 centimes HT. */
+export function martinQuote(length: number): MartinQuote {
+  const area = `${surface.format(length / 40)} m²`;
+  const tiling = length * 275;
+  const subtotal = (removal.amount + shower.amount) * 100 + tiling;
+  const tax = Math.round(subtotal / 10);
+  return {
+    client: "Sophie Martin",
+    title: "Rénovation complète de salle de bain",
+    prompt: `Devis salle de bain pour Sophie Martin, faïence sur ${area}.`,
+    spoken: `Pour Sophie Martin, dépose de la douche, receveur extra-plat avec paroi et ${area} de faïence.`,
+    lines: [
+      removal,
+      shower,
+      { label: "Étanchéité et faïence murale", detail: `${area} × 110,00 €`, amount: tiling / 100 },
+    ],
+    area,
+    section: subtotal / 100,
+    tax: tax / 100,
+    total: (subtotal + tax) / 100,
+    totalLabel: "Total TTC",
+  };
+}
+
+export const MARTIN_QUOTE = martinQuote(INITIAL_LENGTH);
 
 /** Devis d'exemple d'un métier : les lignes sont en HT, la TVA dépend du chantier. */
 export function htQuote(quote: Omit<DemoQuote, "section" | "total" | "totalLabel">): DemoQuote {

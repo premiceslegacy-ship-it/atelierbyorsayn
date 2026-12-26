@@ -1,24 +1,24 @@
-import { useId, useMemo, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { useId, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { euro, type DemoJobOption, type DemoQuote } from "./demo";
 import { useScene } from "./useScene";
 import { SarahAvatar } from "./SarahAvatar";
-import { SIGNATURE } from "./signature";
 import { useDepth } from "./useDepth";
 import s from "./LivingQuote.module.css";
 
 const WORD_TICKS = 24;
-/** Dictée, puis une ligne après l'autre, le total, l'envoi et la signature. */
-const TIMING = [...Array<number>(WORD_TICKS).fill(85), 420, 520, 520, 520, 700, 1300, 1400];
+/** La dictée s'arrête au brouillon. Seule une action du visiteur simule l'envoi. */
+const TIMING = [...Array<number>(WORD_TICKS).fill(85), 520, 520, 520];
 
-/** Vous parlez à Sarah, le devis s'écrit, part et revient signé. Un exemple : rien n'est envoyé. */
-export function LivingQuote({ jobs, initialQuote }: { jobs: readonly DemoJobOption[]; initialQuote: DemoQuote }) {
-  const [index, setIndex] = useState(() => Math.max(0, jobs.findIndex((job) => job.quote === initialQuote)));
+export function LivingQuote({ jobs, measuredQuote }: { jobs: readonly DemoJobOption[]; measuredQuote?: DemoQuote }) {
+  const [index, setIndex] = useState(0);
+  const [sent, setSent] = useState(false);
   const { ref, step, replay } = useScene(TIMING);
   const descriptionId = useId();
   const depth = useDepth<HTMLDivElement>();
   const selected = jobs[index];
-  const quote = selected.quote;
+  const measured = index === 0 && measuredQuote;
+  const quote = measured || selected.quote;
   // Espace insécable avant la ponctuation double : jamais de « : » en tête de ligne.
   const spoken = (quote.spoken ?? quote.prompt).replace(/ ([:;!?])/g, "\u00a0$1");
 
@@ -27,15 +27,12 @@ export function LivingQuote({ jobs, initialQuote }: { jobs: readonly DemoJobOpti
   const typed = listening ? spoken.slice(0, Math.ceil((spoken.length * (step + 1)) / WORD_TICKS)) : spoken;
   const count = done ? quote.lines.length : Math.max(0, Math.min(quote.lines.length, step - WORD_TICKS + 1));
   const totalShown = done || step >= WORD_TICKS + quote.lines.length;
-  const sent = done || step >= WORD_TICKS + quote.lines.length + 1;
-  const signed = done || step >= WORD_TICKS + quote.lines.length + 2;
   const writing = !listening && !totalShown ? count - 1 : -1;
-  const running = useMemo(() => quote.lines.reduce((sum, line, i) => (i < count ? sum + line.amount : sum), 0), [quote, count]);
-  const total = totalShown ? quote.total : running;
-
-  const state = signed ? "Signé" : sent ? "Envoyé" : listening ? "Vous parlez" : "Brouillon";
-  const announcement = done ? "Démo terminée. Devis signé, sans envoi réel."
-    : listening ? state : `Ligne ${count} sur ${quote.lines.length}. Total ${euro(total)}.`;
+  const label = totalShown ? quote.totalLabel : "Sous-total HT";
+  const total = totalShown ? quote.total : quote.lines.reduce((sum, line, i) => (i < count ? sum + line.amount : sum), 0);
+  const state = sent ? "Envoyé" : listening ? "Vous parlez" : "Brouillon";
+  const announcement = sent ? "Envoi simulé. Aucun devis envoyé."
+    : listening ? state : `${state}. ${label} : ${euro(total)}.`;
 
   return (
     <div ref={(node) => { ref.current = node; depth.current = node; }} className={s.stage} role="group" aria-label="Démonstration locale du devis" aria-describedby={descriptionId}>
@@ -45,15 +42,15 @@ export function LivingQuote({ jobs, initialQuote }: { jobs: readonly DemoJobOpti
           <span>Sarah<small>{listening ? "vous écoute" : totalShown ? "a chiffré" : "chiffre"}</small></span>
         </p>
         <p className={s.spoken} aria-hidden="true">{typed}<span>{spoken.slice(typed.length)}</span></p>
-        <button type="button" className={s.next} onClick={() => { setIndex((index + 1) % jobs.length); replay(); }}>
+        <button type="button" className={s.next} onClick={() => { setSent(false); setIndex((index + 1) % jobs.length); replay(); }}>
           Un autre chantier<ArrowRight aria-hidden="true" />
         </button>
       </div>
 
-      <article className={s.sheet} data-signed={signed || undefined} aria-hidden="true">
+      <article className={s.sheet}>
         <header>
-          <p>{quote.client}<small>Devis DEV-2026-001, exemple</small></p>
-          <span className={s.state} data-state={signed ? "signed" : sent ? "sent" : undefined}>{(sent || signed) && <Check />}{state}</span>
+          <p>{quote.client}<small>{index === 0 ? "DEV-2026-001 · Exemple" : "Exemple indépendant"}</small></p>
+          <span className={s.state} data-state={sent ? "sent" : undefined}>{state}</span>
         </header>
         <ul>
           {quote.lines.map((line, i) => (
@@ -66,18 +63,20 @@ export function LivingQuote({ jobs, initialQuote }: { jobs: readonly DemoJobOpti
         </ul>
         <footer>
           <div>
-            <span>{quote.totalLabel}</span>
+            <span>{label}</span>
             <strong>{euro(total)}</strong>
           </div>
-          <svg viewBox="0 0 172 46" data-signed={signed || undefined}><path d={SIGNATURE} pathLength={1} /></svg>
+          {totalShown && quote.totalLabel === "Total TTC" && <span>TVA 10 %<br />{euro(quote.total - quote.section)}</span>}
         </footer>
+        {measured ? <a className={s.review} href="#chiffrer">Vérifier les mesures</a> : (
+          <button type="button" className={s.review} disabled={!totalShown || sent} onClick={() => setSent(true)}>
+            {sent ? "Envoi simulé" : "Vérifier et envoyer"}
+          </button>
+        )}
+        {!measured && <small className={s.example}>Démonstration sans envoi réel</small>}
       </article>
 
-      <div id={descriptionId} className="sr-only" data-lire>
-        <p>Exemple, rien n’est envoyé. {quote.client}, {quote.title}. {spoken}</p>
-        <ul>{quote.lines.map((line) => <li key={line.label}>{line.label}, {line.detail}, {euro(line.amount)}</li>)}</ul>
-        <p>{quote.totalLabel} : {euro(quote.total)}.</p>
-      </div>
+      <p id={descriptionId} className="sr-only" data-lire>{quote.title}. {spoken}</p>
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-lire>{announcement}</p>
     </div>
   );

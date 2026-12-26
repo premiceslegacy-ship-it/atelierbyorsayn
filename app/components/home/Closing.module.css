@@ -14,7 +14,7 @@
 .closing :focus-visible { outline: 3px solid var(--at-amber-light); outline-offset: 3px; }
 
 @media (max-width: 760px) {
-  .street { width: 140%; max-width: none; margin-left: -20%; }
+  .street { transform: scale(1.09) translateY(calc(var(--sc, 0) * 7px)); }
   .copy { gap: 22px; margin-top: -8%; padding-bottom: 40px; }
   .actions { flex-direction: column; }
 }

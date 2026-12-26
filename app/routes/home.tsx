@@ -1,7 +1,7 @@
 import type { MetaFunction } from "react-router";
 import HomePage from "../components/HomePage";
 import { StructuredData } from "../components/StructuredData";
-import { PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_DAYS } from "../data/site";
+import { PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_LIMITS } from "../data/site";
 import { HOME_FAQ } from "../data/home";
 
 export const meta: MetaFunction = () => [
@@ -61,8 +61,8 @@ const schemas = [
           priceCurrency: "EUR",
           priceSpecification: { "@type": "UnitPriceSpecification", price: tier.price, priceCurrency: "EUR", unitText: "mois" },
           description: tier.trial
-            ? `Sans frais de départ. Pro offert pendant ${TRIAL_DAYS} jours sans carte bancaire pour les entreprises éligibles, après vérification de leur email et des informations de l'entreprise. Aucun prélèvement automatique à l'expiration.`
-            : "Sans frais de départ. Pas d'essai gratuit automatique ; le checkout Stripe est généré après l'onboarding.",
+            ? `${tier.quotas.join(", ")}. Essai sans carte pour les entreprises éligibles : ${TRIAL_LIMITS}. Aucun prélèvement automatique à l'expiration.`
+            : `${tier.quotas.join(", ")}. Sans frais de départ ni essai gratuit automatique.`,
         })),
       ],
     },

@@ -1,4 +1,4 @@
-import { MARTIN_QUOTE, euro } from "./demo";
+import { euro, type MartinQuote } from "./demo";
 import { Section } from "./Section";
 import { useSeen } from "./useSeen";
 import { useDepth } from "./useDepth";
@@ -10,7 +10,7 @@ const REFORM = [
 ] as const;
 
 /** La facture sort en PDF avec son XML Factur-X ; l'achat se répartit entre deux chantiers. */
-export function Invoices() {
+export function Invoices({ quote }: { quote: MartinQuote }) {
   const { ref, seen } = useSeen<HTMLDivElement>();
   const depth = useDepth<HTMLDivElement>();
   return (
@@ -24,7 +24,7 @@ export function Invoices() {
           </div>
           <div className={s.facts}>
             <h3>Prête pour la réforme, <span>en PDF et XML Factur-X.</span></h3>
-            <p className={s.number}>FAC-2026-014<b>{euro(MARTIN_QUOTE.total)}</b></p>
+            <p className={s.number}>{quote.client} · FAC-2026-014<b>{euro(quote.total)}</b>TTC · Devis DEV-2026-001</p>
             <ul aria-label="Calendrier de la facturation électronique pour les TPE">
               {REFORM.map((step) => (
                 <li key={step.year}>
@@ -33,12 +33,12 @@ export function Invoices() {
                 </li>
               ))}
             </ul>
-            <p className={s.note}>La transmission passe par votre plateforme agréée.</p>
+            <p className={s.note}>Connexion à Super PDP incluse dans toutes les offres.</p>
           </div>
         </article>
 
         <article className={`${s.card} ${s.split}`}>
-          <h3>Un achat, <span>réparti sur deux chantiers.</span></h3>
+          <h3>Autre exemple : <span>un achat, deux chantiers.</span></h3>
           <div className={s.flow} role="img" aria-label="La facture plomberie-rhone.pdf de 1 000 € HT est répartie : 600 € sur la cuisine, 400 € sur la salle de bain.">
             <figure className={s.source}>
               <img src="/images/home/ico-pdf.webp" alt="" width="249" height="320" loading="lazy" />

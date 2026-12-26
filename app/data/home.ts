@@ -9,7 +9,7 @@ const HUMAN_REVIEW_FAQ = {
 
 const EINVOICE_FAQ = {
   question: "Et la facture électronique ?",
-  answer: "Atelier produit vos factures en PDF et en XML Factur-X. Depuis septembre 2026, toute entreprise doit pouvoir en recevoir ; les TPE devront en émettre en septembre 2027, via la plateforme agréée de leur choix.",
+  answer: "Atelier génère le PDF et le XML Factur-X. La connexion à Super PDP, plateforme agréée, est incluse dans toutes les offres. Si vous choisissez une autre plateforme, vous gérez la transmission et réglez ses frais éventuels à part.",
 };
 
 /** Questions utiles avant de démarrer, sans répéter les détails déjà visibles dans les offres. */
@@ -29,7 +29,7 @@ export const HOME_FAQ = [
   },
   {
     question: `Après les ${euros(SETUP_PRICE)}, l’IA coûte combien ?`,
-    answer: "Pas d’abonnement Atelier. L’IA est facturée à l’usage, zéro si vous ne l’utilisez pas. Une éventuelle plateforme agréée se règle à part.",
+    answer: "Avec l’offre clé en main, vous ne payez pas d’abonnement Atelier. Vous payez l’IA à l’usage. Si vous ne l’utilisez pas, elle ne vous coûte rien.",
   },
   EINVOICE_FAQ,
   {
@@ -40,7 +40,7 @@ export const HOME_FAQ = [
 
 /** Notes de source du pied de page, numérotées dans l'ordre d'apparition des chiffres. */
 export const HOME_NOTES = [
-  "Tarifs publics HT relevés en décembre 2026 : 1 utilisateur, mensuel. EBP Bâtiment Pro, Batappli Artisan, Obat Pro. L’IA du clé en main est exclue, facturée à l’usage.",
+  "Tarifs publics HT relevés en décembre 2026 pour un utilisateur au mois : EBP Bâtiment Pro (82 €), Batappli Artisan (79 €) et Obat Pro (49 €). L’offre clé en main exclut le coût de l’IA, facturée à l’usage.",
 ];
 
 /** Les trois questions communes aux pages métier. */

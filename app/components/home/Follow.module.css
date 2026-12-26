@@ -10,15 +10,19 @@
 /* L'aube d'un jour de chantier, les appareils entiers posés au bord bas. */
 .card.onsite { grid-column: span 12; flex-direction: row; gap: 24px; min-height: 640px; color: var(--at-chalk); --inner: rgb(248 242 234 / .1); --edge: linear-gradient(165deg, rgb(248 242 234 / .3), rgb(248 242 234 / .04) 45%, rgb(255 159 28 / .6)); --face: radial-gradient(60% 80% at 72% 108%, rgb(255 170 60 / .95), rgb(160 60 8 / .7) 45%, transparent 75%), linear-gradient(170deg, var(--at-night), #2a1406 70%); }
 .onsite h3 { max-width: 10em; align-self: flex-start; }
-.card.onsite h3 span { color: var(--at-soft-night); }
+.card.onsite, .card.margin { --at-soft: var(--at-soft-night); }
 .devices { position: relative; flex: 1; align-self: stretch; min-height: 568px; }
 .phone { position: absolute; bottom: 0; left: 50%; width: auto; height: 100%; transform: perspective(1400px) translate3d(calc(-64% + var(--mx, 0) * -8px), calc(var(--sc, 0) * 26px), 0) rotateY(calc(8deg + var(--mx, 0) * 5deg)); filter: drop-shadow(0 36px 34px rgb(20 8 0 / .5)); }
 .watch { position: absolute; bottom: 8%; left: 50%; width: auto; height: 46%; transform: perspective(900px) translate3d(calc(22% + var(--mx, 0) * -28px), calc(var(--sc, 0) * 64px), 0) rotateY(calc(-14deg + var(--mx, 0) * 8deg)); filter: drop-shadow(0 26px 24px rgb(20 8 0 / .5)); }
+.watch { aspect-ratio: 440 / 667; margin: 0; container-type: inline-size; }
+.watch img { width: 100%; height: auto; }
+.watch figcaption { position: absolute; inset: 22% 15% 21%; display: flex; flex-direction: column; justify-content: center; gap: 5cqw; padding: 6cqw; border-radius: 30% / 25%; background: linear-gradient(#113255, #000); color: #fff; font-size: 8cqw; line-height: 1.15; }
+.watch small { font-size: 8cqw; color: #a7d7ff; }
+.watch b { font-size: 10cqw; font-weight: 600; }
 
 /* La marge, de nuit : le cadran s'allume comme un tableau de bord. */
 .card.margin { grid-column: span 6; color: var(--at-chalk); --inner: rgb(248 242 234 / .08); --edge: linear-gradient(165deg, rgb(248 242 234 / .28), rgb(248 242 234 / .04) 45%, rgb(255 159 28 / .45)); --face: linear-gradient(#0f0c0a, #0f0c0a); }
 .card.margin h3 { position: relative; z-index: 1; }
-.card.margin h3 span { color: var(--at-soft-night); }
 /* La preuve en volume derrière, le cadran sur une plaque de verre devant. */
 .proof { display: block; width: calc(100% + 72px); max-width: none; margin: 4px -36px 0; transform: scale(1.04) translate3d(calc(var(--mx, 0) * -10px), calc(var(--sc, 0) * 14px), 0); -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 78%, transparent); }
 .glass { position: relative; z-index: 1; margin: -72px -12px -12px; padding: 4px 24px 16px; border-radius: 24px; background: rgb(28 22 16 / .66); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: 0 0 0 1px rgb(248 242 234 / .14), 0 -20px 40px -30px rgb(0 0 0 / .8); transform: translate3d(calc(var(--mx, 0) * 4px), calc(var(--sc, 0) * -10px), 0); }

@@ -1,10 +1,10 @@
 .dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100svh - 32px); margin: auto; padding: 32px; border: 1px solid #e3e3e8; border-radius: 20px; background: #fff; color: #1a1a1a; overflow-y: auto; box-shadow: 0 24px 80px #00000029; }
 .dialog::backdrop { background: #00000059; }
 .dialog h2 { margin: 8px 36px 0 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
-.intro { margin: 16px 0 28px; color: #62626a; font-size: 16px; line-height: 1.5; }
+.intro { margin: 12px 0 20px; color: #62626a; font-size: 15px; line-height: 1.45; }
 .dialog :global(.lead-modal__close) { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: #f2f2f7; color: #1a1a1a; box-shadow: none; cursor: pointer; }
 .dialog :global(.lead-modal__close) svg { width: 18px; height: 18px; }
-.dialog :global(.lead-form) { display: grid; gap: 20px; }
+.dialog :global(.lead-form) { display: grid; gap: 16px; }
 .dialog :global(.lead-form__field) { display: grid; gap: 8px; min-width: 0; }
 .dialog fieldset { margin: 0; padding: 0; border: 0; }
 .dialog legend { margin-bottom: 12px; }

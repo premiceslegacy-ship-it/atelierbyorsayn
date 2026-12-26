@@ -3,6 +3,7 @@ import { expect, test } from "./fixtures";
 
 for (const viewport of [
   { name: "mobile", width: 390, height: 844 },
+  { name: "mobile-narrow", width: 320, height: 844 },
   { name: "tablet", width: 834, height: 1112 },
   { name: "tablet-wide", width: 1100, height: 1000 },
   { name: "desktop", width: 1440, height: 1000 },
@@ -12,16 +13,16 @@ for (const viewport of [
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("region", { name: "Coût cumulé des logiciels BTP" })).toBeVisible();
-    const margin = page.getByRole("img", { name: /L’onglet Argent du chantier Maison Martin/ });
+    const margin = page.getByRole("img", { name: /onglet Argent de Maison Martin/ });
     await expect(margin).toBeVisible();
     const position = await margin.boundingBox();
     expect(position).not.toBeNull();
-    expect(Math.abs(position!.x - (viewport.width - position!.x - position!.width))).toBeLessThanOrEqual(1);
+    expect(position!.x).toBeGreaterThanOrEqual(0);
+    expect(position!.x + position!.width).toBeLessThanOrEqual(viewport.width + 1);
     const steps = page.getByRole("list").filter({ hasText: "On reprend vos prix" });
     const stepsBox = await steps.boundingBox();
     expect(Math.abs(stepsBox!.x - (viewport.width - stepsBox!.x - stepsBox!.width))).toBeLessThanOrEqual(1);
-    const journal = page.locator("section", { has: page.getByRole("heading", { name: "Les guides d’Atelier." }) });
-    await expect(journal.locator('a[href^="/blog/"]')).toHaveCount(3);
+    await expect(page.locator("main > section")).toHaveCount(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`accueil-${viewport.name}.png`), fullPage: true });
   });

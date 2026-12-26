@@ -44,6 +44,16 @@ it("garde la réponse du formulaire et transmet la page et les paramètres de ca
   });
 });
 
+it("transmet les champs d'un nouveau formulaire et accepte un e-mail sans téléphone", async () => {
+  let transmises: Record<string, unknown> = {};
+  globalThis.fetch = (async (_input, init) => { transmises = JSON.parse(String(init?.body)) as Record<string, unknown>; return Response.json({ ok: true }); }) as typeof fetch;
+  const { telephone: _telephone, ...sansTelephone } = valide;
+  assert.equal((await soumettre({ ...sansTelephone, email: "lina@example.fr", metier: "Vitrier", budget: "5 000 €", souhaits: ["Devis", "Factures"] })).status, 200);
+  assert.deepEqual([transmises.email, transmises.telephone, transmises.metier, transmises.budget, transmises.souhaits], ["lina@example.fr", "", "Vitrier", "5 000 €", ["Devis", "Factures"]]);
+  assert.equal("key" in transmises, false);
+  assert.equal((await soumettre(sansTelephone)).status, 400);
+});
+
 it("refuse une saisie invalide ou trop grande avant le transfert", async () => {
   let appels = 0;
   globalThis.fetch = (async () => { appels++; return Response.json({ ok: true }); }) as typeof fetch;

@@ -15,6 +15,8 @@ type PricingProps = {
   simulatorProfile?: TradeSimulatorProfile;
   /** Numéro de la note de source des prix du marché, dans le pied de page. */
   sourceNote?: number;
+  /** Affiche le parcours d’installation dans la section tarifaire. */
+  showSetupSteps?: boolean;
 };
 
 const EUR = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
@@ -24,11 +26,11 @@ const SETUP_INCLUDES = [
   "30 jours d’aide, dont 14 en priorité",
 ];
 const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
-  pro: { who: "Pour l’artisan qui fait ses devis lui-même.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "1 h de conversation à la voix avec Sarah"] },
-  expert: { who: "Pour l’équipe qui chiffre tous les jours.", lines: ["Sarah sans limite de demandes", "5 h de conversation à la voix avec Sarah", "Imports de catalogue illimités"] },
+  pro: { who: "Pour l’artisan en solo.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "1 h de conversation à la voix avec Sarah"] },
+  expert: { who: "Pour les équipes qui chiffrent.", lines: ["Sarah sans limite de demandes", "5 h de conversation à la voix avec Sarah", "Imports de catalogue illimités"] },
 };
 
-export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
+export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false }: PricingProps) {
   const source = sourceSuffix ? `pricing-${sourceSuffix}` : "pricing";
   const openLeadModal = useContext(OpenLeadModalContext);
   const setupSource = `${source}-done-for-you`;
@@ -40,14 +42,21 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
         <h2 id="pricing-title">Payez une fois.<br />Gardez Atelier.</h2>
         <p>Ou commencez seul, au mois, avec {TRIAL_DAYS} jours offerts.</p>
       </div>
+      {showSetupSteps && (
+        <ol className={styles.setupSteps} aria-label="Mise en place du clé en main">
+          <li><span>01</span><strong>On reprend vos prix</strong></li>
+          <li><span>02</span><strong>On règle Atelier avec vous</strong></li>
+          <li><span>03</span><strong>Vous relisez le premier devis</strong></li>
+        </ol>
+      )}
 
       <div className={styles.offers}>
-        <article className={styles.setup} aria-labelledby="setup-title">
+        <article className={styles.setup} aria-labelledby="setup-title" data-utile="cout">
           <div>
             <p className={styles.kicker} id="setup-title">Atelier clé en main</p>
             <h3>Gardez vos prix et votre façon de travailler.</h3>
             <p className={styles.price}>
-              <del><span className="sr-only">Ancien prix : </span>{EUR.format(SETUP_PRICE_BEFORE)} €</del>
+              <del><span className="sr-only" data-lire>Ancien prix : </span>{EUR.format(SETUP_PRICE_BEFORE)} €</del>
               <span><strong>{EUR.format(SETUP_PRICE)} €</strong> HT, une fois</span>
             </p>
             <p className={styles.gain}><strong>{EUR.format(fiveYearGap)} € de moins</strong> sur 5 ans qu’avec EBP Bâtiment Pro, hors IA.</p>
@@ -75,7 +84,7 @@ export function Pricing({ sourceSuffix, note, sourceNote }: PricingProps) {
           {PRICING_TIERS.map((tier) => {
             const copy = TIER_LINES[tier.id];
             return (
-              <article key={tier.id} className={styles.tier} aria-labelledby={`tier-${tier.id}`}>
+              <article key={tier.id} className={styles.tier} aria-labelledby={`tier-${tier.id}`} data-utile="cout">
                 <div className={styles.tierHead}>
                   <h3 id={`tier-${tier.id}`}>{tier.name}</h3>
                   <p><strong>{tier.price} €</strong> HT / mois</p>
@@ -112,7 +121,7 @@ export function CostComparison({ sourceNote }: { sourceNote?: number }) {
   const priciest = rows.find((row) => !row.ours)!;
   const gap = priciest.total - setup.total;
   return (
-    <div className={styles.compare} role="region" aria-label="Coût cumulé des logiciels BTP">
+    <div className={styles.compare} role="region" aria-label="Coût cumulé des logiciels BTP" data-utile="cout">
       <div className={styles.compareHead}>
         <div>
           <h3>Prix du logiciel sur {years} ans{sourceNote ? <sup><a href={`#note-${sourceNote}`} aria-label={`Source ${sourceNote}`}>{sourceNote}</a></sup> : null}</h3>

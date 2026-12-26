@@ -42,6 +42,25 @@ test("la navigation Produit montre les fonctions et le CTA ouvre le contact", as
   await nav.getByRole("button", { name: "Parler à Samuel", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+test("la démo du devis se rejoue en local, sans appel API", async ({ page }) => {
+  const apiCalls: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/api/")) apiCalls.push(request.url());
+  });
+  await page.goto("/");
+  const demo = page.getByRole("group", { name: "Démonstration locale du devis" });
+  const status = demo.getByRole("status");
+  await demo.getByRole("group", { name: "Exemples de chantier" }).getByRole("button", { name: "Peinture", exact: true }).click();
+  await expect(status).toContainText("Dictée simulée");
+  await expect(status).toContainText("Ligne 1", { timeout: 5000 });
+  await expect(status).toContainText("Envoyé", { timeout: 5000 });
+  await expect(demo.getByRole("button", { name: "Rejouer la démo" })).toBeVisible();
+  expect(apiCalls).toEqual([]);
+  await demo.getByRole("button", { name: "Rejouer la démo" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(status).toContainText("Dictée simulée");
+});
+
 
 test("fermer un contact en attente ne relance ni la capture ni WhatsApp après réouverture", async ({ page, context }) => {
   const { promise: pending, resolve: release } = Promise.withResolvers<void>();
@@ -62,7 +81,7 @@ test("fermer un contact en attente ne relance ni la capture ni WhatsApp après r
     await trigger.click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Prénom", { exact: true }).fill("Qualification");
-    await dialog.getByLabel("Téléphone", { exact: true }).fill("06 12 34 56 78");
+    await dialog.getByLabel("Téléphone ou e-mail", { exact: true }).fill("06 12 34 56 78");
     const [popup] = await Promise.all([
       page.waitForEvent("popup"),
       dialog.locator('button[type="submit"]').click(),
@@ -100,10 +119,10 @@ test("les champs obligatoires expliquent le blocage et les précisions restent f
   await dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click();
   await expect(dialog.getByText("Indiquez votre prénom.", { exact: true })).toBeVisible();
   await expect(dialog.getByLabel("Prénom", { exact: true })).toHaveAttribute("aria-invalid", "true");
-  await expect(dialog.getByLabel("Téléphone", { exact: true })).toHaveAttribute("aria-invalid", "true");
+  await expect(dialog.getByLabel("Téléphone ou e-mail", { exact: true })).toHaveAttribute("aria-invalid", "true");
   expect(captured).toBeUndefined();
   await dialog.getByLabel("Prénom", { exact: true }).fill("Julien");
-  await dialog.getByLabel("Téléphone", { exact: true }).fill("06 12 34 56 78");
+  await dialog.getByLabel("Téléphone ou e-mail", { exact: true }).fill("06 12 34 56 78");
   const optional = dialog.locator("summary");
   await optional.click();
   await dialog.getByLabel("Entreprise", { exact: true }).fill("Entreprise de démonstration");
@@ -115,7 +134,27 @@ test("les champs obligatoires expliquent le blocage et les précisions restent f
     dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click(),
   ]);
   await popup.waitForURL(/wa\.me\/33651664068/);
-  expect(captured).toMatchObject({ prenom: "Julien", telephone: "06 12 34 56 78", entreprise: "Entreprise de démonstration", metier: "Électricien" });
+  expect(captured).toMatchObject({ prenom: "Julien", telephone: "06 12 34 56 78", email: "", entreprise: "Entreprise de démonstration", metier: "Électricien" });
   expect(captured).toMatchObject({ page: "/", utm_source: "atelier-test", utm_campaign: "demande-verif" });
+  await popup.close();
+});
+test("un e-mail seul part sous la clé email", async ({ page, context }) => {
+  let captured: Record<string, unknown> | undefined;
+  await page.route("**/api/lead", (route) => {
+    captured = route.request().postDataJSON();
+    return route.fulfill({ contentType: "application/json", body: "{}" });
+  });
+  await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Brouillon isolé</title>" }));
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Prénom", { exact: true }).fill("Lina");
+  await dialog.getByLabel("Téléphone ou e-mail", { exact: true }).fill("lina@example.fr");
+  const [popup] = await Promise.all([
+    page.waitForEvent("popup"),
+    dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click(),
+  ]);
+  await popup.waitForURL(/wa\.me\/33651664068/);
+  expect(captured).toMatchObject({ key: "general", telephone: "", email: "lina@example.fr" });
   await popup.close();
 });

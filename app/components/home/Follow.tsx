@@ -111,12 +111,26 @@ function EInvoice() {
   );
 }
 
+/** Sur place : l'app sur iPhone avec un chantier d'exemple, l'heure et la météo à la montre (Atelier n'a pas d'app Watch). */
+function OnSite() {
+  return (
+    <article className={`${s.card} ${s.onsite}`}>
+      <h3>Chantier</h3>
+      <img className={s.phone} src="/images/home/iphone-chantier-720.webp" width="720" height="1472" loading="lazy" decoding="async"
+        alt="Atelier sur iPhone : le chantier d'exemple Peinture du salon à Nantes, avancé à 33 %, avec son budget et ses travaux." />
+      <img className={s.watch} src="/images/home/watch-meteo-440.webp" width="440" height="667" loading="lazy" decoding="async"
+        alt="Apple Watch affichant 8:09 et la météo à Nantes : 8 degrés, éclaircies." />
+    </article>
+  );
+}
+
 export function Follow() {
   return (
     <Section name="Suivre" title={<>La marge, les heures, <span>les factures.</span></>}>
       <div className={s.grid}>
         <Margin />
         <Sarah />
+        <OnSite />
         <Supplier />
         <Planning />
         <EInvoice />

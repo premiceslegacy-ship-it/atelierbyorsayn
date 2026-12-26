@@ -19,10 +19,13 @@ test("la comparaison des logiciels BTP suit la durée choisie", async ({ page })
 
 test("chaque chiffre de marché renvoie à sa note de source", async ({ page }) => {
   await page.goto("/");
-  for (const n of [1, 2, 3]) {
+  const notes = page.getByRole("complementary", { name: "Sources" }).getByRole("listitem");
+  await expect(notes).toContainText(["Qonto et OpinionWay", "Tarifs publics HT"]);
+  for (const [index, note] of (await notes.all()).entries()) {
+    const n = index + 1;
     const link = page.getByRole("link", { name: `Source ${n}`, exact: true }).first();
     await link.click();
     await expect(page).toHaveURL(new RegExp(`#note-${n}$`));
-    await expect(page.locator(`#note-${n}`)).toBeInViewport();
+    await expect(note).toBeInViewport();
   }
 });

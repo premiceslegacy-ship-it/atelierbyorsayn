@@ -30,7 +30,7 @@ async function submitContact(page: Page) {
   await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Prénom", { exact: true }).fill("Qualification");
-  await dialog.getByLabel("Téléphone", { exact: true }).fill("06 12 34 56 78");
+  await dialog.getByLabel("Téléphone ou e-mail", { exact: true }).fill("06 12 34 56 78");
   const [popup] = await Promise.all([
     page.waitForEvent("popup"),
     dialog.getByRole("button", { name: "Continuer sur WhatsApp", exact: true }).click(),

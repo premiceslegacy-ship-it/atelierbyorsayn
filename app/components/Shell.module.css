@@ -1,18 +1,18 @@
 .header { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: saturate(1.8) blur(22px); backdrop-filter: saturate(1.8) blur(22px); box-shadow: 0 .5px 0 rgba(20, 18, 14, .14), 0 10px 30px -18px rgba(20, 18, 14, .18); color: #1a1a1a; }
-.nav { width: min(1200px, calc(100% - 64px)); height: 52px; margin: auto; display: flex; align-items: center; gap: 48px; }
+.nav { width: var(--site-width); height: 52px; margin: auto; display: flex; align-items: center; gap: 48px; }
 .logo { display: flex; align-items: center; min-height: 44px; flex-shrink: 0; }
 .logo img { width: 142px; height: auto; }
 .links { display: flex; gap: 28px; margin-left: auto; }
 .links a, .login { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; }
 .links a:hover, .login:hover { color: #744000; }
 .actions { display: flex; gap: 20px; align-items: center; }
-.cta { composes: button--primary from global; position: relative; min-height: 34px; padding: 0 16px; font-size: 13.5px; font-weight: 650; letter-spacing: -.005em; white-space: nowrap; }
+.cta { composes: button--primary from global; position: relative; min-height: 34px; padding: 0 16px; font-size: var(--site-small); font-weight: 650; letter-spacing: -.005em; white-space: nowrap; }
 .cta::after { content: ""; position: absolute; inset: -5px -4px; }
 .toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
 .toggle svg { width: 22px; height: 22px; }
 .mobile { display: none; }
 .header :focus-visible, .footer :focus-visible { outline: 3px solid #a35400; outline-offset: 4px; border-radius: 4px; }
-.footer { background: #1a1a1a; color: #fff; padding: 80px max(24px, calc((100% - 1200px) / 2)) 28px; }
+.footer { background: #1a1a1a; color: #fff; padding: 80px var(--site-gutter) 28px; }
 .footerGrid { display: grid; grid-template-columns: 1.5fr .8fr 1.2fr 1fr; gap: 48px; }
 .footerGrid > div { min-width: 0; }
 .footerLogo { display: inline-flex; align-items: center; height: 44px; }
@@ -22,13 +22,14 @@
 .footerGrid > div > a:not(.footerLogo), .footerGrid button { display: flex; align-items: center; min-height: 44px; padding: 8px 0; color: #b8b8bd; font-size: 14px; line-height: 1.45; text-align: left; }
 .footerGrid button { background: none; border: 0; cursor: pointer; }
 .footerGrid a:hover, .footerGrid button:hover { color: #fff; }
-.footerBottom { display: flex; justify-content: space-between; gap: 20px; margin-top: 64px; padding-top: 24px; border-top: 1px solid #414145; color: #b8b8bd; font-size: 12px; line-height: 1.5; }
+.footerBottom { display: flex; justify-content: space-between; gap: 20px; margin-top: 64px; padding-top: 24px; border-top: 1px solid #414145; color: #b8b8bd; font-size: var(--site-small); line-height: 1.5; }
 @media (max-width: 760px) {
- .nav { width: calc(100% - 32px); height: 48px; gap: 8px; }
+ .header { position: relative; inset: auto; }
+ .nav { height: 48px; gap: 8px; }
  .logo img { width: 100px; }
  .links, .login { display: none; }
  .actions { margin-left: auto; gap: 4px; }
- .cta { min-height: 32px; padding: 0 13px; font-size: 13px; }
+ .cta { min-height: 34px; padding: 0 13px; font-size: var(--site-small); }
  .toggle { display: inline-flex; }
  .mobile { display: flex; flex-direction: column; padding: 8px 24px 20px; border-top: .5px solid rgba(20, 18, 14, .12); }
  .mobile a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }

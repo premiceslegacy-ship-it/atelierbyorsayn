@@ -28,8 +28,8 @@
 .glass img.round { border-radius: 50%; }
 .glass span { display: grid; gap: 1px; min-width: 0; }
 .glass b { overflow: hidden; font-size: 14px; font-weight: 600; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
-.glass small { overflow: hidden; color: #3d3c43; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-.glass time { align-self: start; color: #55545b; font-size: 12px; }
+.glass small { color: #3d3c43; font-size: var(--site-small); }
+.glass time { align-self: start; color: #55545b; font-size: var(--site-small); }
 .dark { color: #fff; }
 .dark small { color: #c9c9d1; }
 .dark time { color: #a9a9b2; }

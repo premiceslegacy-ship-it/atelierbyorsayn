@@ -1,0 +1,14 @@
+.closing { padding: 56px 0 64px; background: #080807; color: #fff; }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; width: var(--site-width); margin: 0 auto; }
+.inner h2 { max-width: 12ch; margin: 0; font-size: clamp(38px, 4.4vw, 58px); font-weight: 600; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
+.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.actions a:not(:first-child) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 550; }
+.actions a:not(:first-child) svg { width: 18px; height: 18px; color: #ffb347; }
+.actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.closing :focus-visible { outline: 3px solid #ffca70; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .inner h2 { max-width: 14ch; font-size: clamp(40px, 10vw, 52px); }
+  .actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+}
+@media (max-width: 360px) { .actions { flex-direction: column; align-items: flex-start; } }

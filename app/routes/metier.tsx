@@ -8,8 +8,11 @@ import { Pricing } from "../components/Pricing";
 import { LeadCaptureModal } from "../components/LeadCaptureModal";
 import { OpenLeadModalContext } from "../lib/leadModal";
 import { getMetierLeadConfig, getSetupLeadConfig } from "../data/leadForms";
-import { Closing, Faq, Features, Hero, Steps } from "../components/HomePage";
-import { htQuote } from "../components/home/demo";
+import { Closing } from "../components/home/Closing";
+import { Faq } from "../components/home/Faq";
+import { Hero } from "../components/home/Hero";
+import { Features, Steps } from "../components/home/TradeSections";
+import { htQuote, tradeDemoJobs } from "../components/home/demo";
 import { METIER_COMMON_FAQ } from "../data/home";
 import { useLiquidGlass } from "../lib/useLiquidGlass";
 import h from "../components/home/Home.module.css";
@@ -79,17 +82,17 @@ export default function MetierRoute() {
         <StructuredData data={schema} />
         <main className={h.page}>
           <Hero
-            photo={false}
             titleId="trade-title"
             title={<>{metier.hero.headline} <em>{metier.hero.accent}</em></>}
             text={metier.hero.subheadline}
             quote={quote}
+            jobs={tradeDemoJobs(metier.slug, metier.metier, quote)}
           />
           <Features copy={metier.vignettes} quote={quote} />
           <Steps />
           <div className={h.pricingBand}><Pricing sourceSuffix={metier.slug} /></div>
           <Faq items={faq} title="Avant de démarrer." source={`metier-${metier.slug}`} />
-          <Closing quote={quote} />
+          <Closing />
         </main>
         <LeadCaptureModal
           open={leadModalSource !== null}

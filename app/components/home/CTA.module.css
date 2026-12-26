@@ -1,0 +1,6 @@
+.primary { composes: button--primary from global; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: center; }
+.primary svg, .textLink svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.textLink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #995000; font-size: 15px; font-weight: 600; }
+.textLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.primary:focus-visible, .textLink:focus-visible { outline: 3px solid #995000; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .primary { transition: none; } }

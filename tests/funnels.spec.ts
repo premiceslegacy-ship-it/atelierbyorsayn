@@ -73,7 +73,7 @@ for (const metier of metiers) {
       await expect(setupDialog).not.toBeVisible();
     }
 
-    await page.getByRole("main").getByRole("button", { name: "Récupérer mes soirées", exact: true }).last().click();
+    await page.getByRole("navigation", { name: "Navigation principale" }).getByRole("button", { name: "Parler à Samuel", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await dialog.getByLabel("Prénom").fill("Test");

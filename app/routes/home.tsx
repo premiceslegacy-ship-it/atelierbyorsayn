@@ -5,11 +5,11 @@ import { PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_DAYS } from "../data/site";
 import { HOME_FAQ } from "../data/home";
 
 export const meta: MetaFunction = () => [
-  { title: "Atelier : Le logiciel de gestion des artisans du BTP" },
-  { name: "description", content: "Devis, factures, planning et marge : gardez le suivi de vos chantiers dans Atelier, au bureau comme sur le terrain. L’application des artisans du BTP." },
+  { title: "Atelier : le devis à la voix pour les artisans du BTP" },
+  { name: "description", content: "Dictez un chantier à Sarah, relisez le devis, puis envoyez-le. Atelier suit aussi l’équipe, le planning et la marge." },
   { name: "robots", content: "index, follow" },
-  { property: "og:title", content: "Et si vous gagniez au moins 2 h par semaine sur vos devis ? | Atelier" },
-  { property: "og:description", content: "Dictez vos devis à Atelier au lieu de les retaper le soir. À 20 min gagnées par devis, 6 suffisent." },
+  { property: "og:title", content: "Rentrez sans devis à retaper. | Atelier" },
+  { property: "og:description", content: "Un devis préparé à la voix, relu par vous et prêt à envoyer. Découvrez Atelier, l’outil des artisans du BTP." },
   { property: "og:type", content: "website" },
   { property: "og:url", content: `${SITE_URL}/` },
   { property: "og:image", content: `${SITE_URL}/product/og.jpg` },

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Check, Clock, Eye, FileSpreadsheet, FileText, Inbox, Mic, Split } from "lucide-react";
-import { PhoneChantier, Screen } from "./AppUI";
+import { PhoneChantier } from "./AppUI";
+import { useScene } from "./useScene";
 import s from "./Scenes.module.css";
 import { Glass } from "./Glass";
 import { euro, MARTIN_QUOTE, type DemoQuote } from "./demo";
@@ -50,13 +51,24 @@ export function DictationScene({ quote = MARTIN_QUOTE }: { quote?: DemoQuote }) 
   );
 }
 
-/** La fiche chantier sur téléphone, avec ce que l'équipe vient d'y faire. */
+const POCKET_TIMING = [900, 1250];
+
 export function PocketScene() {
+  const { ref, step } = useScene(POCKET_TIMING);
+  const photo = step > 1;
   return (
-    <div className={`${s.panel} ${s.rings} ${s.tCool}`} aria-hidden="true">
-      <div className={s.phone}><Screen w={390} h={844}><PhoneChantier /></Screen></div>
-      <Notif className={s.toastTask} icon={FACES.marc} title="Marc Dubois" text="A terminé Préparer le chantier" />
-      <Notif className={s.toastPhoto} icon={APP_ICON} title="Photo ajoutée" text="Salle de bain - Martin" />
+    <div ref={ref} className={s.pocket} aria-hidden="true">
+      <div className={s.phone}>
+        <PhoneChantier done={step > 0} photo={photo} />
+        <div className={s.notification} data-visible={step === 1}>
+          <img src={FACES.marc} width="40" height="40" alt="" />
+          <span><b>Marc Dubois</b><small>Réseaux d’eau terminés</small></span>
+        </div>
+        <div className={s.notification} data-visible={photo}>
+          <img src={APP_ICON} width="40" height="40" alt="" />
+          <span><b>Photo ajoutée</b><small>Marc Dubois · Salle de bain</small></span>
+        </div>
+      </div>
     </div>
   );
 }

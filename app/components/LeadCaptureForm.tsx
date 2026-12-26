@@ -9,11 +9,14 @@ export type LeadFormValues = {
   prenom: string;
   entreprise: string;
   telephone: string;
+  email: string;
   metier: string;
   /** Affiché uniquement quand config.showMetaux est vrai (tôlier/métallier). */
   metaux: string[];
   douleurs: string[];
 };
+
+type LeadFormDraft = Omit<LeadFormValues, "telephone" | "email"> & { contact: string };
 
 /** Payload envoyé à /api/lead : les valeurs, le canal, l'offre, la page et la campagne. */
 export type LeadSubmission = LeadFormValues & {
@@ -34,6 +37,8 @@ const PHONE_MIN_DIGITS = 9;
 function isPhonePlausible(value: string) {
   return value.replace(/\D/g, "").length >= PHONE_MIN_DIGITS;
 }
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 
 export function LeadCaptureForm({
   config,
@@ -46,10 +51,10 @@ export function LeadCaptureForm({
   submitting: boolean;
   submitLabel?: string;
 }) {
-  const [values, setValues] = useState<LeadFormValues>({
+  const [values, setValues] = useState<LeadFormDraft>({
     prenom: "",
     entreprise: "",
-    telephone: "",
+    contact: "",
     metier: config.defaultMetier ?? "",
     metaux: [],
     douleurs: [],
@@ -59,8 +64,10 @@ export function LeadCaptureForm({
   const [fromAds] = useState(isAdsLanding);
   const formId = useId();
 
-  const phoneValid = isPhonePlausible(values.telephone);
-  const canSubmit = values.prenom.trim().length > 0 && phoneValid;
+  const phoneValid = isPhonePlausible(values.contact);
+  const emailValid = EMAIL_PATTERN.test(values.contact.trim());
+  const contactValid = phoneValid || emailValid;
+  const canSubmit = values.prenom.trim().length > 0 && contactValid;
 
   const toggleIn = (field: "metaux" | "douleurs", value: string) => {
     setValues((prev) => ({
@@ -77,8 +84,12 @@ export function LeadCaptureForm({
         setTouched(true);
         if (!canSubmit) return;
         const utm = new URLSearchParams(window.location.search);
+        const { contact, ...leadValues } = values;
+        const isEmail = EMAIL_PATTERN.test(contact.trim());
         onSubmit({
-          ...values,
+          ...leadValues,
+          telephone: isEmail ? "" : contact.trim(),
+          email: isEmail ? contact.trim() : "",
           key: config.key,
           source: fromAds ? "Ads" : config.source,
           offer: config.offer,
@@ -110,20 +121,20 @@ export function LeadCaptureForm({
 
 
       <div className="lead-form__field">
-        <label htmlFor={`${formId}-telephone`}>Téléphone</label>
+        <label htmlFor={`${formId}-contact`}>Téléphone ou e-mail</label>
         <input
-          id={`${formId}-telephone`}
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          value={values.telephone}
-          onChange={(event) => setValues((prev) => ({ ...prev, telephone: event.target.value }))}
-          placeholder="06 12 34 56 78"
-          aria-invalid={touched && !phoneValid || undefined}
-          aria-describedby={touched && !phoneValid ? `${formId}-telephone-error` : undefined}
+          id={`${formId}-contact`}
+          type="text"
+          inputMode="text"
+          autoComplete="on"
+          value={values.contact}
+          onChange={(event) => setValues((prev) => ({ ...prev, contact: event.target.value }))}
+          placeholder="06 12 34 56 78 ou vous@entreprise.fr"
+          aria-invalid={touched && !contactValid || undefined}
+          aria-describedby={touched && !contactValid ? `${formId}-contact-error` : undefined}
           required
         />
-        {touched && !phoneValid && <small id={`${formId}-telephone-error`} className="lead-form__error">Numéro incomplet.</small>}
+        {touched && !contactValid && <small id={`${formId}-contact-error`} className="lead-form__error">Saisissez un téléphone ou un e-mail valide.</small>}
       </div>
 
       <details className="lead-form__optional">

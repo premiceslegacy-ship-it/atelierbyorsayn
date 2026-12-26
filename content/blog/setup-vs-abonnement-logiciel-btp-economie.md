@@ -62,7 +62,7 @@ Sans cet accompagnement, la mise en place d'un logiciel prend souvent plusieurs 
 
 Une fois le catalogue repris et l'équipe formée, l'outil reste actif sans dépendre d'un renouvellement mensuel. Sarah, l'assistante IA métier intégrée à Atelier, est incluse dans l'offre clé en main : elle continue de préparer les devis à partir d'une phrase dictée, de relancer les impayés au bon moment et de signaler les écarts de marge pendant le chantier, pas seulement à la facture finale.
 
-[Sarah travaille. Vous décidez.](/blog/secretaire-ia-artisan-sarah) Aucune action sensible ne part sans validation humaine : elle prépare, l'artisan vérifie. Seule la conversation vocale en direct avec Sarah reste réservée aux abonnements Pro et Expert : le setup couvre Sarah à l'écrit, pas la voix.
+[Sarah travaille. Vous décidez.](/blog/secretaire-ia-artisan-sarah) Aucune action sensible ne part sans validation humaine : elle prépare, l'artisan vérifie. Elle répond à l'écrit, comprend les messages vocaux et lit les photos.
 
 Le suivi de marge par chantier, décrit en détail dans [le calcul de marge chantier BTP](/blog/calcul-marge-chantier-btp), fonctionne dès le déploiement initial : chaque dépense terrain rattachée au bon chantier, chaque devis chiffré à partir du même catalogue de prix.
 
@@ -72,9 +72,9 @@ Le suivi de marge par chantier, décrit en détail dans [le calcul de marge chan
 
 Le prix couvre la configuration métier, la reprise du catalogue, une prise en main guidée en direct, puis 14 jours de support prioritaire. Sarah est disponible pour préparer les devis et les relances à l'écrit. Passé ce délai, l'accès reste actif sans abonnement mensuel. L'IA se paie ensuite à l'usage, avec un accès ouvert à votre nom : si vous ne l'utilisez pas, elle ne vous coûte rien. La connexion à la facturation électronique est incluse, sans surcoût.
 
-### Le setup inclut-il la conversation vocale avec Sarah ?
+### Le setup inclut-il les messages vocaux à Sarah ?
 
-Non. Sarah est disponible à l'écrit dans l'offre clé en main. La conversation vocale en direct avec Sarah reste une fonctionnalité réservée aux abonnements Pro et Expert.
+Oui. Dans l'offre clé en main, vous écrivez ou dictez à Sarah, avec l'IA facturée à l'usage.
 
 ### Que se passe-t-il si l'entreprise a besoin d'aide après les 14 jours de support prioritaire ?
 

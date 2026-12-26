@@ -13,15 +13,11 @@ for (const viewport of [
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("region", { name: "Coût cumulé des logiciels BTP" })).toBeVisible();
-    const margin = page.getByRole("img", { name: /onglet Argent de Maison Martin/ });
-    await expect(margin).toBeVisible();
-    const position = await margin.boundingBox();
-    expect(position).not.toBeNull();
-    expect(position!.x).toBeGreaterThanOrEqual(0);
-    expect(position!.x + position!.width).toBeLessThanOrEqual(viewport.width + 1);
-    const steps = page.getByRole("list").filter({ hasText: "On reprend vos prix" });
-    const stepsBox = await steps.boundingBox();
-    expect(Math.abs(stepsBox!.x - (viewport.width - stepsBox!.x - stepsBox!.width))).toBeLessThanOrEqual(1);
+    // Le mètre tiré change le mur et le total, au clavier aussi.
+    const tape = page.getByRole("slider", { name: "Longueur du mur, en centimètres" });
+    await tape.fill("640");
+    await expect(tape).toHaveAttribute("aria-valuetext", /6,40 mètres/);
+    await expect(page.getByText("Faïence, 16,00 m²")).toBeVisible();
     await expect(page.locator("main > section")).toHaveCount(7);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`accueil-${viewport.name}.png`), fullPage: true });

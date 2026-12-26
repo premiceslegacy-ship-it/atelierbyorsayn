@@ -1,6 +1,6 @@
-.faq { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: start; gap: clamp(36px, 7vw, 108px); width: var(--site-width); margin: 0 auto; padding: 112px 0 128px; color: #080807; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; width: var(--site-width); margin: 0 auto; padding: 184px 0 96px; color: #151311; }
 .faqHead { position: sticky; top: 96px; }
-.faqHead h2 { max-width: 8ch; margin: 0; font-size: clamp(38px, 4.4vw, 60px); font-weight: 600; letter-spacing: -.05em; line-height: 1.02; text-wrap: balance; }
+.faq .faqHead h2 { max-width: 12ch; margin: 0; font-size: clamp(28px, 2.9vw, 40px); font-weight: 450; letter-spacing: -.028em; line-height: 1.16; text-wrap: balance; }
 .faqHead a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; color: #995000; font-size: 15px; font-weight: 550; text-decoration: underline; text-underline-offset: 4px; }
 .faqList { border-top: 1px solid #d9d4ca; }
 .faqList details { border-bottom: 1px solid #d9d4ca; }
@@ -11,13 +11,11 @@
 .faqList details p { max-width: 62ch; padding: 0 36px 20px 0; color: #4d4b46; font-size: 15px; line-height: 1.55; }
 .faq :focus-visible { outline: 3px solid #995000; outline-offset: 4px; border-radius: 3px; }
 @media (max-width: 900px) {
-  .faq { grid-template-columns: 1fr; gap: 26px; padding: 88px 0 96px; }
+  .faq { grid-template-columns: 1fr; gap: 26px; padding: 104px 0 64px; }
   .faqHead { position: static; }
   .faqHead h2 { max-width: none; }
 }
 @media (max-width: 600px) {
-  .faq { padding: 76px 0 80px; }
-  .faqHead h2 { font-size: 38px; }
   .faqList summary { min-height: 60px; font-size: 16px; }
   .faqList details p { padding-right: 6px; font-size: 15px; }
 }

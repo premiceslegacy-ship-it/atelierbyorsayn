@@ -63,7 +63,7 @@ export function Footer() {
       <div className={styles.footerGrid}>
         <div>
           <Link className={styles.footerLogo} to="/" aria-label="Atelier, accueil">
-            <img src="/logo-atelier-blanc.png" alt="" width="706" height="80" loading="lazy" />
+            <img src="/logo-atelier-noir.svg" alt="" width="706" height="80" loading="lazy" />
           </Link>
           <p>Devis, factures et chantiers.<br />Du bureau au terrain.</p>
         </div>

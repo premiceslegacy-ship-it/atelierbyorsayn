@@ -49,11 +49,11 @@ export const PRICING_TIERS: PricingTier[] = [
     trial: true,
     benefits: [
       "Posez vos questions sur vos clients, chantiers et planning",
-      "Vous pouvez lui parler à la voix, y compris en direct au téléphone",
+      "Parlez-lui en message vocal, envoyez photos et plans",
       "Devis préparés par IA à partir d'un texte, d'un plan ou d'une photo",
       "Export PDF + XML Factur-X inclus ; la transmission dépend de votre plateforme agréée",
     ],
-    quotas: ["120 échanges avec Sarah / mois", "60 analyses de devis / mois", "Pré-métrés sur plan sans quota mensuel", "60 minutes de conversation vocale en direct / mois"],
+    quotas: ["120 échanges avec Sarah / mois", "60 analyses de devis / mois", "Pré-métrés sur plan sans quota mensuel"],
   },
   {
     id: "expert",
@@ -65,10 +65,10 @@ export const PRICING_TIERS: PricingTier[] = [
     badge: "Le choix des équipes qui grandissent",
     benefits: [
       "Devis, relances et analyses par IA sans quota mensuel",
-      "Conversation vocale en direct avec l'assistante : 5x plus de minutes qu'en Pro",
+      "Messages vocaux, photos et fichiers, sans limite",
       "Export PDF + XML Factur-X inclus ; la transmission dépend de votre plateforme agréée",
     ],
-    quotas: ["Échanges et analyses de devis illimités", "300 minutes de conversation vocale en direct / mois", "Extraction catalogue et imports illimités"],
+    quotas: ["Échanges et analyses de devis illimités", "Extraction catalogue et imports illimités"],
   },
 ];
 

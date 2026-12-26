@@ -1,24 +1,24 @@
-.section { width: var(--site-width); margin: 0 auto; padding: 120px 0 104px; scroll-margin-top: 40px; }
+.section { width: var(--site-width); margin: 0 auto; padding: 184px 0 0; scroll-margin-top: 40px; }
 .section h2, .section h3, .section p, .section ul { margin: 0; }
-.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 42px; text-align: left; }
-.intro h2 { max-width: 10ch; font-size: clamp(38px, 5vw, 64px); font-weight: 600; letter-spacing: -.05em; line-height: 1.02; }
-.intro p { max-width: 28ch; margin: 0 0 5px; color: #4d4b46; font-size: 17px; line-height: 1.45; }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-bottom: 40px; }
+.section .intro h2 { grid-column: 2; font-size: clamp(28px, 2.9vw, 40px); font-weight: 450; letter-spacing: -.028em; line-height: 1.16; }
+.intro p { grid-column: 2; grid-row: 2; max-width: 28ch; margin: 0 0 5px; color: #4d4b46; font-size: 17px; line-height: 1.45; }
 .setupSteps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: min(920px, 100%); margin: 0 auto 48px; padding: 0; list-style: none; }
 .setupSteps::before { content: ""; position: absolute; top: 17px; right: 12%; left: 12%; height: 1px; background: #d7d1c5; }
 .setupSteps li { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; color: #34312c; font-size: 14px; line-height: 1.35; }
-.setupSteps li > span { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid #d5b17b; border-radius: 50%; background: #f7f4ee; color: #8d4800; font-size: var(--site-small); font-weight: 650; font-variant-numeric: tabular-nums; }
+.setupSteps li > span { border-color: #e9e4dc !important; display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border: 1px solid #d5b17b; border-radius: 50%; background: #f7f4ee; color: #8d4800; font-size: var(--site-small); font-weight: 650; font-variant-numeric: tabular-nums; }
 .setupSteps strong { font-weight: 600; }
 
-.offers { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
-.setup { position: relative; display: flex; flex-direction: column; gap: 32px; overflow: hidden; padding: 44px; border-radius: 32px; background: linear-gradient(180deg, #1c1c1f, #121214); color: #fff; }
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.setup { position: relative; display: flex; flex-direction: column; gap: 32px; overflow: hidden; padding: 44px; border-radius: 24px; background: #151311; color: #fff; }
 .kicker { color: #ffb347; font-size: 14px; font-weight: 600; }
-.setup h3 { margin-top: 12px; font-size: clamp(30px, 3.2vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
+.setup h3 { margin-top: 12px; font-size: clamp(28px, 3vw, 36px); font-weight: 550; letter-spacing: -.035em; line-height: 1.08; }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 28px !important; color: #a8a8b0; font-size: 16px; }
 .price del { color: #8a8a92; font-size: 24px; text-decoration-thickness: 2px; text-decoration-color: #ff9f1c; }
 .price strong { color: #fff; font-size: clamp(52px, 5.4vw, 68px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
-.gain { margin-top: 14px !important; max-width: 420px; color: #c9c9cf; font-size: 16px; line-height: 1.5; }
+.gain { margin-top: 14px !important; max-width: 420px; color: #e6d6c6; font-size: 16px; line-height: 1.5; }
 .gain strong { color: #ffb347; font-weight: 600; }
-.includes { display: grid; gap: 14px; padding: 24px 0 0; border-top: 1px solid #2c2c31; list-style: none; }
+.includes { display: grid; gap: 14px; padding: 24px 0 0; border-top: 1px solid #2c2926; list-style: none; }
 .includes li { display: flex; gap: 12px; align-items: flex-start; color: #e8e8ec; font-size: 16px; line-height: 1.45; }
 .setupFoot { display: grid; justify-items: start; gap: 12px; margin-top: auto; }
 .aiExample { max-width: 42ch; color: #c9c9cf; font-size: 15px; line-height: 1.45; }
@@ -32,11 +32,11 @@
 .aiExample[open] summary { margin-bottom: 12px; }
 .aiExample p + p { margin-top: 8px; }
 @media (prefers-reduced-motion: no-preference) { .aiExample svg { transition: transform .25s ease; } }
-.primary { composes: button--primary from global; gap: 12px; min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 600; }
+.primary { composes: button--primary from global; border-radius: 999px; gap: 12px; min-height: 52px; padding: 0 26px; font-size: 17px; font-weight: 600; }
 .primary svg, .secondary svg { width: 18px; height: 18px; }
 
-.tiers { display: grid; gap: 20px; }
-.tier { display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 28px; background: #fff; box-shadow: 0 1px 2px rgba(20, 18, 14, .04), 0 12px 32px -18px rgba(20, 18, 14, .18); }
+.tiers { display: grid; gap: 16px; }
+.tier { display: flex; flex-direction: column; gap: 14px; padding: 32px; border: 1px solid #e9e4dc; border-radius: 24px; background: #fff; }
 .tierHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .tierHead h3 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
 .tierHead p { color: #62626a; font-size: 14px; white-space: nowrap; }
@@ -46,7 +46,7 @@
 .secondary { composes: button--primary from global; gap: 10px; align-self: flex-start; min-height: 46px; margin-top: auto; padding: 0 20px; font-size: 16px; font-weight: 600; }
 .note { margin-top: 20px !important; color: #62626a; font-size: 14px; text-align: center; }
 
-.compare { margin-top: 20px; padding: 40px 44px; border-radius: 32px; background: #fff; box-shadow: 0 1px 2px rgba(20, 18, 14, .04), 0 12px 32px -18px rgba(20, 18, 14, .18); }
+.compare { margin-top: 16px; padding: 40px 44px; border: 1px solid #e9e4dc; border-radius: 24px; background: #fff; }
 .compareHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
 .compareHead h3 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.03em; }
 .compareHead sup { margin-left: 2px; font-size: var(--site-small); font-weight: 500; }
@@ -69,24 +69,10 @@
 .section :focus-visible { outline: 3px solid #995000; outline-offset: 4px; }
 
 
-/* Matière : lumière du haut, filet chaud sur l'arête, panneaux texturés */
- .tier, .compare { position: relative; background: linear-gradient(180deg, #fff, #fbfaf6); box-shadow: 0 1px 2px #fff inset, 0 0 0 1px rgba(20, 18, 14, .045), 0 2px 4px rgba(20, 18, 14, .04), 0 28px 46px -30px rgba(20, 18, 14, .34); }
-.tier::before, .compare::before, .setup::before { content: ""; position: absolute; inset: 0; z-index: 3; padding: 1px; border-radius: inherit; background: linear-gradient(150deg, #fff 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 159, 28, .26) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
-.setup::before { background: linear-gradient(150deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 40%, rgba(255, 159, 28, .55) 100%); }
- .setup { box-shadow: 0 1px 2px rgba(255, 255, 255, .12) inset, 0 40px 70px -36px rgba(20, 18, 14, .6); }
-.setup > * { position: relative; z-index: 1; }
- .includes { padding: 22px; border: 0; border-radius: 22px; background: rgba(255, 255, 255, .055); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset, 0 1px 2px rgba(255, 255, 255, .1) inset; }
-.tierHead { padding: 18px 20px; border-radius: 20px; background-color: #f7f1e4; box-shadow: 0 0 0 1px rgba(150, 90, 0, .09) inset; }
-.tier { gap: 16px; }
- .track i { box-shadow: 0 1px 2px rgba(255, 255, 255, .5) inset; }
-.ours .track i { background: linear-gradient(180deg, #ffb347, #ff9f1c); }
-.track { box-shadow: 0 0 0 1px rgba(20, 18, 14, .04) inset; }
-
 @media (max-width: 900px) {
-  .section { padding: 88px 0 80px; }
-  .intro { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 32px; }
-  .intro h2 { max-width: 14ch; }
-  .intro p { margin: 0; }
+  .section { padding: 104px 0 0; }
+  .intro { grid-template-columns: minmax(0, 1fr); margin-bottom: 24px; }
+  .section .intro h2, .intro p { grid-column: 1; }
   .setupSteps { gap: 12px; margin-bottom: 32px; }
   .offers { grid-template-columns: minmax(0, 1fr); }
   .setup, .tier { min-width: 0; }

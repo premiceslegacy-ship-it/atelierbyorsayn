@@ -8,7 +8,7 @@ export const meta: MetaFunction = () => [
   { title: "Atelier : le devis à la voix pour les artisans du BTP" },
   { name: "description", content: "Dictez un chantier à Sarah, relisez le devis, puis envoyez-le. Atelier suit aussi l’équipe, le planning et la marge." },
   { name: "robots", content: "index, follow" },
-  { property: "og:title", content: "Rentrez sans devis à retaper. | Atelier" },
+  { property: "og:title", content: "Le devis part avant que vous quittiez le chantier. | Atelier" },
   { property: "og:description", content: "Un devis préparé à la voix, relu par vous et prêt à envoyer. Découvrez Atelier, l’outil des artisans du BTP." },
   { property: "og:type", content: "website" },
   { property: "og:url", content: `${SITE_URL}/` },
@@ -52,7 +52,7 @@ const schemas = [
           name: "Atelier Clé en main",
           price: SETUP_PRICE,
           priceCurrency: "EUR",
-          description: "Configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire. Aucun abonnement Atelier obligatoire ensuite ; IA facturée à l'usage, live vocal non inclus.",
+          description: "Configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire. Aucun abonnement Atelier obligatoire ensuite ; IA facturée à l'usage.",
         },
         ...PRICING_TIERS.map((tier) => ({
           "@type": "Offer",

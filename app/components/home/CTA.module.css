@@ -1,5 +1,8 @@
-.primary { composes: button--primary from global; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: center; }
-.primary svg, .textLink svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #151311; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; transition: background .15s, transform .12s; }
+.primary:hover { background: #2b2622; }
+.primary:active { transform: scale(.97); }
+.primary svg, .textLink svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.primary svg { color: #ffb347; }
 .textLink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #995000; font-size: 15px; font-weight: 600; }
 .textLink:hover { text-decoration: underline; text-underline-offset: 4px; }
 .primary:focus-visible, .textLink:focus-visible { outline: 3px solid #995000; outline-offset: 4px; }

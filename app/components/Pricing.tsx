@@ -26,8 +26,8 @@ const SETUP_INCLUDES = [
   "30 jours d’aide, dont 14 en priorité",
 ];
 const TIER_LINES: Record<string, { who: string; lines: string[] }> = {
-  pro: { who: "Pour l’artisan en solo.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "1 h de conversation à la voix avec Sarah"] },
-  expert: { who: "Pour les équipes qui chiffrent.", lines: ["Sarah sans limite de demandes", "5 h de conversation à la voix avec Sarah", "Imports de catalogue illimités"] },
+  pro: { who: "Pour l’artisan en solo.", lines: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "Messages vocaux, photos et fichiers"] },
+  expert: { who: "Pour les équipes qui chiffrent.", lines: ["Sarah sans limite de demandes", "Devis analysés sans limite", "Imports de catalogue illimités"] },
 };
 
 export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false }: PricingProps) {
@@ -35,12 +35,11 @@ export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false
   const openLeadModal = useContext(OpenLeadModalContext);
   const setupSource = `${source}-done-for-you`;
   const setupLabel = <>Choisir cette offre <ArrowRight aria-hidden="true" /></>;
-  const fiveYearGap = Math.max(...MARKET_SUBSCRIPTIONS.map((item) => item.monthly)) * 60 - SETUP_PRICE;
   return (
     <section id="tarifs" className={styles.section} aria-labelledby="pricing-title">
       <div className={styles.intro}>
         <h2 id="pricing-title">Payez une fois.<br />Gardez Atelier.</h2>
-        <p>Ou commencez seul, au mois, avec {TRIAL_DAYS} jours offerts.</p>
+        <p>Ou au mois, {TRIAL_DAYS} jours offerts.</p>
       </div>
       {showSetupSteps && (
         <ol className={styles.setupSteps} aria-label="Mise en place du clé en main">
@@ -59,7 +58,6 @@ export function Pricing({ sourceSuffix, note, sourceNote, showSetupSteps = false
               <del><span className="sr-only" data-lire>Ancien prix : </span>{EUR.format(SETUP_PRICE_BEFORE)} €</del>
               <span><strong>{EUR.format(SETUP_PRICE)} €</strong> HT, une fois</span>
             </p>
-            <p className={styles.gain}><strong>{EUR.format(fiveYearGap)} € de moins</strong> sur 5 ans qu’avec EBP Bâtiment Pro, hors IA.</p>
           </div>
           <ul className={styles.includes}>{SETUP_INCLUDES.map((item) => <li key={item}>{item}</li>)}</ul>
           <div className={styles.setupFoot}>

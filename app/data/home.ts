@@ -29,7 +29,7 @@ export const HOME_FAQ = [
   },
   {
     question: `Après les ${euros(SETUP_PRICE)}, l’IA coûte combien ?`,
-    answer: "Pas d’abonnement Atelier. L’IA est facturée à l’usage, zéro si vous ne l’utilisez pas. La conversation vocale en direct et une éventuelle plateforme agréée se règlent à part.",
+    answer: "Pas d’abonnement Atelier. L’IA est facturée à l’usage, zéro si vous ne l’utilisez pas. Une éventuelle plateforme agréée se règle à part.",
   },
   EINVOICE_FAQ,
   {
@@ -40,7 +40,6 @@ export const HOME_FAQ = [
 
 /** Notes de source du pied de page, numérotées dans l'ordre d'apparition des chiffres. */
 export const HOME_NOTES = [
-  "Étude Qonto et OpinionWay auprès de 300 dirigeants de TPE du BTP, avril 2026 : temps moyen consacré chaque semaine à la gestion administrative et financière.",
   "Tarifs publics HT relevés en décembre 2026 : 1 utilisateur, mensuel. EBP Bâtiment Pro, Batappli Artisan, Obat Pro. L’IA du clé en main est exclue, facturée à l’usage.",
 ];
 

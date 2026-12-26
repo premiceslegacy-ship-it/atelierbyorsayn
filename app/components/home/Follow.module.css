@@ -1,0 +1,74 @@
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.card { display: flex; flex-direction: column; min-height: 400px; padding: 28px; border-radius: 22px; background: #f3f0ea; overflow: hidden; }
+.card h3 { margin: 0; font-size: 17px; font-weight: 550; letter-spacing: -.01em; }
+
+.margin { grid-column: span 7; }
+.dial { position: relative; width: min(440px, 100%); margin: auto auto 16px; }
+.dial svg { display: block; width: 100%; }
+.dial line { stroke: #d9d3c9; stroke-width: 3; stroke-linecap: round; transition: stroke .2s; }
+.dial line[data-lit] { stroke: #151311; }
+.margin[data-below] .dial line[data-lit] { stroke: #e0542a; }
+.dial line[data-target] { stroke: #ff9f1c; stroke-width: 4; }
+.dial p { position: absolute; left: 0; right: 0; bottom: 4px; margin: 0; text-align: center; font-size: clamp(36px, 4vw, 56px); font-weight: 450; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.dial p small { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: #13703a; }
+.margin[data-below] .dial p small { color: #b42318; }
+.slider { display: block; }
+.slider span { display: flex; justify-content: space-between; font-size: 13.5px; color: #6b645b; }
+.slider output { font-weight: 600; color: #151311; font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; height: 44px; accent-color: #151311; cursor: ew-resize; }
+
+/* Sarah : la demande, la relance prête, et le champ qui écoute, halo d'ambre autour. */
+.sarah { grid-column: span 5; background: #151311; color: #fff; }
+.draft { margin: auto 0 16px; padding: 20px; border-radius: 18px; background: #fffdfa; color: #151311; }
+.draft p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
+.draft button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #151311; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+.draft button[data-sent] { background: #e5f6ea; color: #13703a; }
+.draft button svg { width: 16px; height: 16px; }
+.composer { position: relative; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 8px 8px 20px; border-radius: 999px; background: #241f1a; }
+.composer::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; background: conic-gradient(from 90deg, #ff9f1c, #ffd28a, #c2560b, #ff9f1c); filter: blur(14px); opacity: .7; animation: breathe 3s ease-in-out infinite; }
+.sarah { isolation: isolate; }
+@keyframes breathe { 50% { opacity: .35; } }
+.composer span { flex: 1; font-size: 15px; }
+.composer i { display: flex; align-items: center; gap: 2px; height: 22px; }
+.composer b { width: 2.5px; border-radius: 2px; background: #ffc77d; animation: voice 1s ease-in-out infinite alternate; }
+@keyframes voice { from { transform: scaleY(.35); } }
+.composer em { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ff9f1c; color: #1c0f00; }
+.composer svg { width: 20px; height: 20px; }
+
+.supplier { grid-column: span 4; }
+.flow { display: flex; flex-direction: column; align-items: center; gap: 28px; margin: auto 0 0; }
+.flow figure { margin: 0; text-align: center; }
+.file figcaption { margin-top: 10px; font-size: 13px; color: #6b645b; }
+.folders { display: flex; justify-content: center; gap: 28px; }
+.folders figcaption { margin-top: 8px; font-size: 13px; color: #6b645b; }
+.folders b { display: block; margin-top: 2px; font-size: 16px; color: #151311; font-variant-numeric: tabular-nums; }
+
+.planning { grid-column: span 4; background: #fff; box-shadow: inset 0 0 0 1px #ece7df; }
+.planning ul { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.planning li { display: flex; align-items: center; gap: 16px; }
+.calendar { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 15px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 6px 16px -8px rgba(0, 0, 0, .25); }
+.calendar b { font-size: 11px; font-weight: 700; color: #ff3b30; }
+.calendar strong { font-size: 27px; font-weight: 400; line-height: 1; letter-spacing: -.02em; }
+.planning p { margin: 0; font-size: 15px; font-weight: 550; }
+.planning small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #8b857d; }
+
+.einvoice { grid-column: span 4; background: linear-gradient(180deg, #2a1a0c, #120b05); color: #fff; }
+.invoice { position: relative; align-self: center; margin: auto 0 0; }
+.badge { position: absolute; right: -34px; top: 56px; padding: 7px 14px; border-radius: 999px; background: #151311; color: #ffc77d; font-size: 14px; font-weight: 700; box-shadow: 0 0 0 1.5px rgba(255, 199, 125, .6), 0 12px 24px -10px rgba(0, 0, 0, .6); }
+.amount { display: flex; justify-content: space-between; align-items: baseline; margin: auto 0 0; padding-top: 20px; font-size: 13px; color: #c9bfb4; }
+.amount b { font-size: 18px; color: #fff; font-variant-numeric: tabular-nums; }
+
+.trades { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 32px; }
+.trades a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: #6b645b; }
+.trades a:hover { background: #f1eee8; color: #151311; }
+
+@media (max-width: 1040px) {
+  .margin, .sarah { grid-column: span 12; }
+  .supplier, .planning, .einvoice { grid-column: span 6; }
+  .einvoice { grid-column: span 12; }
+}
+@media (max-width: 700px) {
+  .card { padding: 22px; min-height: 360px; }
+  .supplier, .planning { grid-column: span 12; }
+}
+@media (prefers-reduced-motion: reduce) { .composer::before, .composer b { animation: none; } .dial line { transition: none; } }

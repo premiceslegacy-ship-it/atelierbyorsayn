@@ -1,0 +1,12 @@
+.section { --gap: 16px; width: var(--site-width); margin: 0 auto; padding-top: 184px; color: #151311; }
+.head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-bottom: 40px; }
+.head p { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding-top: 8px; font-size: 15px; font-weight: 550; }
+.head p::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff9f1c; }
+.section .head h2 { max-width: 16ch; margin: 0; font-size: clamp(28px, 2.9vw, 40px); font-weight: 450; letter-spacing: -.028em; line-height: 1.16; text-wrap: balance; }
+.section .head h2 :global(span) { color: #a19a91; }
+
+@media (max-width: 760px) {
+  .section { padding-top: 104px; }
+  .head { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 24px; }
+  .head p { padding-top: 0; font-size: 14px; }
+}

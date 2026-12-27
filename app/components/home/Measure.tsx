@@ -1,7 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { euro, type MartinQuote } from "./demo";
 import { Section } from "./Section";
-import { useDepth } from "./useDepth";
 import s from "./Measure.module.css";
 
 /** Le plan montre jusqu'à 6,40 m de mur. */
@@ -17,7 +16,6 @@ export function Measure({ length, setLength, quote }: { length: number; setLengt
   const tape = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const drag = useRef<{ x: number; from: number } | null>(null);
-  const depth = useDepth<HTMLDivElement>();
 
   // La prise ne se charge qu'à l'approche, puis suit le mètre image par image.
   useEffect(() => {
@@ -43,7 +41,7 @@ export function Measure({ length, setLength, quote }: { length: number; setLengt
 
   return (
     <Section id="chiffrer" title={<>Tirez le mètre, <span>le devis suit.</span></>}>
-      <div ref={depth} className={s.scene}>
+      <div className={s.scene}>
         <div
           className={s.room}
           style={{ "--p": `${(length / MAX) * 100}%` } as CSSProperties}

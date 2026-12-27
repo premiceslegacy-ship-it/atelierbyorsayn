@@ -12,7 +12,8 @@
 .wide { grid-column: span 7; }
 .narrow { grid-column: span 5; }
 .scene { position: relative; height: 280px; overflow: hidden; background: #f2f2f7; }
-.wide .scene, .narrow .scene { height: 540px; }
+.wide .scene { display: grid; height: auto; min-height: 540px; container-type: inline-size; }
+.narrow .scene { height: 540px; }
 .vignetteCopy { padding: 20px 26px 26px; }
 .vignetteCopy h3 { font-size: 20px; }
 .vignetteCopy p { margin-top: 6px; color: var(--encre-2); font-size: 15px; line-height: 1.45; }
@@ -27,7 +28,7 @@
 @media (max-width: 900px) {
   .features { padding-bottom: 88px; }
   .bento { display: flex; flex-direction: column; }
-  .wide .scene { height: 420px; }
+  .wide .scene { min-height: 420px; }
   .stepList { grid-template-columns: 1fr; }
   .stepScene { height: 240px; }
 }
@@ -35,7 +36,6 @@
   .sectionHead { margin-bottom: 32px; }
   .page h2 { font-size: clamp(32px, 9vw, 40px); }
   .bento { gap: 14px; }
-  .wide .scene { height: 450px; }
   .vignetteCopy { padding: 18px 20px 22px; }
   .stepList { gap: 14px; }
 }

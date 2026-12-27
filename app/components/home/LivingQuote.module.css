@@ -5,11 +5,13 @@
     linear-gradient(var(--at-night-2), var(--at-night)) padding-box,
     linear-gradient(160deg, rgb(248 242 234 / .32), rgb(248 242 234 / .05) 45%, rgb(255 159 28 / .55)) border-box; }
 .stage::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgb(248 242 234 / .08); border-radius: calc(var(--at-r) - 7px); pointer-events: none; }
-.voice { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-bottom: 48px; }
-.who { display: flex; align-items: center; gap: 16px; margin: 0; transform: translate3d(calc(var(--mx, 0) * -6px), calc(var(--sc, 0) * -12px), 0); }
+.voice { --wire-color: var(--at-amber-light); min-width: 0; padding-bottom: 48px; }
+.voice > div:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+.dictation { padding: 20px 16px; border-radius: 22px; background: linear-gradient(150deg, #372c23, #211c18); box-shadow: inset 0 0 0 1px rgb(255 231 204 / .13), inset 0 2px 3px -1.5px rgb(255 255 255 / .18), 0 20px 38px -20px rgb(0 0 0 / .8); }
+.who { display: flex; align-items: center; gap: 16px; margin: 0; }
 .who span { font-size: 17px; font-weight: 500; line-height: 1.29; }
 .who small { display: block; color: var(--at-soft-night); font-size: 14px; font-weight: 400; }
-.spoken { min-height: 4.5em; margin: 32px 0 32px; font-size: 28px; font-weight: 500; letter-spacing: -.018em; line-height: 1.36; text-wrap: pretty; }
+.spoken { min-height: 4.5em; margin: 24px 0; font-size: 26px; font-weight: 500; letter-spacing: -.018em; line-height: 1.36; text-wrap: pretty; }
 .spoken span { color: transparent; }
 .next { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0 20px; border: 0; border-radius: 999px; background: rgb(248 242 234 / .12); box-shadow: inset 0 0 0 1px rgb(248 242 234 / .16); color: var(--at-chalk); font: 500 17px/1 "Geist", sans-serif; cursor: pointer; transition: background-color .32s ease, transform .1s linear; }
 .next:hover { background: rgb(248 242 234 / .2); }
@@ -17,8 +19,8 @@
 .next svg { width: 18px; height: 18px; color: var(--at-amber-light); }
 .next:focus-visible { outline: 3px solid var(--at-amber-light); outline-offset: 3px; }
 
-/* Le brouillon reste sur la feuille jusqu'à la validation. */
-.sheet { align-self: end; display: flex; flex-direction: column; min-width: 0; padding: 28px 32px 24px; border-radius: 22px 22px 0 0; background: #fffdfa; color: var(--at-ink); box-shadow: -30px -20px 70px -30px rgb(0 0 0 / .75), 0 0 0 0 rgb(255 159 28 / 0); transform-origin: 50% 100%; transform: perspective(1400px) rotateY(calc(-7deg + var(--mx, 0) * -3deg)) rotateX(calc(var(--sc, 0) * 6deg)) translateY(calc(var(--sc, 0) * 18px)); transition: box-shadow 1s ease .5s; }
+/* Deux feuilles sous le brouillon : la pile reste lisible pendant la dictée. */
+.sheet { align-self: end; display: flex; flex-direction: column; min-width: 0; padding: 28px 32px 24px; border-radius: 22px 22px 0 0; background: #fffdfa; color: var(--at-ink); box-shadow: 0 -12px 0 -6px #d8cfc0, 0 -24px 0 -12px #9f8e78, -16px -12px 48px -16px rgb(0 0 0 / .65); }
 .sheet header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 16px; }
 .sheet header p { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: -.016em; line-height: 1.29; }
 .sheet header small { display: block; margin-top: 2px; color: var(--at-ink-3); font-size: 14px; font-weight: 400; letter-spacing: 0; }
@@ -45,7 +47,6 @@
 .sheet footer > span { flex: none; text-align: right; }
 .review { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 16px; padding: 0 18px; min-height: 44px; border: 0; border-radius: 999px; background: var(--at-amber); color: var(--at-ink); font-size: 16px; font-weight: 500; cursor: pointer; }
 .review:disabled { background: var(--at-stone); cursor: default; }
-.example { margin-top: 6px; color: var(--at-ink-2); font-size: 13px; }
 
 @media (max-width: 1068px) {
   .stage { gap: 32px; padding: 32px 32px 0; }
@@ -56,9 +57,15 @@
   .stage { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 24px 14px 0; }
   .voice { padding: 0 8px 24px; }
   .spoken { min-height: 6.8em; margin: 20px 0; font-size: 19px; }
-  .sheet { padding: 20px 18px 18px; transform: perspective(900px) rotateX(calc(var(--sc, 0) * 8deg)); }
+  .sheet { padding: 20px 18px 18px; }
   .sheet li span, .sheet li b { font-size: 14px; }
   .sheet footer strong { font-size: 32px; }
   .sheet footer { flex-wrap: wrap; gap: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .sheet, .sheet li > *, .state, .next { transition: none !important; } .sheet, .who { transform: none; } }
+@media (max-width: 360px) {
+  .sheet header { flex-wrap: wrap; gap: 8px; }
+  .sheet li { gap: 8px; }
+  .dictation { padding-inline: 12px; }
+  .next { padding-inline: 14px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet li > *, .state, .next { transition: none !important; } .next:active { transform: none; } }

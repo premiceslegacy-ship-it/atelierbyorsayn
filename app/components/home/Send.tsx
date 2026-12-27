@@ -5,7 +5,6 @@ import { SignPhone } from "./SignPhone";
 import { IPhone } from "./IPhone";
 import { TrialLink } from "./CTA";
 import { useScene } from "./useScene";
-import { useDepth } from "./useDepth";
 import s from "./Send.module.css";
 
 /** Réception, ouverture, tracé (1,4 s), validation, confirmation, notification, planning. */
@@ -13,7 +12,6 @@ const TIMING = [750, 900, 1600, 500, 600, 800];
 
 export function Send({ quote }: { quote: MartinQuote }) {
   const { ref: sceneRef, step, replay } = useScene(TIMING, true);
-  const depth = useDepth<HTMLDivElement>();
   const sent = step >= 0;
   const signed = step >= 4;
   const total = euro(quote.total);
@@ -23,8 +21,8 @@ export function Send({ quote }: { quote: MartinQuote }) {
     { step: 6, time: "18:33", title: "Chantier planifié", text: "Lundi 28 décembre, 8 h" },
   ];
   return (
-    <Section id="envoyer" title={<>Parti du chantier, <span>signé le soir sur le téléphone de votre client.</span></>}>
-      <div ref={depth} className={s.stage}>
+    <Section id="envoyer" title={<>Vous envoyez. <span>Le client signe sur son téléphone.</span></>}>
+      <div className={s.stage}>
         <div ref={sceneRef} className={s.scene}>
           <div className={s.mine}>
             <IPhone time="12:14" background="#f2f1f6" label={`Devis DEV-2026-001 de ${quote.client}, ${total} TTC, ${sent ? "envoyé" : "à vérifier"}.`}>
@@ -49,7 +47,7 @@ export function Send({ quote }: { quote: MartinQuote }) {
             <button type="button" className={s.review} onClick={replay} disabled={sent && step !== Infinity}>
               {!sent ? "Vérifier et envoyer" : step === Infinity ? "Rejouer l’envoi" : "Devis envoyé"}
             </button>
-            <small>Démonstration sans envoi réel</small>
+            <small className="sr-only">Démonstration sans envoi réel</small>
             <ul className={s.notices} aria-live="polite">
               {notices.map((notice) => step >= notice.step && (
                 <li key={notice.title}>

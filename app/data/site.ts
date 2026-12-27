@@ -46,7 +46,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Pro",
     price: 69,
     promise: "Une assistante IA pour préparer les tâches du quotidien.",
-    audience: "Pour l’artisan en solo.",
+    audience: "En solo, dictez vos devis sur place.",
     trial: true,
     benefits: [
       "Posez vos questions sur vos clients, chantiers et planning",
@@ -61,7 +61,7 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Expert",
     price: 169,
     promise: "Échanges, analyses de devis et dictées sans quota mensuel.",
-    audience: "Pour les équipes qui chiffrent.",
+    audience: "Toute l’équipe chiffre sans quota mensuel.",
     featured: true,
     badge: "Le choix des équipes qui grandissent",
     benefits: [

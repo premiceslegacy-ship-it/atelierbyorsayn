@@ -1,16 +1,19 @@
 import { useEffect, useRef } from "react";
 import styles from "./Sky.module.css";
 
-type Scene = { regle: (options: Record<string, number>) => void; arrete: () => void };
+type Scene = { arrete: () => void };
 declare global {
   interface Window {
-    VIV?: { scene: (canvas: HTMLCanvasElement, name: "aube", options: Record<string, number>) => Scene | null };
+    VIV?: { scene: (canvas: HTMLCanvasElement, name: "aube", options: Record<string, number | boolean>) => Scene | null };
   }
 }
 
 /** Moteur de scènes du kit Objet Vivant : une seule balise, seulement côté navigateur. */
 function withEngine(run: () => void) {
-  if (window.VIV) return run();
+  if (window.VIV) {
+    run();
+    return;
+  }
   let script = document.querySelector<HTMLScriptElement>("script[data-viv]");
   if (!script) {
     script = document.createElement("script");
@@ -20,48 +23,23 @@ function withEngine(run: () => void) {
     document.head.append(script);
   }
   script.addEventListener("load", run, { once: true });
+  return () => script.removeEventListener("load", run);
 }
 
-/**
- * Le ciel d'un jour de chantier. `horizon` est la hauteur de la bascule nuit / jour (0 en bas, 1 en haut) :
- * l'heure racontée par la page la règle. Sans WebGL, le dégradé CSS du même ciel reste en place.
- */
+/** Une pose du ciel Objet Vivant, repeinte au redimensionnement, jamais en continu. */
 export function Sky({ horizon, className = "" }: { horizon: number; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const scene = useRef<Scene | null>(null);
-  const shown = useRef(horizon);
 
   useEffect(() => {
-    let gone = false;
-    withEngine(() => {
-      if (gone || !canvas.current) return;
-      scene.current = window.VIV?.scene(canvas.current, "aube", { horizon: shown.current, courbe: 0.16, pas: 5, halo: 0.8 }) ?? null;
+    let scene: Scene | null = null;
+    const unsubscribe = withEngine(() => {
+      if (!canvas.current) return;
+      scene = window.VIV?.scene(canvas.current, "aube", { horizon, courbe: 0.16, pas: 5, halo: 0.8, depart: 8, manuel: true }) ?? null;
     });
     return () => {
-      gone = true;
-      scene.current?.arrete();
-      scene.current = null;
+      unsubscribe?.();
+      scene?.arrete();
     };
-  }, []);
-
-  useEffect(() => {
-    const from = shown.current;
-    if (from === horizon) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      shown.current = horizon;
-      scene.current?.regle({ horizon });
-      return;
-    }
-    let frame = 0;
-    const start = performance.now();
-    const move = (now: number) => {
-      const t = Math.min(1, (now - start) / 1100);
-      shown.current = from + (horizon - from) * (1 - (1 - t) ** 3);
-      scene.current?.regle({ horizon: shown.current });
-      if (t < 1) frame = requestAnimationFrame(move);
-    };
-    frame = requestAnimationFrame(move);
-    return () => cancelAnimationFrame(frame);
   }, [horizon]);
 
   return (

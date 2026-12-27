@@ -80,6 +80,36 @@ test("changer la mesure après signature exige une nouvelle validation, même en
   await expect(page.locator("#factures article").first()).toContainText("4 671,98 €");
 });
 
+test("les heures suivent le jour choisi et la relance reste une simulation locale", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET" || new URL(request.url()).pathname.startsWith("/api/")) requests.push(request.url());
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Refuser", exact: true }).click();
+  const follow = page.locator("#suivre");
+  const hours = follow.locator("#heures");
+  const shower = follow.getByRole("button", { name: /Douche, le 29 décembre/ });
+  await shower.press("Enter");
+  await expect(shower).toHaveAttribute("aria-pressed", "true");
+  await expect(hours.locator("p")).toContainText("8 h");
+  await expect(hours.getByRole("listitem").filter({ hasText: "Julien" })).toContainText("0 h");
+  await expect(hours.getByRole("listitem").filter({ hasText: "Marc" })).toContainText("8 h");
+  await shower.press("Space");
+  await expect(hours.locator("p")).toContainText("32 h");
+  const send = follow.getByRole("button", { name: "Envoyer la relance" });
+  await expect(send).toHaveAccessibleDescription(/sans envoi réel/);
+  await send.click();
+  await expect(follow.getByText("Envoyée", { exact: true })).toBeVisible();
+  const replay = follow.getByRole("button", { name: "Rejouer la relance" });
+  await expect(replay).toBeFocused();
+  await expect(replay).toHaveAccessibleDescription(/Aucun message envoyé/);
+  await replay.press("Enter");
+  await expect(send).toBeEnabled();
+  await expect(send).toBeFocused();
+  expect(requests).toEqual([]);
+});
+
 
 test("fermer un contact en attente ne relance ni la capture ni WhatsApp après réouverture", async ({ page, context }) => {
   const { promise: pending, resolve: release } = Promise.withResolvers<void>();

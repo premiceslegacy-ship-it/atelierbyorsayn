@@ -28,7 +28,7 @@ export function Features({ heading = "Du premier appel au dernier règlement.", 
   const suffix = quote.totalLabel === "Total HT" ? "HT" : "TTC";
   return (
     <section id="produit" className={h.features} aria-labelledby="features-title">
-      <div className={h.sectionHead}><h2 id="features-title">{heading}</h2><p>Exemples de chantiers indépendants.</p></div>
+      <div className={h.sectionHead}><h2 id="features-title">{heading}</h2></div>
       <div className={h.bento}>
         <Vignette
           className={h.wide}

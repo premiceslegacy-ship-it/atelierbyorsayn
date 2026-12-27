@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { euro, type DemoJobOption, type DemoQuote } from "./demo";
 import { useScene } from "./useScene";
 import { SarahAvatar } from "./SarahAvatar";
-import { useDepth } from "./useDepth";
+import { CatalogFeed } from "./CatalogFeed";
 import s from "./LivingQuote.module.css";
 
 const WORD_TICKS = 24;
@@ -15,7 +15,6 @@ export function LivingQuote({ jobs, measuredQuote }: { jobs: readonly DemoJobOpt
   const [sent, setSent] = useState(false);
   const { ref, step, replay } = useScene(TIMING);
   const descriptionId = useId();
-  const depth = useDepth<HTMLDivElement>();
   const selected = jobs[index];
   const measured = index === 0 && measuredQuote;
   const quote = measured || selected.quote;
@@ -35,21 +34,24 @@ export function LivingQuote({ jobs, measuredQuote }: { jobs: readonly DemoJobOpt
     : listening ? state : `${state}. ${label} : ${euro(total)}.`;
 
   return (
-    <div ref={(node) => { ref.current = node; depth.current = node; }} className={s.stage} role="group" aria-label="Démonstration locale du devis" aria-describedby={descriptionId}>
+    <div ref={ref} className={s.stage} role="group" aria-label="Démonstration locale du devis" aria-describedby={descriptionId}>
       <div className={s.voice}>
-        <p className={s.who} aria-hidden="true">
-          <SarahAvatar state={listening ? "listening" : totalShown ? "idle" : "thinking"} size={64} />
-          <span>Sarah<small>{listening ? "vous écoute" : totalShown ? "a chiffré" : "chiffre"}</small></span>
-        </p>
-        <p className={s.spoken} aria-hidden="true">{typed}<span>{spoken.slice(typed.length)}</span></p>
-        <button type="button" className={s.next} onClick={() => { setSent(false); setIndex((index + 1) % jobs.length); replay(); }}>
-          Un autre chantier<ArrowRight aria-hidden="true" />
-        </button>
+        {measuredQuote && <CatalogFeed />}
+        <div className={measuredQuote ? s.dictation : undefined}>
+          <p className={s.who} aria-hidden="true">
+            <SarahAvatar state={listening ? "listening" : totalShown ? "idle" : "thinking"} size={measuredQuote ? 48 : 64} />
+            <span>Sarah<small>{listening ? "vous écoute" : totalShown ? "a chiffré" : "chiffre"}</small></span>
+          </p>
+          <p className={s.spoken} aria-hidden="true">{typed}<span>{spoken.slice(typed.length)}</span></p>
+          <button type="button" className={s.next} onClick={() => { setSent(false); setIndex((index + 1) % jobs.length); replay(); }}>
+            Un autre chantier<ArrowRight aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <article className={s.sheet}>
         <header>
-          <p>{quote.client}<small>{index === 0 ? "DEV-2026-001 · Exemple" : "Exemple indépendant"}</small></p>
+          <p>{quote.client}<small>DEV-2026-{String(index + 1).padStart(3, "0")}</small></p>
           <span className={s.state} data-state={sent ? "sent" : undefined}>{state}</span>
         </header>
         <ul>
@@ -73,10 +75,10 @@ export function LivingQuote({ jobs, measuredQuote }: { jobs: readonly DemoJobOpt
             {sent ? "Envoi simulé" : "Vérifier et envoyer"}
           </button>
         )}
-        {!measured && <small className={s.example}>Démonstration sans envoi réel</small>}
+        {!measured && <small className="sr-only">Démonstration sans envoi réel</small>}
       </article>
 
-      <p id={descriptionId} className="sr-only" data-lire>{quote.title}. {spoken}</p>
+      <p id={descriptionId} className="sr-only" data-lire>{measuredQuote && "Sarah utilise vos prix du catalogue. "}{quote.title}. {spoken}</p>
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true" data-lire>{announcement}</p>
     </div>
   );

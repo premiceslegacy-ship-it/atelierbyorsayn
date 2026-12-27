@@ -4,32 +4,32 @@ const euros = (value: number) => `${value.toLocaleString("fr-FR")} €`;
 
 const HUMAN_REVIEW_FAQ = {
   question: "Sarah envoie-t-elle sans moi ?",
-  answer: "Non. Sarah prépare le brouillon. Vous le relisez et appuyez sur « Envoyer » avant tout départ chez le client.",
+  answer: "Non. Sarah prépare le devis. Vous le relisez et vous l’envoyez.",
 };
 
 const EINVOICE_FAQ = {
   question: "Et la facture électronique ?",
-  answer: "Atelier génère le PDF et le XML Factur-X. La connexion à Super PDP, plateforme agréée, est incluse dans toutes les offres. Si vous choisissez une autre plateforme, vous gérez la transmission et réglez ses frais éventuels à part.",
+  answer: "Atelier génère le PDF et le XML Factur-X. La connexion à Super PDP, plateforme agréée, est incluse. Si vous en choisissez une autre, vous gérez l’envoi et ses frais éventuels.",
 };
 
 /** Questions utiles avant de démarrer, sans répéter les détails déjà visibles dans les offres. */
 export const HOME_FAQ = [
   {
-    question: "Je ne suis pas à l’aise avec l’informatique. C’est pour moi ?",
-    answer: "Oui. Décrivez le chantier à Sarah, relisez le brouillon, puis envoyez-le. En clé en main, on installe et règle Atelier avec vous.",
+    question: "Faut-il savoir utiliser un logiciel de devis ?",
+    answer: "Non. Dictez les travaux à Sarah et relisez son devis. En clé en main, on règle Atelier avec vous.",
   },
   HUMAN_REVIEW_FAQ,
   {
-    question: "Je garde mes prix et mes anciens devis ?",
-    answer: "Oui. Vos ouvrages et tarifs deviennent votre catalogue, repris depuis vos anciens devis et fichiers.",
+    question: "Je garde mes tarifs ?",
+    answer: "Oui. Vos anciens devis et vos fichiers servent à créer votre catalogue.",
   },
   {
-    question: "Ça marche sur le chantier, sans ordinateur ?",
-    answer: "Oui. Atelier s’ouvre sur téléphone, tablette ou ordinateur. Votre équipe y voit le planning et saisit ses heures.",
+    question: "Je peux travailler sur mon téléphone ?",
+    answer: "Oui. Sur téléphone ou tablette, votre équipe voit aussi le planning et pointe ses heures.",
   },
   {
     question: `Après les ${euros(SETUP_PRICE)}, l’IA coûte combien ?`,
-    answer: "Avec l’offre clé en main, vous ne payez pas d’abonnement Atelier. Vous payez l’IA à l’usage. Si vous ne l’utilisez pas, elle ne vous coûte rien.",
+    answer: "Vous réglez votre consommation à OpenRouter, selon le modèle choisi. Si vous n’utilisez pas l’IA, vous ne payez rien de plus.",
   },
   EINVOICE_FAQ,
   {

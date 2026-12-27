@@ -5,7 +5,7 @@ import { Sky } from "./Sky";
 import styles from "./Hero.module.css";
 
 const HOME_TITLE = <>Le devis part avant que <em>vous quittiez le chantier.</em></>;
-const HOME_TEXT = "L’application des artisans du BTP : dictez le chantier, le devis se chiffre avec vos prix.";
+const HOME_TEXT = "Artisans du BTP, dictez vos travaux. Atelier applique vos prix.";
 
 /** La nuit du chantier qui tourne à l'aube : la promesse, le geste, puis un seul visuel. */
 export function Hero({ title = HOME_TITLE, text = HOME_TEXT, titleId = "home-title", children }: {

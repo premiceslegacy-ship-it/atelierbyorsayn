@@ -3,6 +3,21 @@ import HomePage from "../components/HomePage";
 import { StructuredData } from "../components/StructuredData";
 import { PRICING_TIERS, SETUP_PRICE, SITE_URL, TRIAL_LIMITS } from "../data/site";
 import { HOME_FAQ } from "../data/home";
+import { getArticle, titleForDisplay } from "../lib/articles";
+
+// Le catalogue et le corps des articles restent hors du JS de la page d’accueil.
+export function loader() {
+  const guides = [
+    "calcul-marge-chantier-btp",
+    "pre-metre-plan-ia-artisan-btp",
+    "relancer-client-impaye-artisan-btp",
+  ].map((slug) => {
+    const article = getArticle(slug);
+    if (!article) throw new Error(`Guide du journal non publié : ${slug}`);
+    return { slug, title: titleForDisplay(article.title), heroImage: article.heroImage, readingMinutes: article.readingMinutes };
+  });
+  return { guides };
+}
 
 export const meta: MetaFunction = () => [
   { title: "Atelier : le devis à la voix pour les artisans du BTP" },

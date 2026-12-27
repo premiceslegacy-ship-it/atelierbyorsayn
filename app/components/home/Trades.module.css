@@ -1,9 +1,28 @@
-.trades { width: var(--site-width); margin: 0 auto; padding-top: var(--at-air); }
-.trades p { max-width: 24em; margin: 0 auto; font-size: var(--at-h2); font-weight: 500; letter-spacing: -.028em; line-height: 1.5; text-align: center; text-wrap: balance; }
-.trades a { display: inline-block; white-space: nowrap; border-radius: 6px; background: linear-gradient(var(--at-amber), var(--at-amber)) 0 100% / 0 2px no-repeat; transition: color .32s ease, background-size .4s cubic-bezier(.22, 1, .36, 1); }
-.trades a:hover, .trades a:focus-visible { color: var(--at-amber-ink); background-size: 100% 2px; }
-.word { white-space: nowrap; }
-
+.trades { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--at-gap); width: var(--site-width); margin: var(--at-gap) auto 0; }
+.card { composes: card from "./Section.module.css"; display: flex; flex-direction: column; min-width: 0; }
+.card h2 { font-size: var(--at-h3); font-weight: 500; letter-spacing: -.014em; line-height: 1.25; text-wrap: balance; }
+.scene { position: relative; flex: 1; min-height: 248px; }
+.copy { padding: 24px 32px 32px; }
+.copy p { margin-top: 10px; color: var(--at-ink-2); text-wrap: pretty; }
+.directory { padding: 32px; }
+.directory ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 20px; }
+.directory li { border-top: 1px solid var(--at-stone); }
+.directory a { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 100%; min-height: 64px; padding-block: 10px; font-weight: 500; line-height: 1.25; }
+.directory small { display: block; margin-top: 3px; color: var(--at-ink-2); font-size: 14px; font-weight: 400; }
+.directory svg { flex: 0 0 18px; width: 18px; height: 18px; color: var(--at-amber-ink); }
+.directory a:is(:hover, :focus-visible) { color: var(--at-amber-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .directory svg { transition: transform .24s cubic-bezier(.32, .72, 0, 1); }
+  .directory a:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+}
+@media (max-width: 1068px) {
+  .copy, .directory { padding: 24px; }
+  .directory ul { column-gap: 16px; }
+}
 @media (max-width: 760px) {
-  .trades p { line-height: 1.55; }
+  .trades { grid-template-columns: minmax(0, 1fr); }
+  .copy p { font-size: 15px; }
+}
+@media (max-width: 500px) {
+  .directory ul { grid-template-columns: minmax(0, 1fr); }
 }

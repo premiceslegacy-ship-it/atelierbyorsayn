@@ -1,19 +1,14 @@
 import { IPhone } from "./IPhone";
-import { useDepth } from "./useDepth";
 import s from "./AppHome.module.css";
 
 const ALT = "L’accueil d’Atelier : deux points à suivre, la dictée « Dis ce que tu as à chiffrer », le suivi des devis et le planning du jour. Données d’exemple.";
 /** Un pixel transparent : la version qu'un écran n'affiche pas ne se télécharge pas. */
 const NONE = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-/**
- * Un seul visuel : l'accueil réel de l'app, capturé tel quel. Il est posé en perspective devant une plaque de
- * verre. Seule la dictée se détache du plan et le bas fond dans le papier.
- */
+/** L'accueil réel de l'app reste immobile. Seule la dictée se détache du fond. */
 export function AppHome() {
-  const ref = useDepth<HTMLDivElement>();
   return (
-    <div ref={ref} className={s.stage}>
+    <div className={s.stage}>
       {/* Le bas de la fenêtre fond exprès dans le papier. */}
       <div className={s.window} data-cadre-ouvert="">
         <span className={s.glass} aria-hidden="true" />

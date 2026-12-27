@@ -81,16 +81,26 @@ function Relance() {
   return (
     <article className={`${s.card} ${s.relance}`}>
       <h3>Sarah prépare la relance, <span>vous l’envoyez.</span></h3>
-      <img className={s.queue} src="/images/home/plan-suivi.webp" width="1236" height="352" loading="lazy" decoding="async" alt="Suivi prioritaire dans Atelier : les devis D-003 de Studio Millet, 3 124 €, et D-004 d’Atelier Lenoir, 4 411 €, sont sans réponse." />
-      <div className={s.draft}>
-        <SarahAvatar state="idle" size={48} />
-        <p><small>31 décembre<br />À Studio Millet, devis D-003</small>Bonjour, avez-vous pu regarder le devis du 26 décembre ?</p>
-      </div>
-      <div className={s.actions}>
-        <button type="button" onClick={() => setSent(!sent)} aria-describedby="relance-status" data-replay={sent || undefined} aria-label={sent ? "Rejouer la relance" : undefined}>
-          {sent ? <RotateCcw aria-hidden="true" /> : <><ArrowUp aria-hidden="true" />Envoyer la relance</>}
-        </button>
-        {sent && <span className={s.sent}><Check aria-hidden="true" />Envoyée</span>}
+      <div className={s.mail} data-sent={sent || undefined}>
+        <div className={s.draft}>
+          <div className={s.sender}>
+            <SarahAvatar size={54} />
+            <div><b>Sarah</b><small>À Studio Millet</small></div>
+            <time>31 déc.</time>
+          </div>
+          <p>Bonjour, avez-vous pu regarder le devis du 26 décembre ?</p>
+          <div className={s.attachment}>
+            <img src="/images/home/ico-pdf-ambre.webp" width="249" height="320" loading="lazy" alt="" />
+            <div><b>Devis D-003</b><small>3 124 €</small></div>
+          </div>
+        </div>
+        <div className={s.pocket} aria-hidden="true" />
+        <div className={s.actions}>
+          <button type="button" onClick={() => setSent(!sent)} aria-describedby="relance-status" data-replay={sent || undefined} aria-label={sent ? "Rejouer la relance" : undefined}>
+            {sent ? <RotateCcw aria-hidden="true" /> : <><ArrowUp aria-hidden="true" />Envoyer la relance</>}
+          </button>
+          {sent && <span className={s.sent}><Check aria-hidden="true" />Envoyée</span>}
+        </div>
       </div>
       <small id="relance-status" role="status" className="sr-only">{sent ? "Aucun message envoyé." : "Démonstration sans envoi réel"}</small>
     </article>

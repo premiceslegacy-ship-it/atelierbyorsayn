@@ -21,6 +21,7 @@ export type PricingTier = {
 };
 
 export const TRIAL_DAYS = 7;
+export const TRIAL_LIMITS = `15 aperçus de devis et 30 dictées sur ${TRIAL_DAYS} jours`;
 
 /** Offre clé en main : configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire. */
 export const SETUP_PRICE = 2500;
@@ -45,30 +46,30 @@ export const PRICING_TIERS: PricingTier[] = [
     name: "Pro",
     price: 69,
     promise: "Une assistante IA pour préparer les tâches du quotidien.",
-    audience: "Pour l'artisan actif et les petites équipes.",
+    audience: "En solo, dictez vos devis sur place.",
     trial: true,
     benefits: [
       "Posez vos questions sur vos clients, chantiers et planning",
-      "Vous pouvez lui parler à la voix, y compris en direct au téléphone",
+      "Parlez-lui en message vocal, envoyez photos et plans",
       "Devis préparés par IA à partir d'un texte, d'un plan ou d'une photo",
-      "Export PDF + XML Factur-X inclus ; la transmission dépend de votre plateforme agréée",
+      "PDF, XML Factur-X et connexion à Super PDP inclus",
     ],
-    quotas: ["120 échanges avec Sarah / mois", "60 analyses de devis / mois", "Pré-métrés sur plan sans quota mensuel", "60 minutes de conversation vocale en direct / mois"],
+    quotas: ["120 demandes à Sarah par mois", "60 devis analysés par mois", "120 dictées par mois"],
   },
   {
     id: "expert",
     name: "Expert",
     price: 169,
-    promise: "Échanges et analyses de devis sans quota mensuel.",
-    audience: "Pour les équipes qui veulent piloter sans angle mort.",
+    promise: "Échanges, analyses de devis et dictées sans quota mensuel.",
+    audience: "Toute l’équipe chiffre sans quota mensuel.",
     featured: true,
     badge: "Le choix des équipes qui grandissent",
     benefits: [
       "Devis, relances et analyses par IA sans quota mensuel",
-      "Conversation vocale en direct avec l'assistante : 5x plus de minutes qu'en Pro",
-      "Export PDF + XML Factur-X inclus ; la transmission dépend de votre plateforme agréée",
+      "Messages vocaux, photos et fichiers, sans limite",
+      "PDF, XML Factur-X et connexion à Super PDP inclus",
     ],
-    quotas: ["Échanges et analyses de devis illimités", "300 minutes de conversation vocale en direct / mois", "Extraction catalogue et imports illimités"],
+    quotas: ["Demandes à Sarah illimitées", "Analyses de devis illimitées", "Dictées illimitées", "Imports de catalogue illimités"],
   },
 ];
 
@@ -215,10 +216,10 @@ export const FAQ_ITEMS = [
   },
   {
     question: "Setup ou abonnement, comment choisir ?",
-    answer: `Deux façons de démarrer. À ${SETUP_PRICE.toLocaleString("fr-FR")} € HT, on s'occupe de tout : configuration métier, reprise du catalogue, prise en main guidée et 14 jours de support prioritaire, avec un accès sans abonnement mensuel. Pro à ${PRICING_TIERS[0].price} € HT/mois et Expert à ${PRICING_TIERS[1].price} € HT/mois vous permettent de démarrer vous-même. Pro est offert pendant ${TRIAL_DAYS} jours sans carte bancaire ; pour Expert, le checkout Stripe est généré après votre onboarding.`,
+    answer: `L’offre clé en main coûte ${SETUP_PRICE.toLocaleString("fr-FR")} € HT en une fois, puis vous payez l’IA à l’usage. Pour démarrer vous-même, choisissez Pro à ${PRICING_TIERS[0].price} € HT/mois ou Expert à ${PRICING_TIERS[1].price} € HT/mois. Seul Pro inclut un essai sans carte : ${TRIAL_LIMITS}.`,
   },
   {
     question: "La facturation électronique est-elle prise en compte ?",
-    answer: "Atelier prépare un PDF et un XML Factur-X à partir des informations disponibles. Ce fichier ne prouve pas à lui seul la conformité de chaque facture ni sa transmission. Sans connexion à la plateforme agréée intégrée, vous gérez les échanges auprès de la plateforme choisie par votre entreprise. Pour piloter réception et émission depuis Atelier, votre entreprise doit autoriser la connexion depuis son instance. La réception concerne septembre 2026 ; l'émission pour les artisans et TPE, septembre 2027.",
+    answer: "Atelier prépare le PDF et le XML Factur-X. La connexion à Super PDP est incluse dans toutes les offres et nécessite votre autorisation. Si vous choisissez une autre plateforme agréée, vous gérez la transmission et réglez ses frais éventuels à part.",
   },
 ];

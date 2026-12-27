@@ -60,9 +60,9 @@ Sans cet accompagnement, la mise en place d'un logiciel prend souvent plusieurs 
 
 ## Une fois configuré, le logiciel travaille pour vous
 
-Une fois le catalogue repris et l'équipe formée, l'outil reste actif sans dépendre d'un renouvellement mensuel. Sarah, l'assistante IA métier intégrée à Atelier, est incluse dans l'offre clé en main : elle continue de préparer les devis à partir d'une phrase dictée, de relancer les impayés au bon moment et de signaler les écarts de marge pendant le chantier, pas seulement à la facture finale.
+Une fois le catalogue repris et l’équipe formée, vous gardez Atelier sans abonnement mensuel. Sarah prépare vos devis à partir d’une dictée, rédige vos relances et vous signale les écarts de marge pendant le chantier.
 
-[Sarah travaille. Vous décidez.](/blog/secretaire-ia-artisan-sarah) Aucune action sensible ne part sans validation humaine : elle prépare, l'artisan vérifie. Seule la conversation vocale en direct avec Sarah reste réservée aux abonnements Pro et Expert : le setup couvre Sarah à l'écrit, pas la voix.
+[Sarah travaille. Vous décidez.](/blog/secretaire-ia-artisan-sarah) Aucune action sensible ne part sans validation humaine : elle prépare, l'artisan vérifie. Elle répond à l'écrit, comprend les messages vocaux et lit les photos.
 
 Le suivi de marge par chantier, décrit en détail dans [le calcul de marge chantier BTP](/blog/calcul-marge-chantier-btp), fonctionne dès le déploiement initial : chaque dépense terrain rattachée au bon chantier, chaque devis chiffré à partir du même catalogue de prix.
 
@@ -70,11 +70,11 @@ Le suivi de marge par chantier, décrit en détail dans [le calcul de marge chan
 
 ### Le prix de 2 500 € HT couvre-t-il vraiment tout, ou faut-il payer autre chose ensuite ?
 
-Le prix couvre la configuration métier, la reprise du catalogue, une prise en main guidée en direct, puis 14 jours de support prioritaire. Sarah est disponible pour préparer les devis et les relances à l'écrit. Passé ce délai, l'accès reste actif sans abonnement mensuel. L'IA se paie ensuite à l'usage, avec un accès ouvert à votre nom : si vous ne l'utilisez pas, elle ne vous coûte rien. La connexion à la facturation électronique est incluse, sans surcoût.
+Le prix couvre la configuration, la reprise du catalogue, la prise en main guidée et 30 jours d’accompagnement, dont 14 avec support prioritaire. Vous payez l’IA à l’usage. La connexion à Super PDP est incluse sans supplément. Si vous choisissez une autre plateforme agréée, vous gérez la transmission et réglez ses frais éventuels à part.
 
-### Le setup inclut-il la conversation vocale avec Sarah ?
+### Le setup inclut-il les messages vocaux à Sarah ?
 
-Non. Sarah est disponible à l'écrit dans l'offre clé en main. La conversation vocale en direct avec Sarah reste une fonctionnalité réservée aux abonnements Pro et Expert.
+Oui. Dans l'offre clé en main, vous écrivez ou dictez à Sarah, avec l'IA facturée à l'usage.
 
 ### Que se passe-t-il si l'entreprise a besoin d'aide après les 14 jours de support prioritaire ?
 
@@ -82,7 +82,7 @@ Le support prioritaire dure 14 jours après la prise en main guidée, le temps d
 
 ### Cette offre convient-elle à une petite structure qui débute ?
 
-Elle convient surtout à une entreprise qui préfère déléguer la mise en place plutôt que la faire elle-même, quelle que soit sa taille. Une structure qui préfère commencer seule, sans frais de départ, peut essayer Pro gratuitement pendant 7 jours sans carte bancaire avant de choisir un abonnement mensuel.
+Elle convient si vous préférez déléguer l’installation. Pour démarrer vous-même, l’essai Pro inclut 15 aperçus de devis et 30 dictées sur 7 jours, sans carte bancaire.
 
 ### Qui reste propriétaire du logiciel après le paiement du setup ?
 

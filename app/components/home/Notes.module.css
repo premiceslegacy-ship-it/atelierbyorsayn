@@ -1,0 +1,3 @@
+.notes { width: var(--site-width); margin: 0 auto; padding: 32px 0 40px; }
+.notes ol { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: var(--at-ink-3); font-size: 12px; line-height: 1.4; }
+.notes li:target { color: var(--at-ink); }

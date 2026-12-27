@@ -50,15 +50,64 @@ test("la démo du devis se rejoue en local, sans appel API", async ({ page }) =>
   await page.goto("/");
   const demo = page.getByRole("group", { name: "Démonstration locale du devis" });
   const status = demo.getByRole("status");
-  await demo.getByRole("group", { name: "Exemples de chantier" }).getByRole("button", { name: "Peinture", exact: true }).click();
-  await expect(status).toContainText("Dictée simulée");
-  await expect(status).toContainText("Ligne 1", { timeout: 5000 });
-  await expect(status).toContainText("Envoyé", { timeout: 5000 });
-  await expect(demo.getByRole("button", { name: "Rejouer la démo" })).toBeVisible();
+  const next = demo.getByRole("button", { name: "Un autre chantier" });
+  await next.click();
+  await expect(status).toContainText("Vous parlez");
+  await expect(status).toContainText("Brouillon. Total HT : 1 972,00 €", { timeout: 8000 });
+  await demo.getByRole("button", { name: "Vérifier et envoyer" }).click();
+  await expect(status).toContainText("Envoi simulé. Aucun devis envoyé.");
   expect(apiCalls).toEqual([]);
-  await demo.getByRole("button", { name: "Rejouer la démo" }).focus();
+  // Le chantier suivant redicte, au clavier aussi.
+  await next.focus();
   await page.keyboard.press("Enter");
-  await expect(status).toContainText("Dictée simulée");
+  await expect(status).toContainText("Vous parlez");
+});
+
+test("changer la mesure après signature exige une nouvelle validation, même en mouvement réduit", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Refuser", exact: true }).click();
+  const scene = page.locator("#envoyer");
+  const send = scene.getByRole("button", { name: "Vérifier et envoyer" });
+  await send.click();
+  await expect(scene.getByText("Sophie Martin a signé")).toBeVisible();
+  await page.getByRole("slider", { name: "Longueur du mur, en centimètres" }).press("ArrowLeft");
+  await expect(scene.getByText("Sophie Martin a signé")).not.toBeVisible();
+  await expect(send).toBeEnabled();
+  await expect(page.locator("#chiffrer")).toContainText("424,73 €");
+  await send.click();
+  await expect(scene.getByRole("img", { name: /Devis signé/ })).toHaveAccessibleName(/4 671,98 € TTC/);
+  await expect(page.locator("#factures article").first()).toContainText("4 671,98 €");
+});
+
+test("les heures suivent le jour choisi et la relance reste une simulation locale", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET" || new URL(request.url()).pathname.startsWith("/api/")) requests.push(request.url());
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Refuser", exact: true }).click();
+  const follow = page.locator("#suivre");
+  const hours = follow.locator("#heures");
+  const shower = follow.getByRole("button", { name: /Douche, le 29 décembre/ });
+  await shower.press("Enter");
+  await expect(shower).toHaveAttribute("aria-pressed", "true");
+  await expect(hours.locator("p")).toContainText("8 h");
+  await expect(hours.getByRole("listitem").filter({ hasText: "Julien" })).toContainText("0 h");
+  await expect(hours.getByRole("listitem").filter({ hasText: "Marc" })).toContainText("8 h");
+  await shower.press("Space");
+  await expect(hours.locator("p")).toContainText("32 h");
+  const send = follow.getByRole("button", { name: "Envoyer la relance" });
+  await expect(send).toHaveAccessibleDescription(/sans envoi réel/);
+  await send.click();
+  await expect(follow.getByText("Envoyée", { exact: true })).toBeVisible();
+  const replay = follow.getByRole("button", { name: "Rejouer la relance" });
+  await expect(replay).toBeFocused();
+  await expect(replay).toHaveAccessibleDescription(/Aucun message envoyé/);
+  await replay.press("Enter");
+  await expect(send).toBeEnabled();
+  await expect(send).toBeFocused();
+  expect(requests).toEqual([]);
 });
 
 

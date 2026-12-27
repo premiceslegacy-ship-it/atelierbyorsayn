@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Check, Clock, Eye, FileSpreadsheet, FileText, Inbox, Mic, Split } from "lucide-react";
+import { Check, Clock, Eye, FileSpreadsheet, FileText, Mic, Split } from "lucide-react";
+import { CatalogFeed } from "./CatalogFeed";
 import { PhoneChantier } from "./AppUI";
 import { useScene } from "./useScene";
 import s from "./Scenes.module.css";
@@ -28,24 +29,21 @@ const APP_ICON = "/icon_meta-48.png";
 /** Dictée à Sarah, reliée par le catalogue au brouillon du devis. */
 export function DictationScene({ quote = MARTIN_QUOTE }: { quote?: DemoQuote }) {
   return (
-    <div className={`${s.panel} ${s.tWarm}`} aria-hidden="true">
-      <svg className={`${s.wires} ${s.dictWires}`} viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path className={s.wire} d="M23 66 C 23 80, 40 78, 53 74" />
-      </svg>
-      <div className={`${s.card} ${s.dark} ${s.voice}`}>
-        <div className={s.voiceHead}><span className={s.sarahFace}><img src="/sarah-avatar-144.webp" alt="" width="144" height="144" /><i className={s.mic}><Mic /></i></span><span><b>Sarah</b><small>Vous parlez…</small></span></div>
-        <div className={s.wave}>{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ height: `${28 + ((i * 37) % 60)}%` }} />)}</div>
-        <p className={s.bubble}>{quote.spoken ?? quote.prompt}</p>
+    <div className={`${s.panel} ${s.tWarm} ${s.dictation}`} aria-hidden="true">
+      <div>
+        <CatalogFeed />
+        <div className={`${s.card} ${s.dark} ${s.voice}`}>
+          <div className={s.voiceHead}><span className={s.sarahFace}><img src="/sarah-avatar-144.webp" alt="" width="144" height="144" /><i className={s.mic}><Mic /></i></span><span><b>Sarah</b><small>Vous parlez…</small></span></div>
+          <div className={s.wave}>{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ height: `${28 + ((i * 37) % 60)}%` }} />)}</div>
+          <p className={s.bubble}>{quote.spoken ?? quote.prompt}</p>
+        </div>
       </div>
-      <span className={`${s.pill} ${s.dark} ${s.catalogPill}`}><Inbox />Vos prix du catalogue</span>
-      <span className={`${s.pill} ${s.micPill}`}><Mic />Dicté à Sarah, avec vos prix</span>
       <div className={`${s.card} ${s.ring} ${s.quote}`}>
         <div className={s.quoteHead}><span><b>DEV-2026-001</b><small>{quote.client}</small></span><em className={s.chip}>Brouillon</em></div>
         <ul className={s.lines}>
           {quote.lines.map((line) => <li key={line.label}><i className={s.ok}><Check /></i><span>{line.short ?? line.label}</span><b>{euro(line.amount)}</b></li>)}
         </ul>
         <div className={s.total}><span>{quote.totalLabel}</span><strong>{euro(quote.total)}</strong></div>
-        <span className={s.button}>Ouvrir le devis</span>
       </div>
     </div>
   );
@@ -131,7 +129,7 @@ const CATALOG = [
 /** Étape 1 : vos fichiers de prix deviennent le catalogue. */
 export function ImportScene() {
   return (
-    <div className={`${s.panel} ${s.tCool}`} aria-hidden="true">
+    <div className={`${s.panel} ${s.tCool} ${s.import}`} aria-hidden="true">
       <svg className={s.wires} viewBox="0 0 100 100" preserveAspectRatio="none">
         <path className={s.wire} d="M27 30 C 27 42, 50 40, 50 52" />
         <path className={s.wire} d="M73 30 C 73 42, 50 40, 50 52" />
@@ -169,7 +167,7 @@ export function SentScene() {
         <path className={s.wire} d="M50 32 L 50 50" />
       </svg>
       <span className={`${s.pill} ${s.readPill}`}><Eye />Relu par vous</span>
-      <Notif className={s.sent} icon={APP_ICON} title="Devis DEV-2026-001 envoyé" text="Sophie Martin - 4 675,00 € TTC" />
+      <Notif className={s.sent} icon={APP_ICON} title="Devis envoyé" text={`${MARTIN_QUOTE.client} · ${euro(MARTIN_QUOTE.total)} TTC`} />
     </div>
   );
 }

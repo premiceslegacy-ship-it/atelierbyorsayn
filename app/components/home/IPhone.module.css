@@ -1,0 +1,9 @@
+.phone { position: relative; aspect-ratio: 720 / 1472; container-type: inline-size; }
+.frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* --pt : un point de l'écran de 402 pt, qui occupe 89,33 % de la largeur du cadre. */
+.screen { --pt: calc(100cqw * .0022222); position: absolute; top: 2.5%; left: 5.333%; width: 89.333%; height: 95%; overflow: hidden; border-radius: 15.4% / 7.1%; background: #f8f7f3; color: #1f1e1b; text-align: left; }
+.status { display: flex; justify-content: space-between; align-items: center; height: calc(var(--pt) * 62); padding: 0 calc(var(--pt) * 34) 0 calc(var(--pt) * 46); font: 600 calc(var(--pt) * 17) / 1 "Geist", sans-serif; }
+.status b { font-weight: 600; }
+.status span { display: flex; align-items: center; gap: calc(var(--pt) * 6); }
+.status i { display: block; width: calc(var(--pt) * 17); height: calc(var(--pt) * 11); background: linear-gradient(90deg, #1f1e1b 0 20%, transparent 20% 27%, #1f1e1b 27% 47%, transparent 47% 54%, #1f1e1b 54% 74%, transparent 74% 80%, #1f1e1b 80%); clip-path: polygon(0 65%, 27% 65%, 27% 45%, 54% 45%, 54% 22%, 80% 22%, 80% 0, 100% 0, 100% 100%, 0 100%); }
+.status i + i { width: calc(var(--pt) * 26); height: calc(var(--pt) * 12); border-radius: calc(var(--pt) * 4); background: #1f1e1b; clip-path: none; }

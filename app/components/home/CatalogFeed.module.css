@@ -1,0 +1,4 @@
+.feed { width: min(212px, 100%); color: var(--wire-color, var(--at-amber-ink)); }
+.feed span { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 12px; background: linear-gradient(#35312d, #201d1b); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .15), inset 0 2px 2px -1px rgb(255 255 255 / .12), 0 10px 20px -12px rgb(50 24 0 / .48); color: var(--at-chalk); font: 500 14px/1.3 "Geist", sans-serif; }
+.feed span svg { flex: none; width: 16px; height: 16px; color: var(--at-amber); }
+.feed > svg { display: block; max-width: 100%; }

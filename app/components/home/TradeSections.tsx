@@ -67,7 +67,7 @@ export function Steps() {
     <section className={h.steps} aria-labelledby="steps-title">
       <div className={h.sectionHead}>
         <h2 id="steps-title">On installe. Vous chiffrez.</h2>
-        <p>Avec le clé en main, vous n’ouvrez pas un logiciel vide.</p>
+        <p>Avec l’offre clé en main, vous retrouvez vos prix dès le premier devis.</p>
       </div>
       <ol className={h.stepList} aria-label="Mise en place d’Atelier">
         <li>

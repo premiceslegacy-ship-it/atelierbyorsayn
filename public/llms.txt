@@ -7,15 +7,15 @@ Atelier centralise les clients, devis, factures, relances, chantiers, planning, 
 ## Démarrer
 
 - Offre clé en main : 2 500 € HT une seule fois pour préparer Atelier avec les données existantes, reprendre le catalogue, ouvrir les accès nécessaires au nom de l'entreprise, guider la prise en main et assurer 14 jours de support prioritaire. Aucun abonnement Atelier mensuel obligatoire ensuite ; l'IA se paie à l'usage.
-- Pro : 69 € HT/mois, avec essai de 7 jours sans carte bancaire.
-- Expert : 169 € HT/mois, sans essai gratuit automatique ; le checkout est généré après l'onboarding.
+- Pro : 69 € HT/mois pour 120 demandes à Sarah, 60 analyses de devis et 120 dictées par mois. Essai sans carte : 15 aperçus de devis et 30 dictées sur 7 jours.
+- Expert : 169 € HT/mois, demandes, analyses de devis et dictées illimitées. Pas d’essai gratuit automatique.
 
 ## Sujets couverts
 
 - Devis, factures, relances et suivi des paiements
 - Suivi de chantier, heures, dépenses et marge
 - Planning, équipe et informations terrain
-- Factur-X et connexion à une plateforme agréée selon l'offre et les conditions publiées
+- Factur-X et connexion à Super PDP inclus dans toutes les offres. Toute autre plateforme est gérée et réglée séparément par le client selon ses tarifs.
 
 ## Pages principales
 

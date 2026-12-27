@@ -38,7 +38,7 @@ export function MarketingConsentBanner({ consent }: { consent: MarketingConsent 
   return (
     <section ref={noticeRef} className="privacy-consent" role="region" aria-labelledby="privacy-consent-title" tabIndex={-1} data-utile="fait" data-cadre-ouvert="bannière de consentement flottante, fond opaque">
       <h2 id="privacy-consent-title">Confidentialité et publicités</h2>
-      <p>Avec votre accord, Meta mesure les visites et contacts issus de nos publicités. Refuser ne bloque ni le site ni les formulaires. <Link to="/confidentialite">Détails et gestion de votre choix</Link></p>
+      <p>Avec votre accord, Meta mesure les visites et les contacts issus de nos publicités. <Link to="/confidentialite">Vos choix</Link></p>
       {blockedByBrowser && <p>Votre navigateur demande de bloquer la mesure publicitaire.</p>}
       {requested && !blockedByBrowser && consent !== "unknown" && <p>Mesure publicitaire actuellement {consent === "granted" ? "autorisée" : "refusée"}.</p>}
       <div className="privacy-consent__actions">

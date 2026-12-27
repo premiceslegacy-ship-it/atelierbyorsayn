@@ -32,20 +32,20 @@ Pour une entreprise en croissance, dont les besoins de mois en mois ne sont pas 
 
 ## Pro ou Expert : deux abonnements, aucun frais de départ
 
-Atelier propose deux abonnements mensuels, sans frais de setup et avec **7 jours d'essai sans carte bancaire** sur la formule Pro.
+Atelier propose deux abonnements sans frais de départ. L’essai Pro inclut **15 aperçus de devis et 30 dictées sur 7 jours**, sans carte bancaire.
 
-| Formule | Prix | Échanges Sarah | Live IA (voix) |
-|---|---|---|---|
-| Pro | 69 € HT/mois | 120 échanges/mois | 60 minutes/mois |
-| Expert | 169 € HT/mois | Illimités | 300 minutes/mois |
+| Formule | Prix HT/mois | Demandes à Sarah, analyses de devis et dictées par mois |
+|---|---|---|
+| Pro | 69 € | 120 demandes, 60 analyses et 120 dictées |
+| Expert | 169 € | Demandes, analyses et dictées illimitées |
 
-Les deux formules sont facturées par organisation, sans supplément par utilisateur ajouté. La connexion à la facturation électronique est incluse dans les deux, sans surcoût. L'essai gratuit ouvre la formule Pro, sans carte bancaire et sans prélèvement automatique à son expiration. Pour passer à Expert, l'entreprise suit un onboarding puis règle par un checkout Stripe.
+Tarifs Atelier de décembre 2026, par entreprise, sans supplément par utilisateur. Chaque message dicté compte pour une dictée.
 
-> **À retenir :** aucune carte bancaire n'est demandée pour l'essai Pro. Passé les 7 jours, l'entreprise choisit elle-même de continuer en Pro, de passer à Expert, ou de mettre son espace en pause.
+> **À retenir :** après les 7 jours d’essai, vous choisissez Pro ou Expert. Sans abonnement, votre espace se met en pause et rien n’est prélevé.
 
-## Sarah, incluse partout, la voix dès la formule Pro
+## Sarah, incluse partout
 
-Sarah, l'assistante IA métier intégrée à Atelier, est présente dans le setup comme dans l'abonnement : ce n'est pas un module réservé à l'abonnement. La conversation vocale en direct avec Sarah, elle, est réservée aux abonnements : elle est incluse dès Pro (60 minutes par mois), et Expert ne fait qu'élargir le volume, sans plafond sur les échanges texte ni les analyses de devis. Chaque mois, Sarah continue de :
+Sarah est incluse dans l’offre clé en main comme dans les deux abonnements. Vous pouvez lui écrire, dicter un message ou joindre une photo ou un fichier. Voici ce qu’elle peut faire pour vous :
 
 - **Préparer un devis** à partir d'une phrase dictée ou d'un document déposé, en s'appuyant sur le catalogue de prix réel de l'entreprise.
 - **Relancer les impayés** avec un message adapté au client, au bon moment plutôt que trois semaines trop tard.
@@ -57,10 +57,10 @@ Cette continuité change concrètement la façon de répondre à un client. [Ré
 
 ## Ce qui différencie Pro et Expert au quotidien
 
-Le choix entre Pro et Expert dépend surtout du volume d'échanges avec Sarah et du besoin de conversation vocale pendant les moments de forte activité.
+Le choix entre Pro et Expert dépend surtout du volume d'échanges avec Sarah.
 
-- **Pro** convient à une entreprise avec un volume de devis et de relances modéré, où 120 échanges et 60 minutes de vocal par mois couvrent le rythme habituel.
-- **Expert** convient à une entreprise avec un flux de devis plus soutenu, plusieurs chantiers en parallèle, ou qui veut garder une marge de manœuvre sans compter les échanges.
+- **Pro** convient si 120 demandes, 60 analyses de devis et 120 dictées par mois suffisent à votre équipe.
+- **Expert** vous permet de dépasser ces volumes sans compter les demandes, les analyses ou les dictées.
 
 Rien n'empêche de commencer par l'essai Pro, de mesurer l'usage réel pendant 7 jours, puis de passer à Expert si le volume constaté dépasse ce que Pro couvre.
 
@@ -74,7 +74,7 @@ Un abonnement n'a de sens que s'il continue d'apporter une valeur supérieure à
 
 ### Peut-on changer de formule en cours d'abonnement ?
 
-L'entreprise choisit la formule qui correspond à son usage réel après l'essai. Le passage de Pro à Expert suit le rythme de son volume d'échanges avec Sarah et de ses besoins en conversation vocale.
+L'entreprise choisit la formule qui correspond à son usage réel après l'essai. Le passage de Pro à Expert suit le rythme de son volume d'échanges avec Sarah.
 
 ### Que se passe-t-il si l'entreprise arrête son abonnement ?
 
@@ -82,14 +82,14 @@ Aucun engagement ne bloque l'arrêt de l'abonnement. Contrairement à l'offre cl
 
 ### L'abonnement inclut-il la conformité facturation électronique ?
 
-Oui. La connexion à la facturation électronique est incluse dans Pro comme dans Expert, sans surcoût, avec un fichier Factur-X généré pour chaque facture en plus du PDF.
+Oui. Atelier génère le PDF et le XML Factur-X. La connexion à Super PDP est incluse sans supplément. Si vous choisissez une autre plateforme agréée, vous gérez l’envoi et réglez ses frais éventuels à part.
 
 ### Faut-il une carte bancaire pour tester l'abonnement pendant 7 jours ?
 
-Non. L'essai de 7 jours ouvre la formule Pro sans carte bancaire et sans prélèvement automatique à son expiration. L'espace se met en pause si aucune formule n'est choisie ensuite. Passer à Expert se fait ensuite via un onboarding et un checkout Stripe.
+Non. L’essai Pro permet de générer 15 aperçus de devis et de dicter 30 messages sur 7 jours, sans carte bancaire. Si vous ne choisissez pas d’abonnement, votre espace se met en pause sans prélèvement. Expert ne propose pas d’essai gratuit automatique.
 
 ### Sarah est-elle réservée aux abonnements ?
 
-Non, Sarah est incluse à l'écrit dans toutes les offres Atelier, y compris l'offre clé en main sans abonnement. Ce que Pro et Expert ajoutent, c'est le volume d'échanges et la conversation vocale en direct avec Sarah.
+Non, Sarah est incluse dans toutes les offres Atelier, y compris l'offre clé en main sans abonnement. Ce que Pro et Expert ajoutent, c'est un volume d'échanges inclus dans le prix.
 
 [Décrivez à Samuel votre volume mensuel de devis et de relances](https://wa.me/33651664068?text=Bonjour%20Samuel%2C%20je%20veux%20un%20avis%20sur%20l%27abonnement%20Atelier%20le%20plus%20adapt%C3%A9%20%C3%A0%20mon%20activit%C3%A9.) : il vous dira si Pro ou Expert correspond mieux à votre rythme.

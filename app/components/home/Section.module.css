@@ -1,0 +1,13 @@
+.section { width: var(--site-width); margin: 0 auto; padding-top: var(--at-air); scroll-margin-top: calc(28px - var(--at-air)); color: var(--at-ink); }
+.section > h2 { max-width: 18em; margin: 0 0 48px; font-size: var(--at-h2); font-weight: 500; letter-spacing: -.028em; line-height: 1.12; text-wrap: balance; }
+.section > h2 span { color: var(--at-soft); }
+
+/* La carte d'Atelier : un filet de lumière en haut qui se réchauffe d'ambre en bas, et un second filet rentré de 7 px. */
+.card { --face: linear-gradient(#fff, #fff); --edge: linear-gradient(165deg, #fff 0%, rgb(31 30 27 / .1) 36%, rgb(31 30 27 / .05) 66%, rgb(255 159 28 / .5) 100%); position: relative; overflow: hidden; border: 1px solid transparent; border-radius: var(--at-r); background: var(--face) padding-box, var(--edge) border-box; box-shadow: 0 1px 2px rgb(31 30 27 / .04), 0 36px 64px -52px rgb(70 40 5 / .45); }
+.card::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--inner, rgb(31 30 27 / .055)); border-radius: calc(var(--at-r) - 7px); pointer-events: none; }
+.card h3, .section .card h3 { margin: 0; font-size: var(--at-h3); font-weight: 500; letter-spacing: -.014em; line-height: 1.25; text-wrap: balance; }
+.card h3 span, .section .card h3 span { color: var(--at-soft); }
+
+@media (max-width: 760px) {
+  .section > h2 { margin-bottom: 28px; line-height: 1.14; }
+}

@@ -13,16 +13,15 @@ for (const viewport of [
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("region", { name: "Coût cumulé des logiciels BTP" })).toBeVisible();
-    const margin = page.getByRole("img", { name: /onglet Argent de Maison Martin/ });
-    await expect(margin).toBeVisible();
-    const position = await margin.boundingBox();
-    expect(position).not.toBeNull();
-    expect(position!.x).toBeGreaterThanOrEqual(0);
-    expect(position!.x + position!.width).toBeLessThanOrEqual(viewport.width + 1);
-    const steps = page.getByRole("list").filter({ hasText: "On reprend vos prix" });
-    const stepsBox = await steps.boundingBox();
-    expect(Math.abs(stepsBox!.x - (viewport.width - stepsBox!.x - stepsBox!.width))).toBeLessThanOrEqual(1);
-    await expect(page.locator("main > section")).toHaveCount(7);
+    await page.getByRole("button", { name: "Refuser", exact: true }).click();
+    // Le mètre tiré change le mur et le total, au clavier aussi.
+    const tape = page.getByRole("slider", { name: "Longueur du mur, en centimètres" });
+    await tape.press("End");
+    await expect(tape).toHaveAttribute("aria-valuetext", /6,40 mètres/);
+    await expect(page.getByText("Faïence, 16,00 m²")).toBeVisible();
+    await expect(page.locator("#produit article")).toContainText("5 159,00 €");
+    await expect(page.locator("#envoyer").getByRole("img", { name: /Aperçu avant envoi/ })).toHaveAccessibleName(/5 159,00 € TTC/);
+    await expect(page.locator("#factures article").first()).toContainText("5 159,00 €");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`accueil-${viewport.name}.png`), fullPage: true });
   });
@@ -72,6 +71,8 @@ test("une page métier conserve ses tarifs et sa comparaison", async ({ page }) 
   const scrolled = await page.evaluate(() => window.scrollY);
   expect(scrolled).toBeGreaterThan(0);
   await expect(page.locator("#tarifs").getByRole("region", { name: "Coût cumulé des logiciels BTP" })).toBeVisible();
+  await page.getByRole("link", { name: "Source 1", exact: true }).click();
+  await expect(page.getByRole("complementary", { name: "Sources" })).toBeInViewport();
 });
 
 test("pages publiques clés", async ({ page }, testInfo) => {

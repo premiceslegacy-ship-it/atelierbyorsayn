@@ -1,14 +1,19 @@
-.closing { padding: 56px 0 64px; background: #080807; color: #fff; }
-.inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; width: var(--site-width); margin: 0 auto; }
-.inner h2 { max-width: 12ch; margin: 0; font-size: clamp(38px, 4.4vw, 58px); font-weight: 600; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
-.actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.actions a:not(:first-child) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #fff; font-size: 15px; font-weight: 550; }
-.actions a:not(:first-child) svg { width: 18px; height: 18px; color: #ffb347; }
-.actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.closing :focus-visible { outline: 3px solid #ffca70; outline-offset: 4px; }
+.closing { width: var(--site-width); margin: 0 auto; padding-top: var(--at-air); }
+.card { position: relative; overflow: hidden; border: 1px solid transparent; border-radius: var(--at-r); background:
+  linear-gradient(#0d0b12, #0d0b12) padding-box,
+  linear-gradient(165deg, rgb(248 242 234 / .3), rgb(248 242 234 / .04) 45%, rgb(255 159 28 / .6)) border-box; color: var(--at-chalk); }
+/* La rue en volume : l'enseigne reste dans le ciel, le bas fond dans la nuit sous le titre. */
+.street { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%); mask-image: linear-gradient(180deg, #000 58%, transparent 96%); }
+.copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: -11%; padding: 0 24px 72px; text-align: center; }
+.closing .copy h2 { max-width: 12em; margin: 0; font-size: var(--at-display); font-weight: 500; letter-spacing: -.032em; line-height: 1.08; text-wrap: balance; }
+.copy h2 span { display: block; color: var(--at-amber-light); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; }
+.actions > a:last-child { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; color: var(--at-chalk); font-size: 17px; font-weight: 500; }
+.actions > a:last-child:hover { color: var(--at-amber-light); }
+.actions > a:last-child svg { width: 18px; height: 18px; }
+.closing :focus-visible { outline: 3px solid var(--at-amber-light); outline-offset: 3px; }
+
 @media (max-width: 760px) {
-  .inner { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .inner h2 { max-width: 14ch; font-size: clamp(40px, 10vw, 52px); }
-  .actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .copy { gap: 22px; margin-top: -8%; padding-bottom: 40px; }
+  .actions { flex-direction: column; }
 }
-@media (max-width: 360px) { .actions { flex-direction: column; align-items: flex-start; } }

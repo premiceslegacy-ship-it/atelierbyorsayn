@@ -24,6 +24,18 @@ for (const route of [...fixed, ...articleRoutes]) {
   if (!/<link[^>]+rel="canonical"/i.test(html)) failures.push(`${route || "/"}: canonical absent`);
   if (!/<title>[^<]+<\/title>/i.test(html)) failures.push(`${route || "/"}: title absent`);
   if (!/<script[^>]+application\/ld\+json/i.test(html) && !["mentions-legales", "confidentialite", "cgv"].includes(route)) failures.push(`${route || "/"}: JSON-LD absent`);
+  if (!route) {
+    const journal = html.match(/<section\b[^>]*id="journal"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    const links = [...journal.matchAll(/href="\/(blog\/[a-z0-9-]+)"/g)].map((match) => match[1]);
+    if (!journal.includes('href="/blog"') || !links.length) failures.push("Accueil : journal inaccessible sans JavaScript");
+    for (const link of links) {
+      if (!articleRoutes.includes(link)) failures.push(`Accueil : guide non publié (${link})`);
+      for (const file of ["sitemap.xml", "rss.xml", "llms.txt"]) {
+        const path = join(root, file);
+        if (existsSync(path) && !readFileSync(path, "utf8").includes(`/${link}`)) failures.push(`${file} : ${link} absent`);
+      }
+    }
+  }
   if (route.startsWith("blog/")) {
     const slug = route.slice("blog/".length);
     const entry = inventoryBySlug.get(slug);

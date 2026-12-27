@@ -36,15 +36,28 @@
 .slider input { width: 100%; height: 44px; margin: 0; accent-color: var(--at-amber); cursor: ew-resize; }
 .margin :focus-visible { outline-color: var(--at-amber-light); }
 
-/* La relance : le brouillon de Sarah, avec son visage, un seul geste. */
-.card.relance { grid-column: span 6; align-items: flex-start; --face: linear-gradient(175deg, #fffaf2, #fff0da); }
-.queue { display: block; width: 100%; height: auto; margin: auto 0 0; flex: none; border-radius: 3% / 10%; box-shadow: 0 30px 44px -28px rgb(90 50 0 / .5), 0 0 0 1px rgb(31 30 27 / .05); }
-.draft { position: relative; display: flex; align-items: flex-start; gap: 16px; align-self: stretch; margin: 0 0 24px; padding-top: 16px; }
-.draft p { flex: 1; margin: 0; padding: 16px 20px; border-radius: 6px 22px 22px 22px; background: #fff; box-shadow: 0 18px 40px -28px rgb(90 50 0 / .45); font-size: 17px; line-height: 1.47; }
-.draft small { display: block; margin-bottom: 4px; color: var(--at-ink-3); font-size: 12px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 64px; }
+/* La feuille glisse dans l’enveloppe sans déplacer la commande. */
+.card.relance { grid-column: span 6; --face: radial-gradient(ellipse at 52% 72%, #ffdb9c 0, #fff4e3 54%, #fffcf8 95%); }
+.mail { position: relative; isolation: isolate; container-type: inline-size; width: min(100%, 444px); margin: auto; padding: 46px 0 22px; }
+.mail::before, .pocket { position: absolute; inset: auto 0 22px; height: calc(44px + 33cqw); border-radius: 6% / 13%; }
+.mail::before { content: ""; background: linear-gradient(170deg, #ffc970, #e6810a 70%); box-shadow: inset 0 2px 2px #fff5, 0 36px 36px -24px #a9632366, 0 16px 16px -10px #83360038; }
+.draft { position: relative; width: 88%; margin: 0 auto; padding: 7cqw 6cqw 24cqw; border-radius: 5cqw; background: linear-gradient(155deg, white 50%, #fff8f1); box-shadow: 0 1px 3px #50230017, 0 14px 32px -10px #652b0038; transform: rotate(-3deg); }
+.sender, .attachment { display: flex; align-items: center; gap: 14px; font-size: clamp(16px, 4.5cqw, 20px); line-height: 1.25; }
+.draft b { font-weight: 550; }
+.draft small, .draft time { display: block; color: var(--at-ink-2); font-size: clamp(13px, 3.6cqw, 16px); margin-top: 3px; }
+.sender time { margin-left: auto; align-self: flex-start; }
+.draft p { margin: 6cqw 0 5cqw; font-size: clamp(16px, 4.8cqw, 21px); line-height: 1.35; letter-spacing: -.012em; text-wrap: pretty; }
+.attachment { gap: 8px; border-top: 1px solid #ece7de; padding-top: 4cqw; font-size: clamp(15px, 4cqw, 17px); }
+.attachment img { width: 12cqw; height: auto; }
+.mail[data-sent] .attachment { opacity: 0; }
+.mail[data-sent] .draft { transform: translateY(14cqw); }
+.pocket { overflow: hidden; pointer-events: none; clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(144deg, #ffe2a6, #ffae32 51%, #ef8312); box-shadow: inset 0 -2px 3px #953c0036; }
+.pocket::before, .pocket::after { content: ""; position: absolute; inset: 0; }
+.pocket::before { clip-path: polygon(100% 0, 100% 95%, 47% 45%); background: linear-gradient(154deg, #fff1bd 28%, #ffc362 60%, #ed8415); }
+.pocket::after { inset: 42% 0 0; clip-path: polygon(0 82%, 51% 0, 100% 82%, 100% 100%, 0 100%); background: linear-gradient(176deg, #ffdc92, #ffac31 90%, #ff9f1c); box-shadow: inset 0 -2px 2px #9f420035; }
+.actions { position: relative; display: flex; gap: 8px; justify-content: center; padding: 5cqw 0 6cqw; }
 .actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--at-ink); color: #fff; font: 500 17px/1 "Geist", sans-serif; cursor: pointer; transition: background-color .24s ease; }
-.actions button[data-replay] { order: 1; width: 44px; padding: 0; background: white; color: var(--at-ink); }
+.actions button[data-replay] { order: 1; width: 44px; padding: 0; background: #fff9ee; color: var(--at-ink); }
 .sent { display: inline-flex; align-items: center; gap: 8px; padding: 0 20px; border-radius: 999px; background: #e4f4e9; color: var(--at-green); font-size: 17px; font-weight: 500; }
 .actions svg { width: 18px; height: 18px; }
 
@@ -85,6 +98,8 @@
   .hours li i span { transition: transform .32s cubic-bezier(.32, .72, 0, 1); }
   .event { transition: transform .2s ease; }
   .event:active { transform: translateY(2px); }
+  .draft { transition: transform .6s cubic-bezier(.3, .72, .12, 1); }
+  .attachment { transition: opacity .24s; }
 }
 @media (max-width: 1068px) {
   .card { padding: 24px; }
@@ -93,19 +108,22 @@
   .details { grid-template-columns: 1fr; gap: 16px; }
   .proof { width: calc(100% + 48px); margin: 4px -24px 0; }
   .glass { margin: -40px -12px -12px; padding: 4px 16px 12px; }
-  .actions { margin-left: 0; }
 }
 @media (max-width: 760px) {
   .card.onsite, .card.planning, .card.hours, .card.margin, .card.relance { grid-column: span 12; }
   .devices { flex: none; min-height: 0; height: 470px; width: min(100%, 320px); margin-inline: auto; }
   .watch { height: 40%; }
-  .draft { padding-top: 24px; gap: 12px; }
-  .actions { align-self: stretch; }
-  .actions button:not([data-replay]) { flex: 1; }
+  .mail { padding-block: 36px 10px; }
+  .mail::before, .pocket { bottom: 10px; }
   .planning ol { margin-inline: -10px; }
   .planning li { padding: 10px 4px 0; }
   .event { padding: 8px; font-size: 12px; }
   .total { font-size: 56px; }
+}
+@container (max-width: 315px) {
+  .sender { gap: 10px; }
+  .sender time { display: none; }
+  .mail .actions button { font-size: 15px; padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .dial line, .actions button { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .glass { background: #1c1610; -webkit-backdrop-filter: none; backdrop-filter: none; } }
